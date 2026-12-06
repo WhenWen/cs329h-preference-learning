@@ -3,7 +3,7 @@ import PreferenceLearning.Exploitability
 namespace PreferenceLearning
 open Finset Set
 
-private theorem link_derivative (x : ℝ) :
+theorem link_derivative (x : ℝ) :
     HasDerivAt link (1-4*(link x-1/2)^2) x := by
   have hd := (((hasDerivAt_id x).const_mul 4).neg.exp.const_add 1).inv
     (by positivity : 1+Real.exp (-(4*x)) ≠ 0)
@@ -118,7 +118,7 @@ theorem fixed_point_score_error (A : ι → ι → ℝ) (hA : ∀ i j, A j i = -
     mul_le_mul_of_nonneg_left est (Nat.cast_nonneg (α := ℝ) (Fintype.card ι))]
 
 
-private theorem weak_range {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1/2) {P : ι → ι → ℝ}
+theorem weak_fit_range {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1/2) {P : ι → ι → ℝ}
     (hP : Admissible P) (hl : ∀ i j, (1-c)/2 ≤ P i j) {μ : Pool ι} {r : ι → ℝ}
     (hr : IsFit P μ r) (i j : ι) : |r i-r j| ≤ (Fintype.card ι:ℝ)*c := by
   let δ := (1-c)/2
@@ -162,7 +162,7 @@ theorem weak_preference_comparison (B : ι → ι → ℝ) (hB : ∀ i j, B j i 
   let m := ∑ j, p.mass j*r j
   let D := (Fintype.card ι:ℝ)*c
   let rem := fun i j => link (r i-r j)-1/2-(r i-r j)
-  have hrange i j : |r i-r j| ≤ D := weak_range hc hc' hP (fun i j => (bounds i j).1) hr i j
+  have hrange i j : |r i-r j| ≤ D := weak_fit_range hc hc' hP (fun i j => (bounds i j).1) hr i j
   have re i j : |rem i j| ≤ 4*D^3 := (link_cubic _).trans
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) (hrange i j) 3) (by norm_num))
   have err i : |r i-m-action A p.mass i| ≤ 4*D^3 := by

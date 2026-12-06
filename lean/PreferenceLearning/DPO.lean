@@ -32,7 +32,7 @@ private theorem anchored_fit {P : ι → ι → ℝ} (hP : Admissible P) (μ : P
   funext i
   simpa [← hk] using hc i
 
-private theorem fit_box (P : ι → ι → ℝ) (hP : Admissible P) :
+theorem uniform_fit_range (P : ι → ι → ℝ) (hP : Admissible P) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ (μ : Pool ι) (r : ι → ℝ), IsFit P μ r → ∀ i j, r i-r j ≤ R := by
   obtain ⟨k,_,hk⟩ := exists_min_image univ (fun a : ι × ι => P a.1 a.2) univ_nonempty
   have hl (i j) : P k.1 k.2 ≤ P i j := hk (i,j) (mem_univ _)
@@ -64,7 +64,7 @@ private theorem continuous_of_compact_target {X Y : Type*} [TopologicalSpace X]
 theorem dpo_fixed_exists (P : ι → ι → ℝ) (hP : Admissible P) (ρ ν : Pool ι) (τ ε : ℝ)
     (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1) : ∃ p : Pool ι, IsDpoFixed P ρ τ p (mix p ν ε h₀ h₁) := by
   classical
-  obtain ⟨R,hR,hbox⟩ := fit_box P hP
+  obtain ⟨R,hR,hbox⟩ := uniform_fit_range P hP
   let k : ι := Classical.arbitrary ι
   let K := Set.Icc (fun _ : ι => -R) (fun _ => R)
   have hK : IsCompact K := isCompact_Icc
