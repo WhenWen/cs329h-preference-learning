@@ -4,3 +4,4 @@ import PreferenceLearning.ScoreRange
 import PreferenceLearning.Stability
 import PreferenceLearning.Exploitability
 import PreferenceLearning.Stationarity
+import PreferenceLearning.Averaging
