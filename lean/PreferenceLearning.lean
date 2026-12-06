@@ -10,3 +10,4 @@ import PreferenceLearning.WeakPreferences
 import PreferenceLearning.SharpMixing
 import PreferenceLearning.FullStep
 import PreferenceLearning.ResponseBounds
+import PreferenceLearning.FitCalculus

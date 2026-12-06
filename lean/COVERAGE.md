@@ -12,7 +12,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `mthm:T5c3` | Three-item DPO history convergence | Open in Lean | Global attraction for general three-item preferences |
 | `mthm:T1` | Weighted BT ranking | Proved | `unordered_weighted_ranking`, `pool_independent_iff_exact` |
 | `lem:score-range` | Uniform fitted score range | Proved | `score_range` |
-| `lem:score-sensitivity` | Smoothness and derivative of the BT fit | Partial | `fit_sensitivity` gives a finite-difference bound. The inverse-Hessian derivative and its pointwise bound remain. |
+| `lem:score-sensitivity` | Smoothness and derivative of the BT fit | Proved | `fit_smooth_implicit` constructs a smooth local extension and identifies its inverse-Hessian derivative. `fit_derivative_oscillation` proves the pointwise bound. |
 | `lem:response-bounds` | Gibbs derivative and DPO mass floor | Proved | `gibbs_derivative_bounds`, `dpo_response_floor` |
 | `prop:mixed-dpo` | Mixed-pool DPO win rates and exploitability | Proved | `dpo_fixed_exists`, `mixed_pool_win_gap`, `dpo_exploitability_bound` |
 | `mthm:T3` | Balanced discrete stability | Partial | `damped_mode_threshold` checks the scalar threshold. The full derivative and nonlinear equivalence remain. |

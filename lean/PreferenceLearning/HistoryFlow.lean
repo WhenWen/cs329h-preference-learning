@@ -23,10 +23,10 @@ private theorem pool_norm (p : Pool ι) : ‖p.mass‖ ≤ 1 := by
   exact single_le_sum (fun j _ => (p.positive j).le) (mem_univ i)
 
 /-- Every initial vector has a global integral curve in logarithmic time. -/
-private theorem ambient_flow (A : ι → ι → ℝ) (ρ : Pool ι) (τ : ℝ) (p : ι → ℝ) :
-    ∃ x : ℝ → ι → ℝ, x 0 = p ∧ ∀ t, HasDerivAt x (field A ρ τ (x t)) t := by
-  let f := field A ρ τ
-  have hs := field_smooth A ρ τ
+private theorem ambient_flow (B : (ι → ℝ) → Pool ι)
+    (hs : ContDiff ℝ 1 (fun x => (B x).mass-x)) (p : ι → ℝ) :
+    ∃ x : ℝ → ι → ℝ, x 0 = p ∧ ∀ t, HasDerivAt x ((B (x t)).mass-x t) t := by
+  let f := fun x => (B x).mass-x
   have localFlow (y : ι → ℝ) : ∃ x : ℝ → ι → ℝ, x 0 = y ∧
       IsMIntegralCurveOn (I := 𝓘(ℝ,ι → ℝ)) x f (Ioo (-(1/2)) (1/2)) := by
     let a : ℝ≥0 := 1 + ‖y‖₊
@@ -38,7 +38,7 @@ private theorem ambient_flow (A : ι → ι → ℝ) (ρ : Pool ι) (τ : ℝ) (
       · intro x hx
         have d := mem_closedBall_iff_norm.mp hx
         calc
-          ‖f x‖ ≤ ‖(response ρ τ (action A x)).mass‖ + ‖x‖ := norm_sub_le ..
+          ‖f x‖ ≤ ‖(B x).mass‖ + ‖x‖ := norm_sub_le ..
           _ ≤ 1 + (‖x-y‖ + ‖y‖) := add_le_add (pool_norm _) (norm_le_norm_sub_add _ _)
           _ ≤ _ := by simp [a] at d ⊢; linarith
       · norm_num [z]
@@ -56,12 +56,14 @@ private theorem ambient_flow (A : ι → ι → ℝ) (ρ : Pool ι) (τ : ℝ) (
   simpa only [one_smul] using h
 
 
-private theorem pool_flow (A : ι → ι → ℝ) (ρ p₀ : Pool ι) (τ : ℝ) :
+/-- Global logarithmic-time flow for a smooth, probability-valued response. -/
+theorem smooth_pool_flow (B : (ι → ℝ) → Pool ι) (p₀ : Pool ι)
+    (hs : ContDiff ℝ 1 (fun x => (B x).mass-x)) :
     ∃ p : ℝ → Pool ι, p 0 = p₀ ∧ ∀ t ≥ 0, HasDerivAt (fun s => (p s).mass)
-      (field A ρ τ (p t).mass) t := by
+      ((B (p t).mass).mass-(p t).mass) t := by
   classical
-  obtain ⟨x,h0,hx⟩ := ambient_flow A ρ τ p₀.mass
-  let b := fun t => response ρ τ (action A (x t))
+  obtain ⟨x,h0,hx⟩ := ambient_flow B hs p₀.mass
+  let b := fun t => B (x t)
   have hcoord t i : HasDerivAt (fun s => x s i) ((b t).mass i-x t i) t :=
     hasDerivAt_pi.mp (hx t) i
   have htotal (t) : HasDerivAt (fun s => ∑ i, x s i) (1-∑ i, x t i) t := by
@@ -101,7 +103,7 @@ def IsIPOHistory (A : ι → ι → ℝ) (ρ : Pool ι) (τ : ℝ) (p : ℝ → 
 theorem ipo_history_wellposed (A : ι → ι → ℝ) (ρ p₀ : Pool ι) (τ : ℝ) :
     ∃ p : ℝ → Pool ι, p 0 = p₀ ∧ IsIPOHistory A ρ τ p ∧
       ∀ q, q 0 = p₀ → IsIPOHistory A ρ τ q → EqOn p q (Ici 0) := by
-  obtain ⟨x,h0,hx⟩ := pool_flow A ρ p₀ τ
+  obtain ⟨x,h0,hx⟩ := smooth_pool_flow (fun x => response ρ τ (action A x)) p₀ (field_smooth A ρ τ)
   let p := fun t => x (Real.log (1+t))
   have p0 : p 0 = p₀ := by simpa [p] using h0
   refine ⟨p,p0,?_,?_⟩
