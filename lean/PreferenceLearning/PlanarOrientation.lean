@@ -126,7 +126,7 @@ theorem orientation_ray_crossing (P : Items → Items → ℝ) (hP : Admissible 
     fun h => div_neg_of_neg_of_pos (hNa ▸ mono (order.2 h)) (hZ b)⟩
 
 
-private theorem regular_orbit (f : Point → Point) (γ : ℝ → Point)
+theorem nonconstant_orbit_regular (f : Point → Point) (γ : ℝ → Point)
     (hd : ∀ t, HasDerivAt γ (f (γ t)) t) (hs : ∀ t, ContDiffAt ℝ 1 f (γ t))
     (hn : ∃ a b, γ a ≠ γ b) (u : ℝ) : f (γ u) ≠ 0 := by
   intro hz
@@ -247,7 +247,7 @@ theorem periodic_supporting_tangent (P : Items → Items → ℝ) (hP : Admissib
     linarith
   have dx : (f (γ t)).1 ≠ 0 := by
     intro he
-    have nonzero := regular_orbit f γ hd (fun s => (flow_smooth P hP ρ β (hγ s)).of_le (by simp)) hn t
+    have nonzero := nonconstant_orbit_regular f γ hd (fun s => (flow_smooth P hP ρ β (hγ s)).of_le (by simp)) hn t
     exact nonzero (by simpa [he] using tangent)
   have hk : scalar P hP (γ t) ≠ 0 := by
     rcases lt_or_gt_of_ne hnBT with h|h
