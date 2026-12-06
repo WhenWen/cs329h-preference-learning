@@ -80,4 +80,190 @@ theorem history_fit_speed {P : ι → ι → ℝ} (hP : Admissible P) :
        _ ≤ 2*1/m*(n/(1+t)) := by gcongr
        _ = _ := by ring
 
+
+/-- A stable scalar energy driven by inverse-square forcing decays at the same
+rate. A shifted time scale gives a strict supersolution even at time zero. -/
+private theorem inverse_square_comparison (E E' : ℝ → ℝ) {k A : ℝ}
+    (hk : 0 < k) (hA : 0 ≤ A) (pos : ∀ t ≥ 0, 0 ≤ E t)
+    (hd : ∀ t ≥ 0, HasDerivAt E (E' t) t)
+    (loss : ∀ t ≥ 0, E' t ≤ -k*E t+A/(1+t)^2) :
+    ∃ M ≥ 0, ∀ t ≥ 0, (1+t)^2*E t ≤ M := by
+  let a := 1+4/k
+  have ha : 1 ≤ a := by dsimp [a]; linarith [div_pos (by norm_num : (0:ℝ)<4) hk]
+  let M := max (a^2*E 0) (2*(a^2*A+1)/k)
+  have Mlo : 2*(a^2*A+1) ≤ M*k := (div_le_iff₀ hk).mp (le_max_right _ _)
+  have Mpos : 0 ≤ M := (mul_nonneg (sq_nonneg _) (pos 0 le_rfl)).trans (le_max_left _ _)
+  let H := fun t => (a+t)^2*E t
+  have der t (ht : 0 ≤ t) := (((hasDerivAt_id t).const_add a).pow 2).mul (hd t ht)
+  refine ⟨M,Mpos,fun t ht => ?_⟩
+  have bd : H t ≤ M := by
+    apply image_le_of_deriv_right_lt_deriv_boundary (f := H) (B := fun _ => M)
+      (B' := fun _ => 0) (a := 0) (b := t)
+      (fun u hu => (der u hu.1).continuousAt.continuousWithinAt)
+      (fun u hu => (der u hu.1).hasDerivWithinAt) _ (fun u => hasDerivAt_const u M) _ ⟨ht,le_rfl⟩
+    · simp [H,M]
+    · intro u hu he
+      change (a+u)^2*E u=M at he
+      have ht1 : 0 < 1+u := by linarith [hu.1]
+      have hu1 : 0 < a+u := by linarith [hu.1]
+      have hratio : (a+u)^2*(A/(1+u)^2) ≤ a^2*A := by
+        rw [← mul_div_assoc,div_le_iff₀ (sq_pos_of_pos ht1)]
+        have h : a+u ≤ a*(1+u) := by nlinarith [mul_le_mul_of_nonneg_right ha hu.1]
+        have hh := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hu1.le h 2) hA
+        nlinarith only [hh]
+      have l := mul_le_mul_of_nonneg_left (loss u hu.1) (sq_nonneg (a+u))
+      have ak : 4 ≤ k*(a+u) := by
+        have ha' : k*a=k+4 := by dsimp [a]; field_simp
+        nlinarith [mul_nonneg hk.le hu.1]
+      have d := mul_le_mul_of_nonneg_right ak (mul_nonneg hu1.le (pos u hu.1))
+      change (2:ℕ)*(a+u)^(2-1 : ℕ)*1*E u+(a+u)^2*E' u < 0
+      norm_num
+      nlinarith only [l,hratio,d,Mlo,show k*((a+u)^2*E u)=k*M by rw [he]]
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (by linarith : 1+t ≤ a+t) 2)
+    (pos t ht)).trans bd
+
+private theorem squared_tracking {d d' : ℝ → ι → ℝ} {k A : ℝ} (hk : 0 < k)
+    (_hA : 0 ≤ A) (dd : ∀ t ≥ 0, ∀ i, HasDerivAt (fun u => d u i) (d' t i) t)
+    (diss : ∀ t ≥ 0, (∑ i,d t i*d' t i) ≤ -k*(∑ i,(d t i)^2)
+       + ∑ i, |d t i| *(A/(1+t))) :
+    ∃ B ≥ 0, ∀ t ≥ 0, ∀ i, |d t i| ≤ B/(1+t) := by
+  let E := fun t => ∑ i,(d t i)^2
+  let E' := fun t => 2*∑ i,d t i*d' t i
+  have der t (ht : 0 ≤ t) : HasDerivAt E (E' t) t := by
+    convert HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => (dd t ht i).pow 2) using 1
+    simp only [E',mul_sum]; apply sum_congr rfl; intro i _; ring
+  let n : ℝ := Fintype.card ι
+  let F := n*A^2/k
+  have loss t (ht : 0 ≤ t) : E' t ≤ -k*E t+F/(1+t)^2 := by
+    have htime : 0 < 1+t := by linarith
+    have young (i) : 2*(|d t i| *(A/(1+t))) ≤ k*(d t i)^2+(A/(1+t))^2/k := by
+      rw [add_comm (k*_),← sub_le_iff_le_add,le_div_iff₀ hk]
+      nlinarith only [sq_nonneg (k*|d t i|-A/(1+t)),sq_abs (d t i),
+        show (k*|d t i|)^2=k^2*(d t i)^2 by rw [mul_pow,sq_abs]]
+    have sy := sum_le_sum (s := Finset.univ) (fun i _ => young i)
+    simp only [← mul_sum,sum_add_distrib,sum_const,card_univ,nsmul_eq_mul] at sy
+    have eqn : n*((A/(1+t))^2/k)=F/(1+t)^2 := by dsimp [F]; rw [div_pow]; ring
+    dsimp only [E',E]
+    nlinarith only [sy,diss t ht,eqn]
+  obtain ⟨M,hM,bound⟩ := inverse_square_comparison E E' hk (show 0 ≤ F by dsimp [F,n]; positivity)
+    (fun _ _ => sum_nonneg fun i _ => sq_nonneg _) der loss
+  refine ⟨Real.sqrt M,Real.sqrt_nonneg _,fun t ht i => ?_⟩
+  have htime : 0 < 1+t := by linarith
+  apply (le_div_iff₀ htime).mpr
+  have single : (d t i)^2 ≤ E t := single_le_sum (s := Finset.univ) (fun j _ => sq_nonneg _) (mem_univ _)
+  have sq : (|d t i| *(1+t))^2 ≤ (Real.sqrt M)^2 := by
+    rw [mul_pow,sq_abs,Real.sq_sqrt hM,mul_comm]
+    exact (mul_le_mul_of_nonneg_left single (sq_nonneg _)).trans (bound t ht)
+  nlinarith [Real.sqrt_nonneg M]
+
+omit [Nonempty ι] in
+private theorem target_centered (ρ : Pool ι) (τ : ℝ) (s : ι → ℝ) (hs : ∑ i,s i=0) (i : ι) :
+    targetLogits ρ τ s i = center (fun j => Real.log (ρ.mass j)) i + s i/τ := by
+  simp [targetLogits,center,sum_add_distrib,← sum_div,hs]; ring
+
+/-- In physical time the reward, logit, and policy all track their moving DPO
+values at inverse-history-mass rate, for every positive reward update speed. -/
+theorem finite_history_tracking {P : ι → ι → ℝ} (hP : Admissible P)
+    (ρ : Pool ι) {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (μ : ℝ → Pool ι)
+    (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x) (hc₀ : ∑ i,r 0 i = 0) :
+    ∃ C ≥ 0, ∀ t ≥ 0,
+      ‖r t-historyFit hP (μ t)‖ ≤ C/(1+t) ∧
+      ‖x t-targetLogits ρ τ (historyFit hP (μ t))‖ ≤ C/(1+t) ∧
+      ‖(softmax (x t)).mass-(dpoResponse P hP ρ τ (μ t)).mass‖ ≤ C/(1+t) := by
+  classical
+  let s := fun t => historyFit hP (μ t)
+  let v := deriv s
+  obtain ⟨A,hA,speed⟩ := history_fit_speed hP
+  have vel t (ht : 0 ≤ t) : HasDerivAt s (v t) t ∧ ∀ i,|v t i| ≤ A/(1+t) := by
+    obtain ⟨w,hw,bd⟩ := speed μ (fun u => softmax (x u)) (fun u hu i => (traj u hu i).2.2) t ht
+    have eq : v t=w := hw.deriv
+    exact eq ▸ ⟨hw,bd⟩
+  obtain ⟨R,X,b,hR,hX,hb,box⟩ := finite_history_confinement P hP ρ hα μ r x traj hc₀
+  obtain ⟨D,hD,range⟩ := uniform_fit_range P hP
+  obtain ⟨k,hk,coercive⟩ := reward_coercive_uniform P (R := D+2*R) (by positivity) hb
+  have sumder t (ht : 0 ≤ t) : HasDerivAt (fun u => ∑ i,r u i) 0 t := by
+    simpa only [← mul_sum,reward_gradient_sum P hP,mul_zero] using
+      HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => (traj t ht i).1)
+  have cent t (ht : 0 ≤ t) : ∑ i,r t i=0 := by
+    rw [← hc₀]
+    exact constant_of_has_deriv_right_zero (a := 0) (b := t)
+      (fun u hu => (sumder u hu.1).continuousAt.continuousWithinAt)
+      (fun u hu => (sumder u hu.1).hasDerivWithinAt) t ⟨ht,le_rfl⟩
+  let d := fun t => r t-s t
+  let g := fun t => rewardGradient P (μ t) (r t)
+  let d' := fun t i => -α*g t i-v t i
+  have dd t (ht : 0 ≤ t) i : HasDerivAt (fun u => d u i) (d' t i) t :=
+    ((traj t ht i).1).sub (hasDerivAt_pi.mp (vel t ht).1 i)
+  have curv t (ht : 0 ≤ t) : k*(∑ i,(d t i)^2) ≤ ∑ i,d t i*g t i := by
+    apply coercive (s t) _ (μ t) (r t) (fit_spec hP _).2 (fun i => ((box t ht).2.2 i).2)
+    · intro i j
+      have bd (l : ι) : |r t l| ≤ R := (norm_le_pi_norm (r t) l).trans (box t ht).1
+      exact (abs_sub ..).trans (by linarith [bd i,bd j])
+    · simp only [sum_sub_distrib,cent t ht,show ∑ i,s t i=0 from (fit_spec hP _).1,sub_self]
+    · intro i j
+      exact abs_le.mpr ⟨by linarith [range _ (s t) (fit_spec hP _).2 j i],
+        by linarith [range _ (s t) (fit_spec hP _).2 i j]⟩
+  obtain ⟨B,hB,rb⟩ := squared_tracking (d := d) (d' := d') (k := α*k) (mul_pos hα hk) hA dd (by
+    intro t ht
+    have split i : d t i*d' t i = -α*(d t i*g t i) + -(d t i*v t i) := by dsimp [d']; ring
+    simp only [split,sum_add_distrib,← mul_sum]
+    apply add_le_add
+    · nlinarith only [mul_le_mul_of_nonneg_left (curv t ht) hα.le]
+    · apply sum_le_sum
+      intro i _
+      calc _ ≤ |d t i*v t i| := neg_le_abs _
+           _ ≤ _ := by rw [abs_mul]; gcongr; exact (vel t ht).2 i)
+  let y := fun t => x t-targetLogits ρ τ (s t)
+  let f := fun t i => d t i/τ-v t i/τ
+  let y' := fun t i => -y t i+f t i
+  have dy t (ht : 0 ≤ t) i : HasDerivAt (fun u => y u i) (y' t i) t := by
+    have target u := target_centered ρ τ (s u) (fit_spec hP _).1 i
+    have dt := ((hasDerivAt_pi.mp (vel t ht).1 i).div_const τ).const_add (center (fun j => Real.log (ρ.mass j)) i)
+    have dt' : HasDerivAt (fun u => targetLogits ρ τ (s u) i) (v t i/τ) t :=
+      dt.congr_of_eventuallyEq (.of_forall target)
+    convert ((traj t ht i).2.1).sub dt' using 1
+    dsimp [y',y,f,d]
+    rw [target,target_centered ρ τ (r t) (cent t ht)]
+    ring
+  have force t (ht : 0 ≤ t) i : |f t i| ≤ ((B+A)/τ)/(1+t) := calc
+    _ ≤ |d t i/τ| + |v t i/τ| := abs_sub .. 
+    _ ≤ B/(1+t)/τ+A/(1+t)/τ := by rw [abs_div,abs_div,abs_of_pos hτ]; gcongr <;> first | exact rb t ht i | exact (vel t ht).2 i
+    _ = _ := by ring
+  obtain ⟨L,hL,lb⟩ := squared_tracking (d := y) (d' := y') (k := 1) (by norm_num)
+    (show 0 ≤ (B+A)/τ by positivity) dy (by
+      intro t ht
+      rw [mul_sum,← sum_add_distrib]
+      apply sum_le_sum
+      intro i _
+      have h := (le_abs_self (y t i*f t i)).trans
+        (show |y t i*f t i| ≤ |y t i| * (((B+A)/τ)/(1+t)) by rw [abs_mul]; gcongr; exact force t ht i)
+      dsimp [y']; nlinarith)
+  let sm := fun w : ι → ℝ => (softmax w).mass
+  have smooth : ContDiff ℝ 1 sm := by unfold sm softmax; fun_prop (disch := intro z; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
+  obtain ⟨K,hK⟩ := smooth.contDiffOn.exists_lipschitzOnWith
+    (s := Metric.closedBall 0 (X+L)) (by norm_num) (convex_closedBall _ _) (isCompact_closedBall _ _)
+  let C := B+L+(K:ℝ)*L
+  refine ⟨C,by dsimp [C]; positivity,fun t ht => ?_⟩
+  have time : 0 < 1+t := by linarith
+  have yn : ‖y t‖ ≤ L/(1+t) := (pi_norm_le_iff_of_nonneg (by positivity)).mpr (lb t ht)
+  have dn : ‖d t‖ ≤ B/(1+t) := (pi_norm_le_iff_of_nonneg (by positivity)).mpr (rb t ht)
+  have xl : x t ∈ Metric.closedBall 0 (X+L) := by simpa using (show ‖x t‖ ≤ X+L by linarith [(box t ht).2.1])
+  have yl : targetLogits ρ τ (s t) ∈ Metric.closedBall 0 (X+L) := by
+    have h : ‖x t-targetLogits ρ τ (s t)‖ ≤ L := yn.trans ((div_le_iff₀ time).mpr (by nlinarith [mul_nonneg hL ht]))
+    have := norm_sub_le (x t) (x t-targetLogits ρ τ (s t))
+    rw [sub_sub_cancel] at this
+    simpa using (show ‖targetLogits ρ τ (s t)‖ ≤ X+L by linarith [(box t ht).2.1])
+  have agree : (dpoResponse P hP ρ τ (μ t)).mass = sm (targetLogits ρ τ (s t)) := by
+    rw [dpo_response_eq_fit hP ρ _ τ (fit_spec hP _).2]
+    simp [sm,targetLogits,softmax_center,response,s]
+  have pb := hK.dist_le_mul (x := x t) (y := targetLogits ρ τ (s t)) xl yl
+  rw [dist_eq_norm,dist_eq_norm] at pb
+  have nonneg := mul_nonneg K.coe_nonneg hL
+  refine ⟨dn.trans (div_le_div_of_nonneg_right (by dsimp [C]; linarith) time.le),
+    yn.trans (div_le_div_of_nonneg_right (by dsimp [C]; linarith) time.le),?_⟩
+  rw [agree]
+  calc _ ≤ (K:ℝ)*‖y t‖ := pb
+       _ ≤ (K:ℝ)*(L/(1+t)) := by gcongr
+       _ ≤ C/(1+t) := by rw [← mul_div_assoc]; apply div_le_div_of_nonneg_right _ time.le; dsimp [C]; linarith
+
 end PreferenceLearning
