@@ -54,14 +54,13 @@ theorem reward_dissipative (P : ι → ι → ℝ) (μ : Pool ι) (s r : ι → 
       (mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr (link_strictMono.monotone h)))
 
 /-- Uniform curvature on a bounded reward set and a compact interior pool set. -/
-theorem reward_coercive (P : ι → ι → ℝ) (s : ι → ℝ) {R b : ℝ} (hR : 0 ≤ R) (hb : 0 < b)
-    (hsR : ∀ i j, |s i-s j| ≤ R) :
-    ∃ k > 0, ∀ (μ : Pool ι) (r : ι → ℝ), IsFit P μ s → (∀ i,b ≤ μ.mass i) →
-      (∀ i j, |r i-r j| ≤ R) → (∑ i,(r i-s i))=0 →
+theorem reward_coercive_uniform (P : ι → ι → ℝ) {R b : ℝ} (hR : 0 ≤ R) (hb : 0 < b) :
+    ∃ k > 0, ∀ (s : ι → ℝ), (∀ i j, |s i-s j| ≤ R) → ∀ (μ : Pool ι) (r : ι → ℝ),
+      IsFit P μ s → (∀ i,b ≤ μ.mass i) → (∀ i j, |r i-r j| ≤ R) → (∑ i,(r i-s i))=0 →
       k*(∑ i,(r i-s i)^2) ≤ ∑ i,(r i-s i)*rewardGradient P μ r i := by
   obtain ⟨m,hm,sl⟩ := link_slope_on hR
   let n : ℝ := Fintype.card ι
-  refine ⟨4*b*b*m*n,by dsimp [n]; positivity,fun μ r fit hμ hr hc => ?_⟩
+  refine ⟨4*b*b*m*n,by dsimp [n]; positivity,fun s hsR μ r fit hμ hr hc => ?_⟩
   let d := r-s
   have row i j : b*b*m*(d i-d j)^2 ≤ μ.mass i*μ.mass j*(d i-d j)*(link (r i-r j)-link (s i-s j)) := by
     obtain ⟨a,ha,eq⟩ := sl (r i-r j) (abs_le.mp (hr i j)) (s i-s j) (abs_le.mp (hsR i j))
@@ -78,5 +77,14 @@ theorem reward_coercive (P : ι → ι → ℝ) (s : ι → ℝ) {R b : ℝ} (hR
     ring
   calc _ = 2*∑ i,∑ j,b*b*m*(d i-d j)^2 := by simp only [← mul_sum,var]; dsimp only [d,Pi.sub_apply]; ring
        _ ≤ _ := (mul_le_mul_of_nonneg_left (sum_le_sum fun i _ => sum_le_sum fun j _ => row i j) (by norm_num : (0:ℝ) ≤ 2)).trans_eq (reward_gradient_pairing P μ s r fit).symm
+
+/-- Specialization to a fixed reward target. -/
+theorem reward_coercive (P : ι → ι → ℝ) (s : ι → ℝ) {R b : ℝ} (hR : 0 ≤ R) (hb : 0 < b)
+    (hsR : ∀ i j, |s i-s j| ≤ R) :
+    ∃ k > 0, ∀ (μ : Pool ι) (r : ι → ℝ), IsFit P μ s → (∀ i,b ≤ μ.mass i) →
+      (∀ i j, |r i-r j| ≤ R) → (∑ i,(r i-s i))=0 →
+      k*(∑ i,(r i-s i)^2) ≤ ∑ i,(r i-s i)*rewardGradient P μ r i := by
+  obtain ⟨k,hk,coercive⟩ := reward_coercive_uniform P hR hb
+  exact ⟨k,hk,coercive s hsR⟩
 
 end PreferenceLearning
