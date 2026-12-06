@@ -34,15 +34,15 @@ def IsOrbitSection (f : Point → Point) (U : Set Point) (γ : ℝ → Point)
   ∃ a > 0, ∀ s, |s| < a → ∀ t ∈ Icc 0 (T+1),
     X (t,s) ∈ U ∧ HasDerivAt (fun t => X (t,s)) (f (X (t,s))) t
 
-/-- A regular prime closed trajectory of any smooth field on an open planar
-domain admits a genuine local first return. The initial section, neighbouring
-solutions, time, and return coordinate are all constructed from the ODE. -/
-theorem periodic_orbit_first_return (f : Point → Point) (U : Set Point) (hU : IsOpen U)
+/-- Construct the return on the line through γ(0) in the given direction.
+A nonconstant orbit supplies the regularity used to certify transversality. -/
+theorem periodic_orbit_first_return_on_segment (f : Point → Point) (U : Set Point) (hU : IsOpen U)
     (hf : ∀ x ∈ U, ContDiffAt ℝ ∞ f x) (γ : ℝ → Point) (inU : ∀ t, γ t ∈ U)
     (dγ : ∀ t, HasDerivAt γ (f (γ t)) t)
     {T : ℝ} (hT : 0 < T) (period : Function.Periodic γ T)
-    (first : ∀ t ∈ Ioo 0 T, γ t ≠ γ 0) :
-    ∃ (v : Point) (X : Point → Point) (time R : ℝ → ℝ),
+    (first : ∀ t ∈ Ioo 0 T, γ t ≠ γ 0) (v : Point)
+    (transverse : f (γ 0) ≠ 0 → signedArea (f (γ 0)) v ≠ 0) :
+    ∃ (X : Point → Point) (time R : ℝ → ℝ),
       IsOrbitSection f U γ T v X ∧ IsFirstSectionReturn X T time R ∧
       ContDiffAt ℝ 2 time 0 ∧ ContDiffAt ℝ 2 R 0 ∧
       HasDerivAt R (Real.exp (∫ t in (0:ℝ)..T, divergence f (γ t))) 0 := by
@@ -62,12 +62,7 @@ theorem periodic_orbit_first_return (f : Point → Point) (U : Set Point) (hU : 
     have eq := uniq (fun _ => γ 0) (fun t => by rw [(germ 0).eq_of_nhds,zero]; exact hasDerivAt_const ..) rfl
     exact first (T/2) ⟨half_pos hT,half_lt_self hT⟩ (congrFun eq (T/2)).symm
   let w := f (γ 0)
-  let v := (-w.2,w.1)
-  have trans : signedArea w v ≠ 0 := by
-    change w.1*w.1-w.2*(-w.2) ≠ 0
-    have hn : w.1 ≠ 0 ∨ w.2 ≠ 0 := by
-      by_contra! h; exact velocity (Prod.ext h.1 h.2)
-    rcases hn with h|h <;> nlinarith [sq_pos_of_ne_zero h,sq_nonneg w.1,sq_nonneg w.2]
+  have trans : signedArea w v ≠ 0 := transverse velocity
   let line := fun s : ℝ => γ 0+s • v
   let X := fun z : Point => compactFlow F hF cF (line z.2) z.1
   have sm : ContDiff ℝ ∞ X := (compactFlow_smooth F hF cF).comp
@@ -164,7 +159,28 @@ theorem periodic_orbit_first_return (f : Point → Point) (U : Set Point) (hU : 
   obtain ⟨time,R,returns,ct,cr,der⟩ := exists_first_section_return f X
     (fun _ => (contDiff_infty.mp sm 2).contDiffAt) (fun t => by rw [on]; exact (hf _ (inU t)).of_le (by simp))
     ode hT (by rw [on,on]; simpa using period 0) (fun t ht => by rw [on,on]; exact first t ht) st
-  exact ⟨v,X,time,R,sec,returns,ct,cr,by simpa only [on] using der⟩
+  exact ⟨X,time,R,sec,returns,ct,cr,by simpa only [on] using der⟩
+
+/-- A regular prime closed trajectory of any smooth field on an open planar
+domain admits a genuine local first return. The initial section, neighbouring
+solutions, time, and return coordinate are all constructed from the ODE. -/
+theorem periodic_orbit_first_return (f : Point → Point) (U : Set Point) (hU : IsOpen U)
+    (hf : ∀ x ∈ U, ContDiffAt ℝ ∞ f x) (γ : ℝ → Point) (inU : ∀ t, γ t ∈ U)
+    (dγ : ∀ t, HasDerivAt γ (f (γ t)) t)
+    {T : ℝ} (hT : 0 < T) (period : Function.Periodic γ T)
+    (first : ∀ t ∈ Ioo 0 T, γ t ≠ γ 0) :
+    ∃ (v : Point) (X : Point → Point) (time R : ℝ → ℝ),
+      IsOrbitSection f U γ T v X ∧ IsFirstSectionReturn X T time R ∧
+      ContDiffAt ℝ 2 time 0 ∧ ContDiffAt ℝ 2 R 0 ∧
+      HasDerivAt R (Real.exp (∫ t in (0:ℝ)..T, divergence f (γ t))) 0 := by
+  let w := f (γ 0)
+  let v := (-w.2,w.1)
+  have trans (velocity : w ≠ 0) : signedArea w v ≠ 0 := by
+    change w.1*w.1-w.2*(-w.2) ≠ 0
+    have hn : w.1 ≠ 0 ∨ w.2 ≠ 0 := by
+      by_contra! h; exact velocity (Prod.ext h.1 h.2)
+    rcases hn with h|h <;> nlinarith [sq_pos_of_ne_zero h,sq_nonneg w.1,sq_nonneg w.2]
+  exact ⟨v,periodic_orbit_first_return_on_segment f U hU hf γ inU dγ hT period first v trans⟩
 
 /-- The actual three-option DPO field admits the transverse return with its
 divergence multiplier about every prime periodic interior trajectory. -/

@@ -88,4 +88,34 @@ theorem dpo_periodic_multiplier_attraction (P : Items → Items → ℝ) (hP : A
   exact ⟨v,X,time,R,sec,ret,ct,cr,der,der.deriv ▸ Real.exp_pos _,der.deriv ▸ bound,small,
     periodic_orbit_attracting f triangle op smooth γ inside dγ hT per first (bound.trans small)⟩
 
+
+/-- The same multiplier and attraction hold on every prescribed transverse
+line through the orbit, after shortening the section about its crossing. -/
+theorem dpo_periodic_multiplier_on_transverse_segment (P : Items → Items → ℝ) (hP : Admissible P)
+    (ρ : Pool Items) {β T : ℝ} (hβ : 0 < β) (hT : 0 < T)
+    (γ : ℝ → Point) (inside : ∀ t, γ t ∈ triangle)
+    (dγ : ∀ t, HasDerivAt γ (planarFlow P hP ρ β (γ t)) t)
+    (per : Function.Periodic γ T) (least : ∀ t > 0, Function.Periodic γ t → T ≤ t)
+    (v : Point) (transverse : signedArea (planarFlow P hP ρ β (γ 0)) v ≠ 0) :
+    let f := planarFlow P hP ρ β
+    ∃ (X : Point → Point) (time R : ℝ → ℝ),
+      IsOrbitSection f triangle γ T v X ∧ IsFirstSectionReturn X T time R ∧
+      ContDiffAt ℝ 2 time 0 ∧ ContDiffAt ℝ 2 R 0 ∧
+      HasDerivAt R (Real.exp (∫ t in (0:ℝ)..T, divergence f (γ t))) 0 ∧
+      0 < deriv R 0 ∧ deriv R 0 < Real.exp (-2*T) ∧ Real.exp (-2*T) < 1 ∧
+      LocallyAttractingOrbit f triangle γ := by
+  intro f
+  have op : IsOpen triangle := by
+    apply IsOpen.inter (isOpen_lt continuous_const continuous_fst)
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_const (continuous_const.sub continuous_fst |>.sub continuous_snd))
+  have smooth x (hx : x ∈ triangle) : ContDiffAt ℝ ∞ f x := flow_smooth P hP ρ β hx
+  have first := first_of_least_period f triangle op smooth γ inside dγ hT per least
+  obtain ⟨X,time,R,sec,ret,ct,cr,der⟩ := periodic_orbit_first_return_on_segment f triangle op smooth
+    γ inside dγ hT per first v (fun _ => transverse)
+  obtain ⟨_,_,_,R₀,_,_,_,_,der₀,pos₀,bd₀,subunit,attr⟩ :=
+    dpo_periodic_multiplier_attraction P hP ρ hβ hT γ inside dγ per least
+  have eq : deriv R 0=deriv R₀ 0 := der.deriv.trans der₀.deriv.symm
+  exact ⟨X,time,R,sec,ret,ct,cr,der,eq ▸ pos₀,eq ▸ bd₀,subunit,attr⟩
+
 end PreferenceLearning.Planar
