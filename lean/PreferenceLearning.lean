@@ -13,3 +13,4 @@ import PreferenceLearning.ResponseBounds
 import PreferenceLearning.FitCalculus
 import PreferenceLearning.DpoHistory
 import PreferenceLearning.PlanarCurl
+import PreferenceLearning.PlanarDivergence

@@ -21,7 +21,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Partial | `dpo_on_policy_target` and `dpo_history_existence_confinement` prove uniqueness of the equilibrium and compact interior confinement. Local exponential stability remains. |
 | `cor:strong-averaging` | Strong regularization under history sampling | Proved | `dpo_strong_history` proves the stated temperature threshold and global convergence of the running pool and the instantaneous DPO response. |
 | `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Proved | `Planar.scalar_residual`, `Planar.exact_iff_logOdds`, `Planar.reward_coordinate_diffeomorphism`, and `Planar.reward_jacobian` cover the residual, sign, smooth inverse, partial derivatives, and positive determinant. |
-| `lem:T5c3-divergence` | Planar divergence identity | Open in Lean | Pointwise identity and orbit integral |
+| `lem:T5c3-divergence` | Planar divergence identity | Proved | `Planar.planar_flow_eq_dpo` identifies the vector field, `Planar.divergence_identity` computes its divergence, and `Planar.divergence_period` integrates it over a period. |
 | `lem:T5c3-curl` | Strict curl sign | Proved | `Planar.reward_curl` identifies the actual partial derivatives and strict sign. `Planar.curl_form_pullback` proves the change-of-coordinates identity. |
 | `lem:T5c3-orientation` | Orientation of a periodic orbit | Open in Lean | Orbit orientation for each residual sign |
 | `lem:T5c3-multiplier` | Attraction of a hypothetical orbit | Open in Lean | Return-map derivative and strict attraction |

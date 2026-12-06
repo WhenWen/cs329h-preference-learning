@@ -128,14 +128,14 @@ private theorem masses_pos {p : Point} (h : p ∈ triangle) (i : Items) : 0 < ma
   fin_cases i
   exacts [h.1,h.2.1,h.2.2]
 
-private noncomputable def poolAt (p : Point) : Pool Items := by
+noncomputable def poolAt (p : Point) : Pool Items := by
   classical
   exact if h : p ∈ triangle then ⟨masses p,masses_pos h,masses_total p⟩ else softmax (fun _ => 0)
 
-private theorem poolAt_mass {p : Point} (h : p ∈ triangle) : (poolAt p).mass = masses p := by
+theorem poolAt_mass {p : Point} (h : p ∈ triangle) : (poolAt p).mass = masses p := by
   simp [poolAt,h]
 
-private noncomputable def fitted (P : Items → Items → ℝ) (hP : Admissible P) (p : Point) :=
+noncomputable def fitted (P : Items → Items → ℝ) (hP : Admissible P) (p : Point) :=
   (weighted_ranking P hP (poolAt p)).exists.choose
 
 noncomputable def toReward (P : Items → Items → ℝ) (hP : Admissible P) (p : Point) : Point :=
@@ -176,7 +176,7 @@ private theorem fitFromResidual (P : Items → Items → ℝ) (hP : Admissible P
   rw [Fin.sum_univ_three]
   fin_cases i <;> simp [z,sk 2 0,sk 0 1,sk 1 2,e0,e1,e2] <;> ring
 
-private theorem edge_smooth (i : Items) : ContDiff ℝ ∞ (fun w => edgeScores w i) := by
+theorem edge_smooth (i : Items) : ContDiff ℝ ∞ (fun w => edgeScores w i) := by
   fin_cases i <;> dsimp [edgeScores,Real.sigmoid_def] <;> fun_prop (disch := intros; positivity)
 
 private theorem residual_smooth (P : Items → Items → ℝ) (i : Items) :
