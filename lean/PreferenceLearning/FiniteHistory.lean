@@ -120,19 +120,12 @@ def IsRlhfHistory (P : ι → ι → ℝ) (ρ : Pool ι) (τ α : ℝ)
 
 /-- Every centered reward trajectory has bounded coordinates, independently of
 the time-dependent sampling pool. -/
-theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
-    {α : ℝ} (hα : 0 < α) (μ : ℝ → Pool ι) (r : ℝ → ι → ℝ)
-    (hd : ∀ t ≥ 0, ∀ i, HasDerivAt (fun u => r u i) (-α*rewardGradient P (μ t) (r t) i) t)
-    (h₀ : ∑ i,r 0 i = 0) : ∃ R ≥ 0, ∀ t ≥ 0, ∀ i, |r t i| ≤ R := by
+theorem history_reward_bound_uniform (P : ι → ι → ℝ) (hP : Admissible P)
+    {α : ℝ} (hα : 0 < α) {N : ℝ} (hN : 0 ≤ N) : ∃ R ≥ 0,
+    ∀ (μ : ℝ → Pool ι) (r : ℝ → ι → ℝ),
+      (∀ t ≥ 0, ∀ i, HasDerivAt (fun u => r u i) (-α*rewardGradient P (μ t) (r t) i) t) →
+      (∑ i,r 0 i)=0 → ‖r 0‖ ≤ N → ∀ t ≥ 0, ∀ i, |r t i| ≤ R := by
   classical
-  have ds t (ht : 0 ≤ t) : HasDerivAt (fun u => ∑ i,r u i) 0 t := by
-    simpa only [← mul_sum,reward_gradient_sum P hP,mul_zero] using
-      HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hd t ht i)
-  have cent t (ht : 0 ≤ t) : ∑ i,r t i=0 := by
-    rw [← h₀]
-    exact constant_of_has_deriv_right_zero (a := 0) (b := t)
-      (fun u hu => (ds u hu.1).continuousAt.continuousWithinAt)
-      (fun u hu => (ds u hu.1).hasDerivWithinAt) t ⟨ht,le_rfl⟩
   obtain ⟨k,_,hk⟩ := exists_max_image Finset.univ (fun a : ι × ι => P a.1 a.2) univ_nonempty
   let p := P k.1 k.2
   have hp : 0 < p := hP.pos _ _
@@ -150,19 +143,33 @@ theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
     rw [← lz]
     exact link_strictMono (by dsimp [C]; linarith [le_abs_self z,abs_nonneg z]))
   let n : ℝ := Fintype.card ι
-  let e := fun (U : Finset ι) => (∑ i ∈ U,r 0 i) - C*U.card*(n-U.card)
-  obtain ⟨U,_,hU⟩ := exists_max_image Finset.univ e univ_nonempty
-  let M := max 0 (e U)
-  have bounds := reward_cut_confinement P hP hα cut μ r hd
-    (M := M) (fun V => (hU V (mem_univ _)).trans (le_max_right _ _)) cent (le_max_left _ _)
+  let M := n*N
   let B := |M|+|C*(n-1)|
   have bpos : 0 ≤ B := by dsimp [B]; positivity
+  refine ⟨(n+1)*B,by dsimp [n]; positivity,fun μ r hd h₀ init => ?_⟩
+  have ds t (ht : 0 ≤ t) : HasDerivAt (fun u => ∑ i,r u i) 0 t := by
+    simpa only [← mul_sum,reward_gradient_sum P hP,mul_zero] using
+      HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hd t ht i)
+  have cent t (ht : 0 ≤ t) : ∑ i,r t i=0 := by
+    rw [← h₀]
+    exact constant_of_has_deriv_right_zero (a := 0) (b := t)
+      (fun u hu => (ds u hu.1).continuousAt.continuousWithinAt)
+      (fun u hu => (ds u hu.1).hasDerivWithinAt) t ⟨ht,le_rfl⟩
+  have ini (V : Finset ι) : (∑ i ∈ V,r 0 i)-C*V.card*(n-V.card) ≤ M := by
+    have hc : (V.card : ℝ) ≤ n := by dsimp [n]; exact_mod_cast card_le_univ V
+    have sum := sum_le_sum (s := V) (fun i _ => (le_abs_self (r 0 i)).trans ((norm_le_pi_norm _ i).trans init))
+    simp only [sum_const,nsmul_eq_mul] at sum
+    dsimp only [M]
+    nlinarith only [sum,mul_le_mul_of_nonneg_right hc hN,mul_nonneg
+      (show 0 ≤ C*V.card by dsimp [C]; positivity) (sub_nonneg.mpr hc)]
+  have bounds := reward_cut_confinement P hP hα cut μ r hd ini cent (show 0 ≤ M by dsimp [M,n]; positivity)
   have ub t (ht : 0 ≤ t) i : r t i ≤ B := by
     have hh := bounds t ht {i}
     simp only [sum_singleton,Finset.card_singleton,Nat.cast_one,mul_one] at hh
     change r t i-C*(n-1) ≤ M at hh
     dsimp [B]; linarith [le_abs_self M,le_abs_self (C*(n-1))]
-  refine ⟨(n+1)*B,by dsimp [n]; positivity,fun t ht i => abs_le.mpr ⟨?_,?_⟩⟩
+  intro t ht i
+  apply abs_le.mpr ⟨?_,?_⟩
   · let V := Finset.univ.erase i
     have hh := sum_le_sum (s := V) (fun j _ => ub t ht j)
     have eqn := sum_erase_add Finset.univ (r t) (mem_univ i)
@@ -174,21 +181,40 @@ theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
   · exact (ub t ht i).trans (by nlinarith [mul_nonneg (show 0 ≤ n by dsimp [n]; positivity) bpos])
 
 
+/-- Uniform reward confinement specialized to one initial reward. -/
+theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
+    {α : ℝ} (hα : 0 < α) (μ : ℝ → Pool ι) (r : ℝ → ι → ℝ)
+    (hd : ∀ t ≥ 0, ∀ i, HasDerivAt (fun u => r u i) (-α*rewardGradient P (μ t) (r t) i) t)
+    (h₀ : ∑ i,r 0 i = 0) : ∃ R ≥ 0, ∀ t ≥ 0, ∀ i, |r t i| ≤ R := by
+  obtain ⟨R,hR,bd⟩ := history_reward_bound_uniform P hP hα (norm_nonneg (r 0))
+  exact ⟨R,hR,bd μ r hd h₀ le_rfl⟩
+
 /-- On every physical-time trajectory the logits stay in a ball and both the
 current policy and its arithmetic history stay uniformly in the simplex interior. -/
-theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
-    (ρ : Pool ι) {τ α : ℝ} (hα : 0 < α) (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ)
-    (traj : IsRlhfHistory P ρ τ α μ r x) (h₀ : ∑ i,r 0 i = 0) :
-    ∃ R X b : ℝ, 0 ≤ R ∧ 0 ≤ X ∧ 0 < b ∧ ∀ t ≥ 0,
-      ‖r t‖ ≤ R ∧ ‖x t‖ ≤ X ∧ ∀ i,b ≤ (softmax (x t)).mass i ∧ b ≤ (μ t).mass i := by
+theorem finite_history_confinement_uniform (P : ι → ι → ℝ) (hP : Admissible P)
+    (ρ : Pool ι) {τ α N b₀ : ℝ} (hα : 0 < α) (hN : 0 ≤ N) (hb₀ : 0 < b₀) :
+    ∃ R X b : ℝ, 0 ≤ R ∧ 0 ≤ X ∧ 0 < b ∧
+      ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), IsRlhfHistory P ρ τ α μ r x →
+        (∑ i,r 0 i)=0 → ‖r 0‖ ≤ N → ‖x 0‖ ≤ N → (∀ i,b₀ ≤ (μ 0).mass i) →
+        ∀ t ≥ 0, ‖r t‖ ≤ R ∧ ‖x t‖ ≤ X ∧ ∀ i,b ≤ (softmax (x t)).mass i ∧ b ≤ (μ t).mass i := by
   classical
-  obtain ⟨R,hR,rbd⟩ := history_reward_bound P hP hα μ r (fun t ht i => (traj t ht i).1) h₀
-  have rn t (ht : 0 ≤ t) : ‖r t‖ ≤ R := (pi_norm_le_iff_of_nonneg hR).mpr (rbd t ht)
+  obtain ⟨R,hR,rbd⟩ := history_reward_bound_uniform P hP hα hN
   have tgt : Continuous (targetLogits ρ τ) := by unfold targetLogits center; fun_prop
   obtain ⟨u,_,umax⟩ := (isCompact_closedBall (0 : ι → ℝ) R).exists_isMaxOn
     ⟨0,Metric.mem_closedBall_self hR⟩ tgt.norm.continuousOn
-  let X := ‖x 0‖+‖targetLogits ρ τ u‖+1
+  let X := N+‖targetLogits ρ τ u‖+1
   have hX : 0 < X := by dsimp [X]; positivity
+  have cont i : Continuous (fun w : ι → ℝ => (softmax w).mass i) := by
+    unfold softmax; fun_prop (disch := intro y; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
+  choose z hz zm using (fun i => (isCompact_closedBall (0 : ι → ℝ) X).exists_isMinOn
+    ⟨0,Metric.mem_closedBall_self hX.le⟩ (cont i).continuousOn)
+  let floor := fun i => min ((softmax (z i)).mass i) b₀
+  obtain ⟨k,_,hk⟩ := exists_min_image Finset.univ floor univ_nonempty
+  let b := floor k
+  have hb : 0 < b := lt_min ((softmax _).positive _) hb₀
+  refine ⟨R,X,b,hR,hX.le,hb,fun μ r x traj hc₀ rinit xinit floor0 => ?_⟩
+  have rn t (ht : 0 ≤ t) : ‖r t‖ ≤ R := (pi_norm_le_iff_of_nonneg hR).mpr
+    (rbd μ r (fun u hu i => (traj u hu i).1) hc₀ rinit t ht)
   have xn (t) (ht : 0 ≤ t) : ‖x t‖ ≤ X := by
     apply (pi_norm_le_iff_of_nonneg hX.le).mpr
     intro i
@@ -209,17 +235,10 @@ theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
         rw [mul_sub,he]
         dsimp [X]; linarith [norm_nonneg (x 0)]
     exact abs_le.mpr ⟨by linarith [side (-1) (by norm_num)],by simpa using side 1 (by norm_num)⟩
-  have cont i : Continuous (fun w : ι → ℝ => (softmax w).mass i) := by
-    unfold softmax; fun_prop (disch := intro y; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
-  choose z hz zm using (fun i => (isCompact_closedBall (0 : ι → ℝ) X).exists_isMinOn
-    ⟨0,Metric.mem_closedBall_self hX.le⟩ (cont i).continuousOn)
-  let floor := fun i => min ((softmax (z i)).mass i) ((μ 0).mass i)
-  obtain ⟨k,_,hk⟩ := exists_min_image Finset.univ floor univ_nonempty
-  let b := floor k
-  have hb : 0 < b := lt_min ((softmax _).positive _) ((μ 0).positive _)
   have pol t (ht : 0 ≤ t) i : b ≤ (softmax (x t)).mass i :=
     ((hk i (mem_univ _)).trans (min_le_left _ _)).trans (zm i (by simpa using xn t ht))
-  refine ⟨R,X,b,hR,hX.le,hb,fun t ht => ⟨rn t ht,xn t ht,fun i => ⟨pol t ht i,?_⟩⟩⟩
+  intro t ht
+  refine ⟨rn t ht,xn t ht,fun i => ⟨pol t ht i,?_⟩⟩
   let g := fun s : ℝ => (1+s)*((μ s).mass i-b)
   have dg s (hs : 0 ≤ s) : HasDerivAt g ((softmax (x s)).mass i-b) s := by
     convert ((hasDerivAt_id s).const_add 1).mul (((traj s hs i).2.2).sub_const b) using 1
@@ -230,11 +249,23 @@ theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
     (fun s hs => (dg s hs).continuousAt.continuousWithinAt)
     (fun s hs => (dg s (interior_subset hs)).hasDerivWithinAt)
     (fun s hs => sub_nonneg.mpr (pol s (interior_subset hs) i))
-  have init : b ≤ (μ 0).mass i := (hk i (mem_univ _)).trans (min_le_right _ _)
+  have init : b ≤ (μ 0).mass i := ((hk i (mem_univ _)).trans (min_le_right _ _)).trans (floor0 i)
   have val := mon self_mem_Ici ht ht
   dsimp [g] at val
   by_contra! hh
   have hn := mul_neg_of_pos_of_neg (show 0 < 1+t by linarith) (sub_neg.mpr hh)
   linarith
+
+/-- Confinement for a single full-support initial pool. -/
+theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
+    (ρ : Pool ι) {τ α : ℝ} (hα : 0 < α) (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ)
+    (traj : IsRlhfHistory P ρ τ α μ r x) (h₀ : ∑ i,r 0 i = 0) :
+    ∃ R X b : ℝ, 0 ≤ R ∧ 0 ≤ X ∧ 0 < b ∧ ∀ t ≥ 0,
+      ‖r t‖ ≤ R ∧ ‖x t‖ ≤ X ∧ ∀ i,b ≤ (softmax (x t)).mass i ∧ b ≤ (μ t).mass i := by
+  classical
+  obtain ⟨i,_,hi⟩ := exists_min_image Finset.univ (μ 0).mass univ_nonempty
+  obtain ⟨R,X,b,hR,hX,hb,box⟩ := finite_history_confinement_uniform P hP ρ (τ := τ) hα
+    (show 0 ≤ max ‖r 0‖ ‖x 0‖ from (norm_nonneg _).trans (le_max_left _ _)) ((μ 0).positive i)
+  exact ⟨R,X,b,hR,hX,hb,box μ r x traj h₀ (le_max_left _ _) (le_max_right _ _) (fun j => hi j (mem_univ _))⟩
 
 end PreferenceLearning

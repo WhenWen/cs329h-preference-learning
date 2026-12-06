@@ -153,6 +153,46 @@ private theorem perturbed_dpo_attraction {P : ι → ι → ℝ} (hP : Admissibl
   rw [dist_eq_norm]
   linarith [norm_sub_le_norm_sub_add_norm_sub (γ t).mass (y T).mass z.mass,hS s late]
 
+/-- Once the mean converges to a fixed policy, tracking and continuity of the
+centered fit give convergence of the reward, logits, and current policy. -/
+theorem finite_history_limits_of_mean {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
+    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z)
+    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x)
+    (hc₀ : ∑ i,r 0 i=0) (μlim : Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass)) :
+    Tendsto r atTop (𝓝 (historyFit hP z)) ∧
+    Tendsto x atTop (𝓝 (targetLogits ρ τ (historyFit hP z))) ∧
+    Tendsto (fun t => (softmax (x t)).mass) atTop (𝓝 z.mass) := by
+  obtain ⟨C,hC,tracking⟩ := finite_history_tracking hP ρ hτ hα μ r x traj hc₀
+  have spec (q : Pool ι) : (∑ i,historyFit hP q i)=0 ∧ IsFit P q (historyFit hP q) :=
+    ⟨(weighted_ranking P hP q).exists.choose_spec.1,(weighted_ranking P hP q).exists.choose_spec.2.2.1⟩
+  obtain ⟨g,hg,hgz,agree,_⟩ := fit_smooth_implicit hP z _ (spec z).2 (spec z).1
+  have slim : Tendsto (fun t => historyFit hP (μ t)) atTop (𝓝 (historyFit hP z)) := by
+    rw [← hgz]
+    apply (hg.continuousAt.tendsto.comp μlim).congr'
+    filter_upwards [μlim.eventually agree] with t ht
+    exact centered_fit_unique (ht.2 _ rfl) (spec _).2 ht.1 (spec _).1
+  have tgt : Continuous (targetLogits ρ τ) := by unfold targetLogits center; fun_prop
+  have targetlim := (tgt.continuousAt (x := historyFit hP z)).tendsto.comp slim
+  have decay : Tendsto (fun t : ℝ => C/(1+t)) atTop (𝓝 0) := by
+    simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left atTop 1 tendsto_id)).const_mul C
+  have transfer (a g : ℝ → ι → ℝ) (l : ι → ℝ) (hg : Tendsto g atTop (𝓝 l))
+      (bd : ∀ t ≥ 0, ‖a t-g t‖ ≤ C/(1+t)) : Tendsto a atTop (𝓝 l) := by
+    have hn := squeeze_zero' (.of_forall fun t => norm_nonneg (a t-g t))
+      ((eventually_ge_atTop 0).mono fun t ht => bd t ht) decay
+    have h := (tendsto_zero_iff_norm_tendsto_zero.mpr hn).add hg
+    simpa using h
+  have xlim := transfer x _ _ targetlim (fun t ht => (tracking t ht).2.1)
+  have sm : Continuous (fun w : ι → ℝ => (softmax w).mass) := by
+    unfold softmax; fun_prop (disch := intro w; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
+  refine ⟨transfer r _ _ slim (fun t ht => (tracking t ht).1),xlim,?_⟩
+  have hit := sm.continuousAt.tendsto.comp xlim
+  obtain ⟨s,hs,hz⟩ := hz
+  have target : (softmax (targetLogits ρ τ (historyFit hP z))).mass=z.mass := by
+    rw [targetLogits,softmax_center]
+    change (response ρ τ _).mass=_
+    rw [← dpo_response_eq_fit hP ρ z τ (spec z).2,dpo_response_eq_fit hP ρ z τ hs,hz]
+  simpa only [Function.comp_def,target] using hit
+
 /-- Conditional global attraction in the finite-update-speed history proposition.
 Every physical-time RLHF history tends to the DPO fixed policy whenever the exact
 DPO histories do. The history, reward, logits and current policy all converge. -/
@@ -188,35 +228,7 @@ theorem finite_history_global_convergence {P : ι → ι → ℝ} (hP : Admissib
   have μlim : Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass) := (lim.comp lt).congr'
     ((eventually_ge_atTop (0:ℝ)).mono fun t ht => by
       simp only [Function.comp_apply,γ,time,Real.exp_log (show 0 < 1+t by linarith),add_sub_cancel_left])
-  have spec (q : Pool ι) : (∑ i,historyFit hP q i)=0 ∧ IsFit P q (historyFit hP q) :=
-    ⟨(weighted_ranking P hP q).exists.choose_spec.1,(weighted_ranking P hP q).exists.choose_spec.2.2.1⟩
-  obtain ⟨g,hg,hgz,agree,_⟩ := fit_smooth_implicit hP z _ (spec z).2 (spec z).1
-  have slim : Tendsto (fun t => historyFit hP (μ t)) atTop (𝓝 (historyFit hP z)) := by
-    rw [← hgz]
-    apply (hg.continuousAt.tendsto.comp μlim).congr'
-    filter_upwards [μlim.eventually agree] with t ht
-    exact centered_fit_unique (ht.2 _ rfl) (spec _).2 ht.1 (spec _).1
-  have tgt : Continuous (targetLogits ρ τ) := by unfold targetLogits center; fun_prop
-  have targetlim := (tgt.continuousAt (x := historyFit hP z)).tendsto.comp slim
-  have decay : Tendsto (fun t : ℝ => C/(1+t)) atTop (𝓝 0) := by
-    simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left atTop 1 tendsto_id)).const_mul C
-  have transfer (a g : ℝ → ι → ℝ) (l : ι → ℝ) (hg : Tendsto g atTop (𝓝 l))
-      (bd : ∀ t ≥ 0, ‖a t-g t‖ ≤ C/(1+t)) : Tendsto a atTop (𝓝 l) := by
-    have hn := squeeze_zero' (.of_forall fun t => norm_nonneg (a t-g t))
-      ((eventually_ge_atTop 0).mono fun t ht => bd t ht) decay
-    have h := (tendsto_zero_iff_norm_tendsto_zero.mpr hn).add hg
-    simpa using h
-  have xlim := transfer x _ _ targetlim (fun t ht => (tracking t ht).2.1)
-  have sm : Continuous (fun w : ι → ℝ => (softmax w).mass) := by
-    unfold softmax; fun_prop (disch := intro w; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
-  refine ⟨μlim,transfer r _ _ slim (fun t ht => (tracking t ht).1),xlim,?_⟩
-  have hit := sm.continuousAt.tendsto.comp xlim
-  obtain ⟨s,hs,hz⟩ := hz
-  have target : (softmax (targetLogits ρ τ (historyFit hP z))).mass=z.mass := by
-    rw [targetLogits,softmax_center]
-    change (response ρ τ _).mass=_
-    rw [← dpo_response_eq_fit hP ρ z τ (spec z).2,dpo_response_eq_fit hP ρ z τ hs,hz]
-  simpa only [Function.comp_def,target] using hit
+  exact ⟨μlim,finite_history_limits_of_mean hP ρ z hτ hα hz μ r x traj hc₀ μlim⟩
 
 
 /-- Uniform finite-time dependence of DPO history on its initial condition.

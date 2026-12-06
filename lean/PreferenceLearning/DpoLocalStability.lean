@@ -5,16 +5,15 @@ open Finset Set Filter
 open scoped Topology ContDiff
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
-/-- In logarithmic history time the equilibrium is locally exponentially stable
-at every temperature. The Hessian coordinates give upper and lower norm bounds;
-in these coordinates the squared distance decays at least as fast as exp(-t). -/
-theorem dpo_history_local_exponential {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
+/-- The DPO history drift strictly dissipates a single local quadratic form
+throughout a neighborhood of its on-policy equilibrium. -/
+theorem dpo_history_lyapunov {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
     {τ : ℝ} (hτ : 0 < τ) (hf : IsDpoFixed P ρ τ p p) :
-    ∃ (r : ι → ℝ) (a b δ : ℝ), 0 < a ∧ 0 < b ∧ 0 < δ ∧
+    ∃ (r : ι → ℝ) (a b B : ℝ), 0 < a ∧ 0 < b ∧ 0 < B ∧
       (∀ d, a*‖d‖ ≤ ‖hessianCoordinates p r d‖ ∧ ‖hessianCoordinates p r d‖ ≤ b*‖d‖) ∧
-      ∀ γ : ℝ → Pool ι, IsDpoHistory P hP ρ τ γ → ‖(γ 0).mass-p.mass‖ < δ → ∀ t ≥ 0,
-        ‖hessianCoordinates p r ((γ t).mass-p.mass)‖^2 ≤
-          Real.exp (-t)*‖hessianCoordinates p r ((γ 0).mass-p.mass)‖^2 := by
+      ∀ q : Pool ι, let L := hessianCoordinates p r
+        let d := q.mass-p.mass
+        ‖L d‖ ≤ B → 2*inner ℝ (L d) (L ((dpoResponse P hP ρ τ q).mass-q.mass)) ≤ -(3/2)*‖L d‖^2 := by
   obtain ⟨Q,r,hQ,Qp,agree,sk⟩ := dpo_equilibrium_linearization hP ρ p hτ hf
   let L := hessianCoordinates p r
   obtain ⟨K,hK,anti⟩ := L.toLinearMap.injective_iff_antilipschitz.mp (hessianCoordinates_injective p r)
@@ -35,9 +34,44 @@ theorem dpo_history_local_exponential {P : ι → ι → ℝ} (hP : Admissible P
   obtain ⟨R,hR,inBall⟩ := Metric.eventually_nhds_iff.mp nb
   let B := R/(2*(K:ℝ))
   have hB : 0 < B := div_pos hR (by positivity)
-  refine ⟨r,(K:ℝ)⁻¹,b,B/b,inv_pos.mpr hK',hb,div_pos hB hb,?_,?_⟩
+  refine ⟨r,(K:ℝ)⁻¹,b,B,inv_pos.mpr hK',hb,hB,?_,?_⟩
   · intro d
     exact ⟨(inv_mul_le_iff₀ hK').mpr (lo d),hi d⟩
+  intro q L' d hne
+  let v := (dpoResponse P hP ρ τ q).mass-q.mass
+  have close : dist q.mass p.mass < R := by
+    rw [dist_eq_norm]
+    calc ‖d‖ ≤ (K:ℝ)*‖L d‖ := lo _
+         _ ≤ (K:ℝ)*B := by gcongr
+         _ < R := by dsimp [B]; field_simp; linarith
+  obtain ⟨he,hm⟩ := inBall close
+  let e := Q q.mass-p.mass-J d
+  have rem : ‖L e‖ ≤ ‖L d‖/4 := calc
+    _ ≤ b*‖e‖ := hi e
+    _ ≤ b*(c*‖d‖) := by gcongr
+    _ ≤ b*(c*((K:ℝ)*‖L d‖)) := by gcongr; exact lo _
+    _ = _ := by dsimp [c]; field_simp
+  have de : v = J d-d+e := by
+    dsimp [v,e,d]; rw [he q rfl]; abel
+  have innerBd := (real_inner_le_norm (L d) (L e)).trans (mul_le_mul_of_nonneg_left rem (norm_nonneg _))
+  change 2*inner ℝ (L d) (L v) ≤ -(3/2)*‖L d‖^2
+  rw [de,map_add,map_sub L (J d) d,inner_add_right,inner_sub_right,
+    show inner ℝ (L d) (L (J d))=0 from sk _,real_inner_self_eq_norm_sq]
+  linarith [innerBd]
+
+/-- In logarithmic history time the equilibrium is locally exponentially stable
+at every temperature. The Hessian coordinates give upper and lower norm bounds;
+in these coordinates the squared distance decays at least as fast as exp(-t). -/
+theorem dpo_history_local_exponential {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
+    {τ : ℝ} (hτ : 0 < τ) (hf : IsDpoFixed P ρ τ p p) :
+    ∃ (r : ι → ℝ) (a b δ : ℝ), 0 < a ∧ 0 < b ∧ 0 < δ ∧
+      (∀ d, a*‖d‖ ≤ ‖hessianCoordinates p r d‖ ∧ ‖hessianCoordinates p r d‖ ≤ b*‖d‖) ∧
+      ∀ γ : ℝ → Pool ι, IsDpoHistory P hP ρ τ γ → ‖(γ 0).mass-p.mass‖ < δ → ∀ t ≥ 0,
+        ‖hessianCoordinates p r ((γ t).mass-p.mass)‖^2 ≤
+          Real.exp (-t)*‖hessianCoordinates p r ((γ 0).mass-p.mass)‖^2 := by
+  obtain ⟨r,a,b,B,ha,hb,hB,norms,drift⟩ := dpo_history_lyapunov hP ρ p hτ hf
+  let L := hessianCoordinates p r
+  refine ⟨r,a,b,B/b,ha,hb,div_pos hB hb,norms,?_⟩
   intro γ hγ hinit t ht
   let d := fun s => (γ s).mass-p.mass
   let v := fun s => (dpoResponse P hP ρ τ (γ s)).mass-(γ s).mass
@@ -45,27 +79,8 @@ theorem dpo_history_local_exponential {P : ι → ι → ℝ} (hP : Admissible P
   let V' := fun s => 2*inner ℝ (L (d s)) (L (v s))
   have deriv (s) (hs : 0 ≤ s) : HasDerivAt V (V' s) s :=
     (L.hasFDerivAt.comp_hasDerivAt s ((hγ s hs).sub_const p.mass)).norm_sq
-  have decrease s (hne : ‖L (d s)‖ ≤ B) : V' s ≤ -(3/2)*V s := by
-    have close : dist (γ s).mass p.mass < R := by
-      rw [dist_eq_norm]
-      calc ‖d s‖ ≤ (K:ℝ)*‖L (d s)‖ := lo _
-           _ ≤ (K:ℝ)*B := by gcongr
-           _ < R := by dsimp [B]; field_simp; linarith
-    obtain ⟨he,hm⟩ := inBall close
-    let e := Q (γ s).mass-p.mass-J (d s)
-    have rem : ‖L e‖ ≤ ‖L (d s)‖/4 := calc
-      _ ≤ b*‖e‖ := hi e
-      _ ≤ b*(c*‖d s‖) := by gcongr
-      _ ≤ b*(c*((K:ℝ)*‖L (d s)‖)) := by gcongr; exact lo _
-      _ = _ := by dsimp [c]; field_simp
-    have de : v s = J (d s)-d s+e := by
-      dsimp [v,e,d]; rw [he (γ s) rfl]; abel
-    have innerBd := (real_inner_le_norm (L (d s)) (L e)).trans (mul_le_mul_of_nonneg_left rem (norm_nonneg _))
-    dsimp only [V',V]
-    rw [de,map_add,map_sub L (J (d s)) (d s),inner_add_right,inner_sub_right,
-      show inner ℝ (L (d s)) (L (J (d s)))=0 from sk _,real_inner_self_eq_norm_sq]
-    linarith [innerBd]
-  have init : ‖L (d 0)‖ < B := (hi _).trans_lt (by
+  have decrease s (hne : ‖L (d s)‖ ≤ B) : V' s ≤ -(3/2)*V s := drift (γ s) hne
+  have init : ‖L (d 0)‖ < B := ((norms _).2).trans_lt (by
     have := (lt_div_iff₀ hb).mp hinit; simpa [mul_comm,d] using this)
   have confined (s) (hs : 0 ≤ s) : ‖L (d s)‖ ≤ B := by
     have barrier : V s ≤ B^2 := by
