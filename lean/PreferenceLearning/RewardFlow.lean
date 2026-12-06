@@ -47,6 +47,22 @@ noncomputable def rlhfField (P : ι → ι → ℝ) (ρ : Pool ι) (τ α : ℝ)
   ((-α) • rewardGradient P (sample w.2) w.1,targetLogits ρ τ w.1-w.2)
 
 omit [Nonempty ι] in
+theorem reward_gradient_bound (P : ι → ι → ℝ) (hP : Admissible P) (μ : Pool ι) (r : ι → ℝ)
+    (i : ι) : |rewardGradient P μ r i| ≤ 4 := by
+  have b j : |link (r i-r j)-P i j| ≤ 1 := by
+    have pos : 0 < link (r i-r j) := by unfold link; positivity
+    have lt : link (r i-r j) < 1 := by
+      unfold link; apply (inv_lt_one₀ (by positivity)).mpr; linarith [Real.exp_pos (-(4*(r i-r j)))]
+    exact abs_le.mpr ⟨by linarith [hP.lt_one i j],by linarith [hP.pos i j]⟩
+  have hsum : |∑ j, μ.mass j*(link (r i-r j)-P i j)| ≤ 1 := calc
+    _ ≤ ∑ j, |μ.mass j*(link (r i-r j)-P i j)| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j, μ.mass j := sum_le_sum fun j _ => by rw [abs_mul,abs_of_pos (μ.positive _)]; nlinarith [mul_le_mul_of_nonneg_left (b j) (μ.positive j).le]
+    _ = 1 := μ.total
+  have mi : μ.mass i ≤ 1 := μ.total ▸ single_le_sum (fun j _ => (μ.positive j).le) (mem_univ i)
+  unfold rewardGradient; rw [abs_mul,abs_of_nonneg (by positivity [μ.positive i])]
+  exact (mul_le_mul_of_nonneg_left hsum (by positivity [μ.positive i])).trans (by linarith)
+
+omit [Nonempty ι] in
 theorem rlhf_global_flow (P : ι → ι → ℝ) (hP : Admissible P) (ρ : Pool ι)
     (τ α : ℝ) (sample : (ι → ℝ) → Pool ι) (hS : ContDiff ℝ 1 (fun x => (sample x).mass))
     (w₀ : RewardState ι) : ∃ w : ℝ → RewardState ι, w 0=w₀ ∧
@@ -72,19 +88,7 @@ theorem rlhf_global_flow (P : ι → ι → ℝ) (hP : Admissible P) (ρ : Pool 
   apply linear_growth_flow _ smooth (C := C) (by dsimp [C]; positivity) _ w₀
   intro w
   let μ := sample w.2
-  have hg i : |rewardGradient P μ w.1 i| ≤ 4 := by
-    have b j : |link (w.1 i-w.1 j)-P i j| ≤ 1 := by
-      have pos : 0 < link (w.1 i-w.1 j) := by unfold link; positivity
-      have lt : link (w.1 i-w.1 j) < 1 := by
-        unfold link; apply (inv_lt_one₀ (by positivity)).mpr; linarith [Real.exp_pos (-(4*(w.1 i-w.1 j)))]
-      exact abs_le.mpr ⟨by linarith [hP.lt_one i j],by linarith [hP.pos i j]⟩
-    have hsum : |∑ j, μ.mass j*(link (w.1 i-w.1 j)-P i j)| ≤ 1 := calc
-      _ ≤ ∑ j, |μ.mass j*(link (w.1 i-w.1 j)-P i j)| := abs_sum_le_sum_abs _ _
-      _ ≤ ∑ j, μ.mass j := sum_le_sum fun j _ => by rw [abs_mul,abs_of_pos (μ.positive _)]; nlinarith [mul_le_mul_of_nonneg_left (b j) (μ.positive j).le]
-      _ = 1 := μ.total
-    have mi : μ.mass i ≤ 1 := μ.total ▸ single_le_sum (fun j _ => (μ.positive j).le) (mem_univ i)
-    unfold rewardGradient; rw [abs_mul,abs_of_nonneg (by positivity [μ.positive i])]
-    exact (mul_le_mul_of_nonneg_left hsum (by positivity [μ.positive i])).trans (by linarith)
+  have hg := reward_gradient_bound P hP μ w.1
   have b1 : ‖(-α) • rewardGradient P μ w.1‖ ≤ 4*‖α‖ := by
     rw [norm_smul,norm_neg,mul_comm (4:ℝ)]
     exact mul_le_mul_of_nonneg_left ((pi_norm_le_iff_of_nonneg (by norm_num)).mpr hg) (norm_nonneg _)

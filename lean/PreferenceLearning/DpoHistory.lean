@@ -57,6 +57,15 @@ private theorem smooth_interior (d : ι → ℝ) (hd : ∀ i,0 < d i) :
   · intro x
     exact (sum_pos (fun j _ => cutoff_pos (half_pos (hd j)) (x j)) univ_nonempty).ne'
 
+/-- Smooth ambient extension of normalization, equal to ordinary normalization
+whenever each coordinate exceeds its prescribed positive floor. -/
+theorem smooth_normalize_above (d : ι → ℝ) (hd : ∀ i,0 < d i) :
+    ∃ B : (ι → ℝ) → Pool ι, ContDiff ℝ ∞ (fun x => (B x).mass) ∧
+      ∀ x, (∀ i,d i ≤ x i) → ∀ i,(B x).mass i=x i/∑ j,x j := by
+  refine ⟨interiorPool d hd,smooth_interior d hd,fun x hx i => ?_⟩
+  have eqn j : cutoff (d j/2) (x j)=x j := cutoff_eq (half_pos (hd j)) (by linarith [hx j])
+  simp only [interiorPool,eqn]
+
 /-- DPO history trajectories in the logarithmic clock. -/
 def IsDpoHistory (P : ι → ι → ℝ) (hP : Admissible P) (ρ : Pool ι) (τ : ℝ) (p : ℝ → Pool ι) : Prop :=
   ∀ t ≥ 0, HasDerivAt (fun s => (p s).mass) ((dpoResponse P hP ρ τ (p t)).mass-(p t).mass) t
