@@ -10,7 +10,10 @@ Run these commands from the repository root with Elan installed. The toolchain a
 cd lean
 lake exe cache get
 lake build
+lake env lean Audit.lean
 ```
+
+The audit checks transitive axiom dependencies for exported theorem declarations, including generated lemmas. It allows only `propext`, `Classical.choice`, and `Quot.sound`.
 
 The root module `PreferenceLearning` imports the proofs. All declarations below are in the `PreferenceLearning` namespace. The compact-convex fixed-point argument uses [the fixed-point theorem library](https://github.com/harfe/fixed-point-theorems-lean4) and the remaining library results come from mathlib.
 

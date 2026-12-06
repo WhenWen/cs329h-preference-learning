@@ -20,9 +20,9 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `mthm:T5b` | Higher-dimensional DPO history | Partial | `dpo_strong_history` and `dpo_weak_history` prove existence and global attraction in both regimes. General local exponential stability remains. |
 | `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Partial | `dpo_on_policy_target` and `dpo_history_existence_confinement` prove uniqueness of the equilibrium and compact interior confinement. Local exponential stability remains. |
 | `cor:strong-averaging` | Strong regularization under history sampling | Proved | `dpo_strong_history` proves the stated temperature threshold and global convergence of the running pool and the instantaneous DPO response. |
-| `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Open in Lean | Coordinate diffeomorphism and its orientation |
+| `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Proved | `Planar.scalar_residual`, `Planar.exact_iff_logOdds`, `Planar.reward_coordinate_diffeomorphism`, and `Planar.reward_jacobian` cover the residual, sign, smooth inverse, partial derivatives, and positive determinant. |
 | `lem:T5c3-divergence` | Planar divergence identity | Open in Lean | Pointwise identity and orbit integral |
-| `lem:T5c3-curl` | Strict curl sign | Open in Lean | Signed curl on the reward domain |
+| `lem:T5c3-curl` | Strict curl sign | Proved | `Planar.reward_curl` identifies the actual partial derivatives and strict sign. `Planar.curl_form_pullback` proves the change-of-coordinates identity. |
 | `lem:T5c3-orientation` | Orientation of a periodic orbit | Open in Lean | Orbit orientation for each residual sign |
 | `lem:T5c3-multiplier` | Attraction of a hypothetical orbit | Open in Lean | Return-map derivative and strict attraction |
 | `prop:finite-history` | Finite-speed RLHF inherits DPO history convergence | Open in Lean | Reward tracking, local stability and global convergence transfer |
