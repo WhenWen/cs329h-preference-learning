@@ -138,17 +138,16 @@ theorem fit_smooth_implicit {P : ι → ι → ℝ} (hP : Admissible P) (μ : Po
     simp [system_direction,rz]
 
 
-/-- The differential of the actual centered fit obeys the paper's pointwise
-oscillation bound, using slopes and residuals only at the given pool. -/
-theorem fit_derivative_oscillation {P : ι → ι → ℝ} (hP : Admissible P) (μ : Pool ι) (r : ι → ℝ)
+/-- Differentiate the score equations at an interior pool. -/
+theorem fit_tangent_equation {P : ι → ι → ℝ} (hP : Admissible P) (μ : Pool ι) (r : ι → ℝ)
     (hr : IsFit P μ r) (hc : ∑ i,r i=0) :
     ∃ g : (ι → ℝ) → ι → ℝ, ContDiffAt ℝ ∞ g μ.mass ∧ g μ.mass = r ∧
       (∀ᶠ x in 𝓝 μ.mass, (∑ j,g x j)=0 ∧ ∀ ν : Pool ι, ν.mass=x → IsFit P ν (g x)) ∧
-      ∀ (z : ι → ℝ) (L m : ℝ), 0 < m → (∀ i j, |link (r i-r j)-P i j| ≤ L) →
-        (∀ i j, m ≤ linkSlope (r i-r j)) → ∀ a b,
-          |fderiv ℝ g μ.mass z a-fderiv ℝ g μ.mass z b| ≤ 2*L/m * ∑ j, |z j| := by
+
+      ∀ z : ι → ℝ, let v := fderiv ℝ g μ.mass z
+        ∀ i, ∑ j, μ.mass j*(linkSlope (r i-r j)*(v i-v j)) = -(∑ j, z j*(link (r i-r j)-P i j)) := by
   obtain ⟨g,hg,hgr,he,hder⟩ := fit_smooth_implicit hP μ r hr hc
-  refine ⟨g,hg,hgr,he,fun z L m hm hL hsl => ?_⟩
+  refine ⟨g,hg,hgr,he,fun z => ?_⟩
   let v := fderiv ℝ g μ.mass z
   let T := fun i j => link (r i-r j)-P i j
   let J := fderiv ℝ (fitSystem P) (μ.mass,r) ∘L ContinuousLinearMap.inr ℝ (ι → ℝ) (ι → ℝ)
@@ -172,6 +171,22 @@ theorem fit_derivative_oscillation {P : ι → ι → ℝ} (hP : Admissible P) (
     simp only [system_direction,Pi.zero_apply,zero_mul,mul_zero,zero_add,sumv,add_zero] at h
     apply mul_left_cancel₀ (mul_pos (by norm_num : (0:ℝ)<4) (μ.positive i)).ne'
     simpa only [mul_neg] using h
+  exact eqn
+
+/-- The differential of the actual centered fit obeys the paper's pointwise
+oscillation bound, using slopes and residuals only at the given pool. -/
+theorem fit_derivative_oscillation {P : ι → ι → ℝ} (hP : Admissible P) (μ : Pool ι) (r : ι → ℝ)
+    (hr : IsFit P μ r) (hc : ∑ i,r i=0) :
+    ∃ g : (ι → ℝ) → ι → ℝ, ContDiffAt ℝ ∞ g μ.mass ∧ g μ.mass = r ∧
+      (∀ᶠ x in 𝓝 μ.mass, (∑ j,g x j)=0 ∧ ∀ ν : Pool ι, ν.mass=x → IsFit P ν (g x)) ∧
+      ∀ (z : ι → ℝ) (L m : ℝ), 0 < m → (∀ i j, |link (r i-r j)-P i j| ≤ L) →
+        (∀ i j, m ≤ linkSlope (r i-r j)) → ∀ a b,
+          |fderiv ℝ g μ.mass z a-fderiv ℝ g μ.mass z b| ≤ 2*L/m * ∑ j, |z j| := by
+  obtain ⟨g,hg,hgr,he,hd⟩ := fit_tangent_equation hP μ r hr hc
+  refine ⟨g,hg,hgr,he,fun z L m hm hL hsl => ?_⟩
+  let v := fderiv ℝ g μ.mass z
+  let T := fun i j => link (r i-r j)-P i j
+  have eqn (i) : ∑ j, μ.mass j*(linkSlope (r i-r j)*(v i-v j)) = -(∑ j, z j*T i j) := hd z i
   let avg := ∑ j, μ.mass j*v j
   have extremum (i : ι) (a : ℝ) (ha : |a|=1) (hmax : ∀ j, 0 ≤ a*(v i-v j)) :
       m*(a*(v i-avg)) ≤ L*∑ j, |z j| := by
