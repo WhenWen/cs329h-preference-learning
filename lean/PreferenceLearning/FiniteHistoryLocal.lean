@@ -6,11 +6,11 @@ open scoped Topology ContDiff
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
 private theorem physical_mean_trap {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
-    {τ : ℝ} (hτ : 0 < τ) (hz : IsDpoFixed P ρ τ z z) {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) :
+    {τ : ℝ} (hτ : 0 < τ) (hz : IsDpoFixed P ρ τ z z) {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) (m : ℝ) (hm : 1 ≤ m) :
     ∃ η > 0, ∃ T₀ ≥ 0, ∀ T ≥ T₀, ∀ (μ : ℝ → Pool ι) (e : ℝ → ι → ℝ),
-      (∀ t ≥ 0, ‖e t‖ ≤ C/(1+t)) →
+      (∀ t ≥ 0, ‖e t‖ ≤ C/(m+t)) →
       (∀ t ≥ 0, HasDerivAt (fun u => (μ u).mass)
-        ((1+t)⁻¹ • ((dpoResponse P hP ρ τ (μ t)).mass-(μ t).mass+e t)) t) →
+        ((m+t)⁻¹ • ((dpoResponse P hP ρ τ (μ t)).mass-(μ t).mass+e t)) t) →
       ‖(μ T).mass-z.mass‖ < η →
       (∀ t ≥ T, ‖(μ t).mass-z.mass‖ < ε) ∧ Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass) := by
   obtain ⟨r,a,b,B,ha,hb,hB,norms,drift⟩ := dpo_history_lyapunov hP ρ z hτ hz
@@ -23,18 +23,18 @@ private theorem physical_mean_trap {P : ι → ι → ℝ} (hP : Admissible P) (
   let d := fun t => (μ t).mass-z.mass
   let v := fun t => (dpoResponse P hP ρ τ (μ t)).mass-(μ t).mass
   let V := fun t => ‖L (d t)‖^2
-  let V' := fun t => 2*inner ℝ (L (d t)) (L (v t+e t))/(1+t)
+  let V' := fun t => 2*inner ℝ (L (d t)) (L (v t+e t))/(m+t)
   have der t (ht : 0 ≤ t) : HasDerivAt V (V' t) t := by
     convert (L.hasFDerivAt.comp_hasDerivAt t ((hd t ht).sub_const z.mass)).norm_sq using 1
     simp only [V',d,v,map_smul,inner_smul_right,Function.comp_apply]
     ring
   have vbd t (ht : 0 ≤ t) (near : ‖L (d t)‖ ≤ R) :
-      (1+t)*V' t ≤ -(3/2)*V t + 2*‖L (d t)‖*(b*‖e t‖) := by
+      (m+t)*V' t ≤ -(3/2)*V t + 2*‖L (d t)‖*(b*‖e t‖) := by
     have neg := drift (μ t) (near.trans (min_le_left _ _))
     have bd := (real_inner_le_norm (L (d t)) (L (e t))).trans
       (mul_le_mul_of_nonneg_left (norms _).2 (norm_nonneg _))
     dsimp only [V',V]
-    rw [show (1+t)*(2*inner ℝ (L (d t)) (L (v t+e t))/(1+t)) = 2*inner ℝ (L (d t)) (L (v t+e t)) by field_simp [show 1+t≠0 by linarith],map_add,inner_add_right]
+    rw [show (m+t)*(2*inner ℝ (L (d t)) (L (v t+e t))/(m+t)) = 2*inner ℝ (L (d t)) (L (v t+e t)) by field_simp [show m+t≠0 by linarith],map_add,inner_add_right]
     linarith
   have inside t (ht : T ≤ t) : ‖L (d t)‖ ≤ R := by
     have trap : V t ≤ R^2 := by
@@ -47,18 +47,18 @@ private theorem physical_mean_trap {P : ι → ι → ℝ} (hP : Admissible P) (
         exact pow_le_pow_left₀ (norm_nonneg _) near.le 2
       · intro u hu he
         have ht' := hT₀.trans (hT.trans hu.1)
-        have ht1 : 0 < 1+u := by linarith
+        have ht1 : 0 < m+u := by linarith
         change ‖L (d u)‖^2=R^2 at he
         have eq : ‖L (d u)‖=R := by nlinarith [norm_nonneg (L (d u))]
         have late := (div_le_iff₀ hR).mp (hT.trans hu.1)
         have eb := (le_div_iff₀ ht1).mp (err u ht')
         have tmp : 4*b*‖e u‖ ≤ R := by
           apply (mul_le_mul_iff_of_pos_right ht1).mp
-          nlinarith only [mul_le_mul_of_nonneg_left eb (show 0 ≤ 4*b by positivity),late,hR.le]
+          nlinarith only [mul_le_mul_of_nonneg_left eb (show 0 ≤ 4*b by positivity),late,mul_nonneg (show 0 ≤ m by linarith) hR.le]
         have h := vbd u ht' eq.le
-        change (1+u)*V' u ≤ -(3/2)*‖L (d u)‖^2+_ at h
+        change (m+u)*V' u ≤ -(3/2)*‖L (d u)‖^2+_ at h
         rw [eq] at h
-        exact neg_of_mul_neg_right (a := 1+u) (by nlinarith only [h,mul_le_mul_of_nonneg_left tmp hR.le,sq_pos_of_pos hR]) ht1.le
+        exact neg_of_mul_neg_right (a := m+u) (by nlinarith only [h,mul_le_mul_of_nonneg_left tmp hR.le,sq_pos_of_pos hR]) ht1.le
     change ‖L (d t)‖^2 ≤ R^2 at trap
     nlinarith [norm_nonneg (L (d t))]
   refine ⟨fun t ht => ?_,?_⟩
@@ -67,9 +67,9 @@ private theorem physical_mean_trap {P : ι → ι → ℝ} (hP : Admissible P) (
       linarith [inside t ht,show R ≤ a*ε/2 from min_le_right ..,mul_pos ha hε]
     exact lt_of_mul_lt_mul_left lt ha.le
   let D := 2*R*b*C
-  let G := fun t => (1+t)*V t-D*Real.log (1+t)
-  have dG t (ht : 0 ≤ t) := (((hasDerivAt_id t).const_add 1).mul (der t ht)).sub
-    ((((hasDerivAt_id t).const_add 1).log (show 1+t≠0 by linarith)).const_mul D)
+  let G := fun t => (m+t)*V t-D*Real.log (m+t)
+  have dG t (ht : 0 ≤ t) := (((hasDerivAt_id t).const_add m).mul (der t ht)).sub
+    ((((hasDerivAt_id t).const_add m).log (show m+t≠0 by linarith)).const_mul D)
   have mon : AntitoneOn G (Ici T) := antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici T)
     (fun u hu => (dG u (hT₀.trans (hT.trans hu))).continuousAt.continuousWithinAt)
     (fun u hu => (dG u (hT₀.trans (hT.trans (interior_subset hu)))).hasDerivWithinAt)
@@ -77,23 +77,23 @@ private theorem physical_mean_trap {P : ι → ι → ℝ} (hP : Admissible P) (
       have ht : T ≤ u := interior_subset hu
       have hu₀ := hT₀.trans (hT.trans ht)
       have vd := vbd u hu₀ (inside u ht)
-      have bder : 2*‖L (d u)‖*(b*‖e u‖) ≤ D/(1+u) := calc
-        _ ≤ 2*R*(b*(C/(1+u))) := by gcongr <;> first | exact inside u ht | exact err u hu₀
+      have bder : 2*‖L (d u)‖*(b*‖e u‖) ≤ D/(m+u) := calc
+        _ ≤ 2*R*(b*(C/(m+u))) := by gcongr <;> first | exact inside u ht | exact err u hu₀
         _ = _ := by dsimp [D]; ring
-      change 1*V u+(1+u)*V' u-D*(1/(1+u)) ≤ 0
+      change 1*V u+(m+u)*V' u-D*(1/(m+u)) ≤ 0
       have hv : 0 ≤ V u := sq_nonneg _
-      rw [show D*(1/(1+u))=D/(1+u) by ring]
+      rw [show D*(1/(m+u))=D/(m+u) by ring]
       linarith)
-  have top := tendsto_atTop_add_const_left atTop (1:ℝ) tendsto_id
+  have top := tendsto_atTop_add_const_left atTop m tendsto_id
   have hl := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp top
   have hc := (tendsto_inv_atTop_zero.comp top).const_mul (G T)
-  have lim : Tendsto (fun t => (G T+D*Real.log (1+t))/(1+t)) atTop (𝓝 0) := by
+  have lim : Tendsto (fun t => (G T+D*Real.log (m+t))/(m+t)) atTop (𝓝 0) := by
     simpa [Function.comp_def,add_div,div_eq_mul_inv,add_mul,mul_assoc] using hc.add (hl.const_mul D)
   have hlim : Tendsto V atTop (𝓝 0) := squeeze_zero' (.of_forall fun t => sq_nonneg _)
     ((eventually_ge_atTop T).mono fun t ht => by
-      apply (le_div_iff₀ (show 0 < 1+t by linarith [hT₀.trans (hT.trans ht)])).mpr
+      apply (le_div_iff₀ (show 0 < m+t by linarith [hT₀.trans (hT.trans ht)])).mpr
       have h := mon self_mem_Ici ht ht
-      change (1+t)*V t-D*Real.log (1+t) ≤ G T at h
+      change (m+t)*V t-D*Real.log (m+t) ≤ G T at h
       linarith) lim
   have ld : Tendsto (fun t => ‖L (d t)‖) atTop (𝓝 0) := by
     simpa [V,Function.comp_def,Real.sqrt_sq_eq_abs] using Real.continuous_sqrt.continuousAt.tendsto.comp hlim
@@ -116,12 +116,12 @@ private theorem equilibrium_values {P : ι → ι → ℝ} (hP : Admissible P) (
   rw [← dpo_response_eq_fit hP ρ z τ h,dpo_response_eq_fit hP ρ z τ hs,eq]
 
 private theorem neighborhood_estimates {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
-    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z) :
+    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z) (m : ℝ) (hm : 1 ≤ m) :
     let s := historyFit hP z
     let Z := targetLogits ρ τ s
     let w₀ : HistoryState ι := ((s,Z),z.mass)
     ∃ δ > 0, ∃ C ≥ 0, ∃ K ≥ 0, ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ),
-      IsRlhfHistory P ρ τ α μ r x → (∑ i,r 0 i)=0 →
+      IsRlhfHistory P ρ τ α μ r x m → (∑ i,r 0 i)=0 →
       let w := fun t => ((r t,x t),(μ t).mass)
       ‖w 0-w₀‖ < δ → ∀ t ≥ 0,
       ‖w t-w₀‖ ≤ ‖w 0-w₀‖*Real.exp (K*t) ∧
@@ -134,8 +134,8 @@ private theorem neighborhood_estimates {P : ι → ι → ℝ} (hP : Admissible 
   have hb : 0 < b := half_pos (z.positive _)
   let N := ‖w₀‖+1
   have hN : 0 ≤ N := by dsimp [N]; positivity
-  obtain ⟨R,X,b',hR,hX,_,confinement⟩ := finite_history_confinement_uniform P hP ρ (τ := τ) hα hN hb
-  obtain ⟨C,hC,track⟩ := finite_history_tracking_uniform hP ρ hτ hα hN hb
+  obtain ⟨R,X,b',hR,hX,_,confinement⟩ := finite_history_confinement_uniform P hP ρ (τ := τ) hα hN hb m hm
+  obtain ⟨C,hC,track⟩ := finite_history_tracking_uniform hP ρ hτ hα hN hb m hm
   let F := fun w : HistoryState ι =>
     (((fun i => -α*(4*w.2 i*∑ j,w.2 j*(link (w.1.1 i-w.1.1 j)-P i j))),
       targetLogits ρ τ w.1.1-w.1.2), (softmax w.1.2).mass-w.2)
@@ -171,7 +171,7 @@ private theorem neighborhood_estimates {P : ι → ι → ℝ} (hP : Admissible 
     exact (max_le (max_le ((box t ht).1.trans (le_max_left _ _))
       ((box t ht).2.1.trans ((le_max_left _ _).trans (le_max_right _ _))))
       (pnorm.trans ((le_max_right _ _).trans (le_max_right _ _)))).trans (le_max_right _ _)
-  let v := fun t => ((F (w t)).1,(1+t)⁻¹ • (F (w t)).2)
+  let v := fun t => ((F (w t)).1,(m+t)⁻¹ • (F (w t)).2)
   have dw t (ht : 0 ≤ t) : HasDerivAt w (v t) t := by
     apply HasDerivAt.prodMk
     · apply HasDerivAt.prodMk
@@ -217,17 +217,18 @@ private theorem fit_targets_near {P : ι → ι → ℝ} (hP : Admissible P) (ρ
 For each requested state tolerance, a neighborhood of the centered equilibrium
 stays within that tolerance and is attracted to the equilibrium. -/
 theorem finite_history_local_asymptotic {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
-    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z) :
+    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z)
+    (m : ℝ := 1) (hm : 1 ≤ m := by norm_num) :
     let w₀ : HistoryState ι := ((historyFit hP z,targetLogits ρ τ (historyFit hP z)),z.mass)
     ∀ ε > 0, ∃ δ > 0, ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ),
-      IsRlhfHistory P ρ τ α μ r x → (∑ i,r 0 i)=0 →
+      IsRlhfHistory P ρ τ α μ r x m → (∑ i,r 0 i)=0 →
       let w := fun t => ((r t,x t),(μ t).mass)
       ‖w 0-w₀‖ < δ →
         (∀ t ≥ 0, ‖w t-w₀‖ < ε) ∧ Tendsto w atTop (𝓝 w₀) := by
   intro w₀ ε hε
-  obtain ⟨δ₀,hδ₀,C,hC,K,hK,est⟩ := neighborhood_estimates hP ρ z hτ hα hz
+  obtain ⟨δ₀,hδ₀,C,hC,K,hK,est⟩ := neighborhood_estimates hP ρ z hτ hα hz m hm
   obtain ⟨b,hb,fitNear⟩ := fit_targets_near hP ρ z τ (half_pos hε)
-  obtain ⟨η,hη,T₀,hT₀,trap⟩ := physical_mean_trap hP ρ z hτ hz (lt_min hb hε) hC
+  obtain ⟨η,hη,T₀,hT₀,trap⟩ := physical_mean_trap hP ρ z hτ hz (lt_min hb hε) (mul_nonneg (by linarith : 0 ≤ m) hC) m hm
   have decay : Tendsto (fun t : ℝ => C/(1+t)) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left atTop 1 tendsto_id)).const_mul C
   obtain ⟨T',small⟩ := eventually_atTop.mp (decay.eventually (gt_mem_nhds (half_pos hε)))
@@ -246,12 +247,14 @@ theorem finite_history_local_asymptotic {P : ι → ι → ℝ} (hP : Admissible
   let e := fun t => (softmax (x t)).mass-(dpoResponse P hP ρ τ (μ t)).mass
   have init : ‖(μ T).mass-z.mass‖ < η := (norm_snd_le (w T-w₀)).trans_lt
     ((early T pos le_rfl).trans_le (min_le_right ..))
-  obtain ⟨near,μlim⟩ := trap T (le_max_right ..) μ e (fun t ht => (bounds t ht).2.2.2)
+  obtain ⟨near,μlim⟩ := trap T (le_max_right ..) μ e (fun t ht => ((bounds t ht).2.2.2).trans (by
+      rw [div_le_div_iff₀ (show 0 < 1+t by linarith) (show 0 < m+t by linarith)]
+      nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.mpr hm) hC) ht]))
     (fun t ht => hasDerivAt_pi.mpr fun i => by
       convert (hd t ht i).2.2 using 1
       dsimp [e]
       ring) init
-  obtain ⟨rlim,xlim,_⟩ := finite_history_limits_of_mean hP ρ z hτ hα hz μ r x hd hc μlim
+  obtain ⟨rlim,xlim,_⟩ := finite_history_limits_of_mean_with_mass hP ρ z hτ hα hz μ r x m hm hd hc μlim
   refine ⟨fun t ht => ?_,(rlim.prodMk_nhds xlim).prodMk_nhds μlim⟩
   rcases le_total t T with le|le
   · exact (early t ht le).trans_le (min_le_left ..)
@@ -264,5 +267,35 @@ theorem finite_history_local_asymptotic {P : ι → ι → ℝ} (hP : Admissible
   · linarith [norm_sub_le_norm_sub_add_norm_sub (r t) (historyFit hP (μ t)) (historyFit hP z),fit.1,rate.1]
   · linarith [norm_sub_le_norm_sub_add_norm_sub (x t) (targetLogits ρ τ (historyFit hP (μ t)))
       (targetLogits ρ τ (historyFit hP z)),fit.2,rate.2.1]
+
+
+/-- Both conclusions of the finite-speed history proposition, with the unique
+equilibrium constructed from the model parameters. The local conclusion holds
+at each fixed starting clock (initial history mass m ≥ 1). The global policy
+conclusion allows every reward and logit representative. -/
+theorem finite_history_inherits_dpo {P : ι → ι → ℝ} (hP : Admissible P) (ρ : Pool ι)
+    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) :
+    ∃ z : Pool ι, IsDpoFixed P ρ τ z z ∧ (∀ q : Pool ι, IsDpoFixed P ρ τ q q → q=z) ∧
+      (∀ m ≥ 1, IsRlhfHistory P ρ τ α (fun _ => z) (fun _ => historyFit hP z)
+        (fun _ => targetLogits ρ τ (historyFit hP z)) m) ∧
+      (∀ m ≥ 1, ∀ ε > 0, ∃ δ > 0, ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ),
+        IsRlhfHistory P ρ τ α μ r x m → (∑ i,r 0 i)=0 →
+        let w := fun t => ((r t,x t),(μ t).mass)
+        let w₀ : HistoryState ι := ((historyFit hP z,targetLogits ρ τ (historyFit hP z)),z.mass)
+        ‖w 0-w₀‖ < δ → (∀ t ≥ 0, ‖w t-w₀‖ < ε) ∧ Tendsto w atTop (𝓝 w₀)) ∧
+      ((∀ γ : ℝ → Pool ι, IsDpoHistory P hP ρ τ γ → Tendsto (fun t => (γ t).mass) atTop (𝓝 z.mass)) →
+        ∀ (μ₀ : Pool ι) (r₀ x₀ : ι → ℝ),
+        (∃ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), μ 0=μ₀ ∧ r 0=r₀ ∧ x 0=x₀ ∧ IsRlhfHistory P ρ τ α μ r x) ∧
+        ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), μ 0=μ₀ → r 0=r₀ → x 0=x₀ → IsRlhfHistory P ρ τ α μ r x →
+          Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass) ∧ Tendsto (fun t => (softmax (x t)).mass) atTop (𝓝 z.mass)) := by
+  obtain ⟨z,hz,uniq⟩ := dpo_on_policy_target P hP ρ hτ
+  refine ⟨z,hz,uniq,?_,fun m hm => finite_history_local_asymptotic hP ρ z hτ hα hz m hm,
+    fun attract μ₀ r₀ x₀ => finite_history_policy_from_any_start hP ρ z μ₀ hτ hα hz attract r₀ x₀⟩
+  intro m _ t _ i
+  obtain ⟨gr,pol⟩ := equilibrium_values hP ρ z hz
+  have gr' := congrFun gr i
+  have pol' := congrFun pol i
+  simp only [gr',Pi.zero_apply,mul_zero,pol',sub_self,zero_div]
+  exact ⟨hasDerivAt_const _ _,hasDerivAt_const _ _,hasDerivAt_const _ _⟩
 
 end PreferenceLearning

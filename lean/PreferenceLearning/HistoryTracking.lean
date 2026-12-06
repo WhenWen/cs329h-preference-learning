@@ -26,10 +26,11 @@ private theorem centered_le_of_osc {v : ι → ℝ} (hc : ∑ j,v j=0) {D : ℝ}
 /-- The speed of the fitted reward along the physical-time history is bounded by
 a constant times the inverse history mass. The constant depends only on the
 preference matrix and the number of actions. -/
-theorem history_fit_speed {P : ι → ι → ℝ} (hP : Admissible P) :
+theorem history_fit_speed {P : ι → ι → ℝ} (hP : Admissible P) (M : ℝ := 1)
+    (hM : 1 ≤ M := by norm_num) :
     ∃ B ≥ 0, ∀ (μ p : ℝ → Pool ι),
       (∀ t ≥ 0, ∀ i, HasDerivAt (fun u => (μ u).mass i)
-        (((p t).mass i-(μ t).mass i)/(1+t)) t) →
+        (((p t).mass i-(μ t).mass i)/(M+t)) t) →
       ∀ t ≥ 0, ∃ v : ι → ℝ, HasDerivAt (fun u => historyFit hP (μ u)) v t ∧
         ∀ i, |v i| ≤ B/(1+t) := by
   classical
@@ -42,7 +43,7 @@ theorem history_fit_speed {P : ι → ι → ℝ} (hP : Admissible P) :
   let n : ℝ := Fintype.card ι
   refine ⟨2/m*n,by dsimp [n]; positivity,fun μ p hd t ht => ?_⟩
   let s := historyFit hP (μ t)
-  let z := fun i => ((p t).mass i-(μ t).mass i)/(1+t)
+  let z := fun i => ((p t).mass i-(μ t).mass i)/(M+t)
   have dm : HasDerivAt (fun u => (μ u).mass) z t := hasDerivAt_pi.mpr (hd t ht)
   obtain ⟨g,hg,_,he,hbound⟩ := fit_derivative_oscillation hP (μ t) s
     (fit_spec hP _).2 (fit_spec hP _).1
@@ -67,16 +68,17 @@ theorem history_fit_speed {P : ι → ι → ℝ} (hP : Admissible P) :
     range _ s (fit_spec hP _).2 i j⟩
   have mass (q : Pool ι) i : q.mass i ≤ 1 := q.total ▸ single_le_sum
     (fun j _ => (q.positive j).le) (mem_univ i)
-  have htime : 0 < 1+t := by linarith
-  have sz : (∑ i,|z i|) ≤ n/(1+t) := calc
-    _ ≤ ∑ _i : ι,1/(1+t) := sum_le_sum fun i _ => by
-      rw [show |z i| = |(p t).mass i-(μ t).mass i|/(1+t) by simp [z,abs_div,abs_of_pos htime]]
+  have htime : 0 < M+t := by linarith
+  have sz : (∑ i,|z i|) ≤ n/(M+t) := calc
+    _ ≤ ∑ _i : ι,1/(M+t) := sum_le_sum fun i _ => by
+      rw [show |z i| = |(p t).mass i-(μ t).mass i|/(M+t) by simp [z,abs_div,abs_of_pos htime]]
       apply div_le_div_of_nonneg_right _ htime.le
       exact abs_le.mpr ⟨by linarith [mass (μ t) i,(p t).positive i],by linarith [mass (p t) i,(μ t).positive i]⟩
     _ = _ := by simp [n,nsmul_eq_mul,div_eq_mul_inv]
   apply centered_le_of_osc sumzero
   intro i j
   calc _ ≤ 2*1/m*∑ i,|z i| := hbound z 1 m hm err slope i j
+       _ ≤ 2*1/m*(n/(M+t)) := by gcongr
        _ ≤ 2*1/m*(n/(1+t)) := by gcongr
        _ = _ := by ring
 
@@ -171,14 +173,15 @@ private theorem target_centered (ρ : Pool ι) (τ : ℝ) (s : ι → ℝ) (hs :
 /-- In physical time the reward, logit, and policy all track their moving DPO
 values at inverse-history-mass rate, for every positive reward update speed. -/
 theorem finite_history_tracking_uniform {P : ι → ι → ℝ} (hP : Admissible P)
-    (ρ : Pool ι) {τ α N b₀ : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hN : 0 ≤ N) (hb₀ : 0 < b₀) :
-    ∃ C ≥ 0, ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), IsRlhfHistory P ρ τ α μ r x →
+    (ρ : Pool ι) {τ α N b₀ : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hN : 0 ≤ N) (hb₀ : 0 < b₀)
+    (m : ℝ := 1) (hm : 1 ≤ m := by norm_num) :
+    ∃ C ≥ 0, ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), IsRlhfHistory P ρ τ α μ r x m →
       (∑ i,r 0 i)=0 → ‖r 0‖ ≤ N → ‖x 0‖ ≤ N → (∀ i,b₀ ≤ (μ 0).mass i) → ∀ t ≥ 0,
       ‖r t-historyFit hP (μ t)‖ ≤ C/(1+t) ∧ ‖x t-targetLogits ρ τ (historyFit hP (μ t))‖ ≤ C/(1+t) ∧
       ‖(softmax (x t)).mass-(dpoResponse P hP ρ τ (μ t)).mass‖ ≤ C/(1+t) := by
   classical
-  obtain ⟨R,X,b,hR,hX,hb,unif⟩ := finite_history_confinement_uniform P hP ρ (τ := τ) hα hN hb₀
-  obtain ⟨A,hA,speed⟩ := history_fit_speed hP
+  obtain ⟨R,X,b,hR,hX,hb,unif⟩ := finite_history_confinement_uniform P hP ρ (τ := τ) hα hN hb₀ m hm
+  obtain ⟨A,hA,speed⟩ := history_fit_speed hP m hm
   obtain ⟨D,hD,range⟩ := uniform_fit_range P hP
   obtain ⟨k,hk,coercive⟩ := reward_coercive_uniform P (R := D+2*R) (by positivity) hb
   have fitBound (q : Pool ι) (i : ι) : |historyFit hP q i| ≤ D :=
@@ -252,7 +255,7 @@ theorem finite_history_tracking_uniform {P : ι → ι → ℝ} (hP : Admissible
     rw [target,target_centered ρ τ (r t) (cent t ht)]
     ring
   have force t (ht : 0 ≤ t) i : |f t i| ≤ ((B+A)/τ)/(1+t) := calc
-    _ ≤ |d t i/τ| + |v t i/τ| := abs_sub .. 
+    _ ≤ |d t i/τ| + |v t i/τ| := abs_sub ..
     _ ≤ B/(1+t)/τ+A/(1+t)/τ := by rw [abs_div,abs_div,abs_of_pos hτ]; gcongr <;> first | exact rb t ht i | exact (vel t ht).2 i
     _ = _ := by ring
   have lb := logit y y' (fun i => (abs_sub ..).trans
@@ -288,9 +291,9 @@ theorem finite_history_tracking_uniform {P : ι → ι → ℝ} (hP : Admissible
        _ ≤ C/(1+t) := by rw [← mul_div_assoc]; apply div_le_div_of_nonneg_right _ time.le; dsimp [C]; linarith
 
 /-- Inverse-time tracking specialized to one initial condition. -/
-theorem finite_history_tracking {P : ι → ι → ℝ} (hP : Admissible P)
+theorem finite_history_tracking_with_mass {P : ι → ι → ℝ} (hP : Admissible P)
     (ρ : Pool ι) {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (μ : ℝ → Pool ι)
-    (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x) (hc₀ : ∑ i,r 0 i = 0) :
+    (r x : ℝ → ι → ℝ) (m : ℝ := 1) (hm : 1 ≤ m := by norm_num) (traj : IsRlhfHistory P ρ τ α μ r x m) (hc₀ : ∑ i,r 0 i = 0) :
     ∃ C ≥ 0, ∀ t ≥ 0,
       ‖r t-historyFit hP (μ t)‖ ≤ C/(1+t) ∧
       ‖x t-targetLogits ρ τ (historyFit hP (μ t))‖ ≤ C/(1+t) ∧
@@ -298,7 +301,16 @@ theorem finite_history_tracking {P : ι → ι → ℝ} (hP : Admissible P)
   classical
   obtain ⟨i,_,hi⟩ := exists_min_image Finset.univ (μ 0).mass univ_nonempty
   obtain ⟨C,hC,bd⟩ := finite_history_tracking_uniform hP ρ hτ hα
-    (show 0 ≤ max ‖r 0‖ ‖x 0‖ from (norm_nonneg _).trans (le_max_left _ _)) ((μ 0).positive i)
+    (show 0 ≤ max ‖r 0‖ ‖x 0‖ from (norm_nonneg _).trans (le_max_left _ _)) ((μ 0).positive i) m hm
   exact ⟨C,hC,bd μ r x traj hc₀ (le_max_left _ _) (le_max_right _ _) (fun j => hi j (mem_univ _))⟩
+
+theorem finite_history_tracking {P : ι → ι → ℝ} (hP : Admissible P)
+    (ρ : Pool ι) {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (μ : ℝ → Pool ι)
+    (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x) (hc₀ : ∑ i,r 0 i = 0) :
+    ∃ C ≥ 0, ∀ t ≥ 0,
+      ‖r t-historyFit hP (μ t)‖ ≤ C/(1+t) ∧
+      ‖x t-targetLogits ρ τ (historyFit hP (μ t))‖ ≤ C/(1+t) ∧
+      ‖(softmax (x t)).mass-(dpoResponse P hP ρ τ (μ t)).mass‖ ≤ C/(1+t) := by
+  exact finite_history_tracking_with_mass hP ρ hτ hα μ r x 1 le_rfl traj hc₀
 
 end PreferenceLearning

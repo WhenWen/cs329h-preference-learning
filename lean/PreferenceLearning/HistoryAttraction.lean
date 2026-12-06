@@ -155,14 +155,14 @@ private theorem perturbed_dpo_attraction {P : ι → ι → ℝ} (hP : Admissibl
 
 /-- Once the mean converges to a fixed policy, tracking and continuity of the
 centered fit give convergence of the reward, logits, and current policy. -/
-theorem finite_history_limits_of_mean {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
+theorem finite_history_limits_of_mean_with_mass {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
     {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z)
-    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x)
+    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) (m : ℝ) (hm : 1 ≤ m) (traj : IsRlhfHistory P ρ τ α μ r x m)
     (hc₀ : ∑ i,r 0 i=0) (μlim : Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass)) :
     Tendsto r atTop (𝓝 (historyFit hP z)) ∧
     Tendsto x atTop (𝓝 (targetLogits ρ τ (historyFit hP z))) ∧
     Tendsto (fun t => (softmax (x t)).mass) atTop (𝓝 z.mass) := by
-  obtain ⟨C,hC,tracking⟩ := finite_history_tracking hP ρ hτ hα μ r x traj hc₀
+  obtain ⟨C,hC,tracking⟩ := finite_history_tracking_with_mass hP ρ hτ hα μ r x m hm traj hc₀
   have spec (q : Pool ι) : (∑ i,historyFit hP q i)=0 ∧ IsFit P q (historyFit hP q) :=
     ⟨(weighted_ranking P hP q).exists.choose_spec.1,(weighted_ranking P hP q).exists.choose_spec.2.2.1⟩
   obtain ⟨g,hg,hgz,agree,_⟩ := fit_smooth_implicit hP z _ (spec z).2 (spec z).1
@@ -192,6 +192,15 @@ theorem finite_history_limits_of_mean {P : ι → ι → ℝ} (hP : Admissible P
     change (response ρ τ _).mass=_
     rw [← dpo_response_eq_fit hP ρ z τ (spec z).2,dpo_response_eq_fit hP ρ z τ hs,hz]
   simpa only [Function.comp_def,target] using hit
+
+theorem finite_history_limits_of_mean {P : ι → ι → ℝ} (hP : Admissible P) (ρ z : Pool ι)
+    {τ α : ℝ} (hτ : 0 < τ) (hα : 0 < α) (hz : IsDpoFixed P ρ τ z z)
+    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) (traj : IsRlhfHistory P ρ τ α μ r x)
+    (hc₀ : ∑ i,r 0 i=0) (μlim : Tendsto (fun t => (μ t).mass) atTop (𝓝 z.mass)) :
+    Tendsto r atTop (𝓝 (historyFit hP z)) ∧
+    Tendsto x atTop (𝓝 (targetLogits ρ τ (historyFit hP z))) ∧
+    Tendsto (fun t => (softmax (x t)).mass) atTop (𝓝 z.mass) := by
+  exact finite_history_limits_of_mean_with_mass hP ρ z hτ hα hz μ r x 1 le_rfl traj hc₀ μlim
 
 /-- Conditional global attraction in the finite-update-speed history proposition.
 Every physical-time RLHF history tends to the DPO fixed policy whenever the exact

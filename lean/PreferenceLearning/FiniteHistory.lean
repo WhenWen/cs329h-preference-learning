@@ -110,13 +110,14 @@ theorem reward_cut_confinement (P : ι → ι → ℝ) (hP : Admissible P)
 
 variable [Nonempty ι]
 
-/-- The three equations in physical time, including the initial unit of history. -/
+/-- The three equations in elapsed physical time. The default initial mass is one.
+At a fixed starting clock t₀ the retained history has mass 1+t₀. -/
 def IsRlhfHistory (P : ι → ι → ℝ) (ρ : Pool ι) (τ α : ℝ)
-    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) : Prop :=
+    (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ) (initialMass : ℝ := 1) : Prop :=
   ∀ t ≥ 0, ∀ i,
     HasDerivAt (fun u => r u i) (-α*rewardGradient P (μ t) (r t) i) t ∧
     HasDerivAt (fun u => x u i) (targetLogits ρ τ (r t) i-x t i) t ∧
-    HasDerivAt (fun u => (μ u).mass i) (((softmax (x t)).mass i-(μ t).mass i)/(1+t)) t
+    HasDerivAt (fun u => (μ u).mass i) (((softmax (x t)).mass i-(μ t).mass i)/(initialMass+t)) t
 
 /-- Every centered reward trajectory has bounded coordinates, independently of
 the time-dependent sampling pool. -/
@@ -192,9 +193,10 @@ theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
 /-- On every physical-time trajectory the logits stay in a ball and both the
 current policy and its arithmetic history stay uniformly in the simplex interior. -/
 theorem finite_history_confinement_uniform (P : ι → ι → ℝ) (hP : Admissible P)
-    (ρ : Pool ι) {τ α N b₀ : ℝ} (hα : 0 < α) (hN : 0 ≤ N) (hb₀ : 0 < b₀) :
+    (ρ : Pool ι) {τ α N b₀ : ℝ} (hα : 0 < α) (hN : 0 ≤ N) (hb₀ : 0 < b₀)
+    (m : ℝ := 1) (hm : 1 ≤ m := by norm_num) :
     ∃ R X b : ℝ, 0 ≤ R ∧ 0 ≤ X ∧ 0 < b ∧
-      ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), IsRlhfHistory P ρ τ α μ r x →
+      ∀ (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ), IsRlhfHistory P ρ τ α μ r x m →
         (∑ i,r 0 i)=0 → ‖r 0‖ ≤ N → ‖x 0‖ ≤ N → (∀ i,b₀ ≤ (μ 0).mass i) →
         ∀ t ≥ 0, ‖r t‖ ≤ R ∧ ‖x t‖ ≤ X ∧ ∀ i,b ≤ (softmax (x t)).mass i ∧ b ≤ (μ t).mass i := by
   classical
@@ -239,11 +241,11 @@ theorem finite_history_confinement_uniform (P : ι → ι → ℝ) (hP : Admissi
     ((hk i (mem_univ _)).trans (min_le_left _ _)).trans (zm i (by simpa using xn t ht))
   intro t ht
   refine ⟨rn t ht,xn t ht,fun i => ⟨pol t ht i,?_⟩⟩
-  let g := fun s : ℝ => (1+s)*((μ s).mass i-b)
+  let g := fun s : ℝ => (m+s)*((μ s).mass i-b)
   have dg s (hs : 0 ≤ s) : HasDerivAt g ((softmax (x s)).mass i-b) s := by
-    convert ((hasDerivAt_id s).const_add 1).mul (((traj s hs i).2.2).sub_const b) using 1
-    change _ = 1 * ((μ s).mass i - b) + (1+s)*_
-    field_simp [show 1+s ≠ 0 by linarith]
+    convert ((hasDerivAt_id s).const_add m).mul (((traj s hs i).2.2).sub_const b) using 1
+    change _ = 1 * ((μ s).mass i - b) + (m+s)*_
+    field_simp [show m+s ≠ 0 by linarith]
     ring
   have mon : MonotoneOn g (Ici 0) := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
     (fun s hs => (dg s hs).continuousAt.continuousWithinAt)
@@ -253,8 +255,8 @@ theorem finite_history_confinement_uniform (P : ι → ι → ℝ) (hP : Admissi
   have val := mon self_mem_Ici ht ht
   dsimp [g] at val
   by_contra! hh
-  have hn := mul_neg_of_pos_of_neg (show 0 < 1+t by linarith) (sub_neg.mpr hh)
-  linarith
+  have hn := mul_neg_of_pos_of_neg (show 0 < m+t by linarith) (sub_neg.mpr hh)
+  linarith [mul_nonneg (show 0 ≤ m by linarith) (sub_nonneg.mpr init)]
 
 /-- Confinement for a single full-support initial pool. -/
 theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
