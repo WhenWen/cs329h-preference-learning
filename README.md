@@ -1,6 +1,8 @@
 # Where Does Preference Learning Converge?
 Numerical experiments for the Stanford CS329H report by Rui Sun and Kaiyue Wen. We compare DPO, IPO, and RLHF when the comparison pool changes with the learned policy. The code measures fixed-point bias, local stability, and convergence with a running average of past policies.
 
+The [Lean formalization](lean/README.md) includes build instructions and theorem coverage.
+
 ## Reproduce results locally
 
 Use Python 3.11 or newer. From the repository root, run:

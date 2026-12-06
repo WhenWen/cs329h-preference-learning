@@ -1,0 +1,16 @@
+name = "preference_learning"
+version = "0.1.0"
+defaultTargets = ["PreferenceLearning"]
+
+[[require]]
+name = "fixed-point-theorems"
+git = "https://github.com/harfe/fixed-point-theorems-lean4.git"
+rev = "42d4b401f7b6a6520e3bac3a76b8538d7f47ba3e"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b43655dfe2152718a16bab2b8ef8a80ebdd87aa7"
+
+[[lean_lib]]
+name = "PreferenceLearning"

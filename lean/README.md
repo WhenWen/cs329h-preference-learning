@@ -1,0 +1,31 @@
+# Lean proofs of preference learning results
+
+This package formalizes results from *Where Does Preference Learning Converge?* The source revision is `34fb7c8921d356791ee134d0cc983106a69b4bbd`. The report uses the link σ(4x), positive comparison weights and a full-support reference policy. All estimates below use the report’s win-rate units.
+
+## Build
+
+Run these commands from the repository root with Elan installed. The toolchain and dependency revisions are pinned.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+```
+
+The root module `PreferenceLearning` imports the proofs. All declarations below are in the `PreferenceLearning` namespace. The compact-convex fixed-point argument uses [the fixed-point theorem library](https://github.com/harfe/fixed-point-theorems-lean4) and the remaining library results come from mathlib.
+
+## Checked results
+
+| Manuscript claim | Lean declarations and scope |
+| --- | --- |
+| T1, weighted Bradley–Terry ranking | `unordered_weighted_ranking`, `weighted_ranking`, `fit_ranking`, `pool_independent_iff_exact`. The proof constructs the unique centered minimizer, differentiates the population loss, and proves strict ranking, ties, and the characterization of exact BT preferences. `pairLoss_crossEntropy` and `ordered_loss_identity` relate the two loss conventions. |
+| Fitted score range | `score_range` bounds every pairwise difference uniformly in the positive pool, with the stated factor (n−1)/4. |
+| T2(a,d), IPO targets and mixing | `ipo_fixed_point` proves existence and uniqueness at every mixing share. `regularized_gap` identifies the maximizing response and exact KL gap for all challengers, including those on the boundary. `nash_iff_response` characterizes equilibrium. `mixed_ipo_gap_bound` proves the quadratic upper bound for each challenger. The matching cyclic lower bound remains open in this package. |
+| T2(b), DPO targets | `dpo_fixed_exists`, `dpo_on_policy_target`, `mixed_pool_win_gap`, `dpo_exploitability_bound`, `dpo_limit`. These cover on-policy uniqueness, mixed-pool existence, both exploitability bounds and all vanishing-temperature limit points. |
+| Fixed-pool updates | `response_formula`, `fixed_pool_iterates`, `fixed_pool_convergence`, `offline_targets`. These give the normalized policy, unique fixed logits and convergence from arbitrary finite logits for every allowed fixed step. |
+| Stationary RLHF and DPO policies | `reward_targets` eliminates the stationary reward and logits at any consistent sampling pool, including a stationary history pool. |
+| T3, T4(b,c), stability calculations | `damped_mode_threshold`, `small_gain_coercivity`, `growing_mode_iff`, `decaying_modes_iff`, `neutral_mode_iff`, `instability_window_nonempty`. These check the scalar mode equation and Lyapunov inequality. The model Jacobian and nonlinear stability implications remain to be formalized. |
+
+## Remaining coverage
+
+The weak-preference cubic comparison, the sharp IPO mixing example, full-step contraction guarantees, nonlinear RLHF stability and global convergence, history averaging results, and additional proof-companion results still require proofs. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
