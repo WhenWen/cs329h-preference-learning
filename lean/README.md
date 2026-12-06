@@ -14,6 +14,8 @@ lake build
 
 The root module `PreferenceLearning` imports the proofs. All declarations below are in the `PreferenceLearning` namespace. The compact-convex fixed-point argument uses [the fixed-point theorem library](https://github.com/harfe/fixed-point-theorems-lean4) and the remaining library results come from mathlib.
 
+The [main-paper coverage table](COVERAGE.md) tracks every numbered result in the body and appendices.
+
 ## Checked results
 
 | Manuscript claim | Lean declarations and scope |
@@ -32,4 +34,4 @@ The root module `PreferenceLearning` imports the proofs. All declarations below 
 
 ## Remaining coverage
 
-Nonlinear RLHF stability and global convergence, the remaining history averaging results, and additional proof-companion results still require proofs. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
+Nonlinear RLHF stability and global convergence and the remaining history averaging results still require proofs. The paper itself leaves unrestricted global DPO history convergence open for four or more items.

@@ -1,0 +1,33 @@
+# Coverage of the main paper and its appendices
+
+The 27 rows below follow the order of theorem, proposition, lemma, and corollary environments compiled by `main.tex` at manuscript revision `0dc6f265235ee8befe530c3d787ab95a846e732a`. The IPO equilibrium and mixing clauses share one theorem environment. Five planar lemmas enter the main appendix through `proofs/planar-argument.tex`. The separate proof companion is outside this inventory.
+
+| Manuscript label | Result | Status | Lean declarations or outstanding claims |
+| --- | --- | --- | --- |
+| `mthm:T2a`, `mthm:T2d` | IPO equilibrium and sensitivity to mixing | Proved | `ipo_fixed_point`, `nash_iff_response`, `mixed_ipo_gap_bound`, `sharp_mixing_example` |
+| `mthm:T2b` | DPO targets and exploitability | Proved | `dpo_on_policy_target`, `dpo_exploitability_bound`, `dpo_limit` |
+| `prop:damped-on-policy` | Small policy steps | Partial | `fixed_pool_exponential` and `offline_targets` cover the fixed-pool case. Local stability for arbitrary on-policy preferences remains. |
+| `mthm:T4c` | RLHF instability window | Partial | `growing_mode_iff` and `decaying_modes_iff` classify the scalar roots. Derivation from the full dynamics and nonlinear stability remain. |
+| `mthm:T5a` | IPO history averaging | Proved | `ipo_history_wellposed`, `history_gap_deriv`, `ipo_history_from_start` |
+| `mthm:T5c3` | Three-item DPO history convergence | Open in Lean | Global attraction for general three-item preferences |
+| `mthm:T1` | Weighted BT ranking | Proved | `unordered_weighted_ranking`, `pool_independent_iff_exact` |
+| `lem:score-range` | Uniform fitted score range | Proved | `score_range` |
+| `lem:score-sensitivity` | Smoothness and derivative of the BT fit | Partial | `fit_sensitivity` gives a finite-difference bound. The inverse-Hessian derivative and its pointwise bound remain. |
+| `lem:response-bounds` | Gibbs derivative and DPO mass floor | Proved | `gibbs_derivative_bounds`, `dpo_response_floor` |
+| `prop:mixed-dpo` | Mixed-pool DPO win rates and exploitability | Proved | `dpo_fixed_exists`, `mixed_pool_win_gap`, `dpo_exploitability_bound` |
+| `mthm:T3` | Balanced discrete stability | Partial | `damped_mode_threshold` checks the scalar threshold. The full derivative and nonlinear equivalence remain. |
+| `mthm:T4b` | RLHF stability under weak feedback | Partial | `small_gain_coercivity` verifies the quadratic estimate. Nonlinear local stability remains. |
+| `mthm:T5b` | Higher-dimensional DPO history | Partial | `dpo_high_temperature_lipschitz` and `dpo_weak_lipschitz` prove response contraction in the two global regimes. The history dynamics and general local-stability clause remain. |
+| `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Partial | `dpo_on_policy_target` proves uniqueness. Local exponential stability and trajectory confinement remain. |
+| `cor:strong-averaging` | Strong regularization under history sampling | Partial | `fit_sensitivity` and `response_l1_bound` give component estimates. The stated temperature threshold and global history convergence remain. |
+| `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Open in Lean | Coordinate diffeomorphism and its orientation |
+| `lem:T5c3-divergence` | Planar divergence identity | Open in Lean | Pointwise identity and orbit integral |
+| `lem:T5c3-curl` | Strict curl sign | Open in Lean | Signed curl on the reward domain |
+| `lem:T5c3-orientation` | Orientation of a periodic orbit | Open in Lean | Orbit orientation for each residual sign |
+| `lem:T5c3-multiplier` | Attraction of a hypothetical orbit | Open in Lean | Return-map derivative and strict attraction |
+| `prop:finite-history` | Finite-speed RLHF inherits DPO history convergence | Open in Lean | Reward tracking, local stability and global convergence transfer |
+| `prop:offline` | Fixed-pool damped updates | Proved | `offline_targets`, `fixed_pool_iterates`, `fixed_pool_convergence`, `fixed_pool_exponential` |
+| `prop:full-step` | Contraction of full policy updates | Proved | `full_step_contraction`, `weak_full_step` |
+| `cor:reward-targets` | Stationary RLHF and DPO policies coincide | Proved | `reward_targets` |
+| `prop:reward-global` | RLHF with a fixed pool or exact BT preferences | Open in Lean | Coupled reward and policy convergence |
+| `cor:mixed-window` | Mixing shrinks the instability window | Partial | `instability_window_nonempty` checks the scalar threshold. Its derivation for the mixed model remains. |

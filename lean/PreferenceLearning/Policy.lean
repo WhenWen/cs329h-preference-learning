@@ -63,6 +63,27 @@ theorem fixed_pool_convergence {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1) (y x 
       fun_prop (disch := intro z; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
     exact (hc.tendsto y).comp ht
 
+omit [Nonempty ι] in
+/-- Fixed-pool contraction in the Euclidean norm, including η = 1. The global
+estimate also gives local exponential stability with prefactor one. -/
+theorem fixed_pool_exponential {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1) (y : ι → ℝ) :
+    ∃ rate > 0, ∀ (x : ι → ℝ) (n : ℕ),
+      ‖WithLp.toLp 2 ((step η y)^[n] x-y)‖ ≤
+        Real.exp (-rate*(n:ℝ))*‖WithLp.toLp 2 (x-y)‖ := by
+  let k := 1-η/2
+  have hk : 0 < k := by dsimp [k]; linarith
+  have hk1 : k < 1 := by dsimp [k]; linarith
+  refine ⟨-Real.log k,neg_pos.mpr (Real.log_neg hk hk1),fun x n => ?_⟩
+  have scaled : (step η y)^[n] x-y = (1-η)^n • (x-y) := by
+    funext i
+    simp [Pi.sub_apply,Pi.smul_apply,fixed_pool_iterates]
+  have exp_eq : Real.exp (-(-Real.log k)*(n:ℝ)) = k^n := by
+    rw [neg_neg,mul_comm,Real.exp_nat_mul,Real.exp_log hk]
+  rw [scaled,WithLp.toLp_smul,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg (pow_nonneg (sub_nonneg.mpr hη1) n),exp_eq]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (sub_nonneg.mpr hη1)
+    (by dsimp [k]; linarith) n) (norm_nonneg _)
+
 /-- The report's two score choices for a fixed pool. -/
 theorem offline_targets (P : ι → ι → ℝ) (hP : Admissible P) (ν ρ : Pool ι)
     {τ η : ℝ} (_hτ : 0 < τ) (hη : 0 < η) (hη1 : η ≤ 1) :
