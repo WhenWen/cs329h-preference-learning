@@ -7,7 +7,7 @@ open scoped Topology ContDiff Manifold NNReal
 
 /-- Localize a smooth vector field to compact support while preserving it
 on a neighbourhood of a prescribed compact subset of its open domain. -/
-private theorem localize_field (f : Point → Point) (U K : Set Point) (hU : IsOpen U)
+theorem localize_field (f : Point → Point) (U K : Set Point) (hU : IsOpen U)
     (hK : IsCompact K) (inside : K ⊆ U) (hf : ∀ x ∈ U, ContDiffAt ℝ ∞ f x) :
     ∃ F : Point → Point, ContDiff ℝ ∞ F ∧ HasCompactSupport F ∧ F =ᶠ[𝓝ˢ K] f := by
   obtain ⟨L,compactL,closedL,KL,LU⟩ := exists_compact_closed_between hK hU inside
@@ -30,6 +30,7 @@ def IsOrbitSection (f : Point → Point) (U : Set Point) (γ : ℝ → Point)
   (∀ t, X (t,0)=γ t) ∧ (∀ s, X (0,s)=γ 0+s • v) ∧
   signedArea (f (γ 0)) v ≠ 0 ∧ ContDiff ℝ ∞ X ∧
   (∀ t s r, X (t,s)=X (0,r) → ∀ h, X (h+t,s)=X (h,r)) ∧
+  (∀ t, map X (𝓝 (t,0))=𝓝 (γ t)) ∧
   ∃ a > 0, ∀ s, |s| < a → ∀ t ∈ Icc 0 (T+1),
     X (t,s) ∈ U ∧ HasDerivAt (fun t => X (t,s)) (f (X (t,s))) t
 
@@ -99,13 +100,64 @@ theorem periodic_orbit_first_return (f : Point → Point) (U : Set Point) (hU : 
     rw [← on t] at near
     exact cx near
   obtain ⟨a,ha,valid⟩ := Metric.eventually_nhds_iff.mp strip
+  have openZero : map X (𝓝 ((0,0):Point)) = 𝓝 (γ 0) := by
+    let L := fderiv ℝ X ((0,0):Point)
+    have d : HasStrictFDerivAt X L (0,0) := sm.contDiffAt.hasStrictFDerivAt (by simp)
+    have inj : Function.Injective L := by
+      apply (injective_iff_map_eq_zero L.toLinearMap).mpr
+      intro z hz
+      have split : z=z.1 • ((1,0):Point)+z.2 • ((0,1):Point) := by ext <;> simp
+      have H : z.1 • w+z.2 • v=(0:Point) := by
+        change L z=0 at hz
+        conv_lhs at hz => rw [split,map_add,map_smul,map_smul]
+        have lw : L (1,0)=w := (timePartial (0,0)).trans (by rw [on,(germ 0).eq_of_nhds])
+        simpa only [lw,show L (0,1)=v from tan] using hz
+      have a := congrArg Prod.fst H
+      have b := congrArg Prod.snd H
+      change z.1*w.1+z.2*v.1=0 at a
+      change z.1*w.2+z.2*v.2=0 at b
+      have det : w.1*v.2-w.2*v.1 ≠ 0 := trans
+      apply Prod.ext
+      · apply (mul_right_inj' det).mp
+        change (w.1*v.2-w.2*v.1)*z.1=(w.1*v.2-w.2*v.1)*0
+        linear_combination v.2*a-v.1*b
+      · apply (mul_right_inj' det).mp
+        change (w.1*v.2-w.2*v.1)*z.2=(w.1*v.2-w.2*v.1)*0
+        linear_combination w.1*b-w.2*a
+    simpa only [on] using d.map_nhds_eq_of_surj (LinearMap.range_eq_top.mpr (LinearMap.surjective_of_injective inj))
+  let flow := compactFlow F hF cF
+  have law (p : Point) (a b : ℝ) : flow (flow p a) b=flow p (b+a) := by
+    have eq := ODE_solution_unique_univ (v := fun _ => F) (s := fun _ => univ)
+      (f := flow (flow p a)) (g := fun b => flow p (b+a)) (t₀ := 0)
+      (fun _ => Lip.lipschitzOnWith) (fun t => ⟨(compactFlow_spec ..).2 t,mem_univ _⟩)
+      (fun t => ⟨by simpa [flow] using ((compactFlow_spec F hF cF p).2 (t+a)).scomp t ((hasDerivAt_id t).add_const a),mem_univ _⟩)
+      (by simpa [flow] using (compactFlow_spec F hF cF (flow p a)).1)
+    exact congrFun eq b
+  have openChart t : map X (𝓝 (t,0))=𝓝 (γ t) := by
+    let H : Point ≃ₜ Point := {
+      toFun := fun p => flow p t
+      invFun := fun p => flow p (-t)
+      left_inv := fun p => by change flow (flow p t) (-t)=p; rw [law,neg_add_cancel]; exact (compactFlow_spec ..).1
+      right_inv := fun p => by change flow (flow p (-t)) t=p; rw [law,add_neg_cancel]; exact (compactFlow_spec ..).1
+      continuous_toFun := (compactFlow_smooth F hF cF).continuous.comp (continuous_const.prodMk continuous_id)
+      continuous_invFun := (compactFlow_smooth F hF cF).continuous.comp (continuous_const.prodMk continuous_id) }
+    let A := Homeomorph.addRight ((t,0):Point)
+    have A0 : A (0,0)=(t,0) := zero_add _
+    have eq : X ∘ A=H ∘ X := by
+      funext z
+      change flow (line (z.2+0)) (z.1+t)=flow (flow (line z.2) z.1) t
+      rw [add_zero,law,add_comm]
+    rw [← A0,← A.map_nhds_eq,map_map,eq,← map_map,openZero,H.map_nhds_eq]
+    congr 1
+    change flow (γ 0) t=γ t
+    simpa [X,line,flow] using on t
   have sec : IsOrbitSection f U γ T v X := by
     have shift t s r (h : X (t,s)=X (0,r)) : ∀ h, X (h+t,s)=X (h,r) := by
       have eq := ODE_solution_unique_univ (v := fun _ => F) (s := fun _ => univ)
         (f := fun a => X (a+t,s)) (g := fun a => X (a,r)) (t₀ := 0)
         (fun _ => Lip.lipschitzOnWith) (fun a => ⟨by simpa using (dx (a+t) s).scomp a ((hasDerivAt_id a).add_const t),mem_univ _⟩) (fun a => ⟨dx a r,mem_univ _⟩) (by simpa using h)
       exact congrFun eq
-    refine ⟨on,x0,trans,sm,shift,a,ha,fun s hs t ht => ?_⟩
+    refine ⟨on,x0,trans,sm,shift,openChart,a,ha,fun s hs t ht => ?_⟩
     have hh := valid (y := s) (by simpa [Real.dist_eq] using hs) t ht
     exact ⟨hh.1,hh.2 ▸ dx t s⟩
   have st : signedArea (f (X (0,0))) (fderiv ℝ X (0,0) (0,1)) ≠ 0 := by rw [on,tan]; exact trans
