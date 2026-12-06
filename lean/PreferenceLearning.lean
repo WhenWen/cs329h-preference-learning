@@ -14,3 +14,4 @@ import PreferenceLearning.FitCalculus
 import PreferenceLearning.DpoHistory
 import PreferenceLearning.PlanarCurl
 import PreferenceLearning.PlanarDivergence
+import PreferenceLearning.BalancedFeedback
