@@ -173,4 +173,68 @@ theorem history_reward_bound (P : ι → ι → ℝ) (hP : Admissible P)
     nlinarith [mul_le_mul_of_nonneg_right card bpos]
   · exact (ub t ht i).trans (by nlinarith [mul_nonneg (show 0 ≤ n by dsimp [n]; positivity) bpos])
 
+
+/-- On every physical-time trajectory the logits stay in a ball and both the
+current policy and its arithmetic history stay uniformly in the simplex interior. -/
+theorem finite_history_confinement (P : ι → ι → ℝ) (hP : Admissible P)
+    (ρ : Pool ι) {τ α : ℝ} (hα : 0 < α) (μ : ℝ → Pool ι) (r x : ℝ → ι → ℝ)
+    (traj : IsRlhfHistory P ρ τ α μ r x) (h₀ : ∑ i,r 0 i = 0) :
+    ∃ R X b : ℝ, 0 ≤ R ∧ 0 ≤ X ∧ 0 < b ∧ ∀ t ≥ 0,
+      ‖r t‖ ≤ R ∧ ‖x t‖ ≤ X ∧ ∀ i,b ≤ (softmax (x t)).mass i ∧ b ≤ (μ t).mass i := by
+  classical
+  obtain ⟨R,hR,rbd⟩ := history_reward_bound P hP hα μ r (fun t ht i => (traj t ht i).1) h₀
+  have rn t (ht : 0 ≤ t) : ‖r t‖ ≤ R := (pi_norm_le_iff_of_nonneg hR).mpr (rbd t ht)
+  have tgt : Continuous (targetLogits ρ τ) := by unfold targetLogits center; fun_prop
+  obtain ⟨u,_,umax⟩ := (isCompact_closedBall (0 : ι → ℝ) R).exists_isMaxOn
+    ⟨0,Metric.mem_closedBall_self hR⟩ tgt.norm.continuousOn
+  let X := ‖x 0‖+‖targetLogits ρ τ u‖+1
+  have hX : 0 < X := by dsimp [X]; positivity
+  have xn (t) (ht : 0 ≤ t) : ‖x t‖ ≤ X := by
+    apply (pi_norm_le_iff_of_nonneg hX.le).mpr
+    intro i
+    have side (a : ℝ) (ha : |a|=1) : a*x t i ≤ X := by
+      have ds s hs := ((traj s hs i).2.1).const_mul a
+      apply image_le_of_deriv_right_lt_deriv_boundary (f := fun s => a*x s i)
+        (B := fun _ => X) (B' := fun _ => 0) (a := 0) (b := t)
+        (fun s hs => (ds s hs.1).continuousAt.continuousWithinAt)
+        (fun s hs => (ds s hs.1).hasDerivWithinAt) _ (fun s => hasDerivAt_const s X) _ ⟨ht,le_rfl⟩
+      · apply (le_abs_self _).trans
+        rw [abs_mul,ha,one_mul]
+        exact (norm_le_pi_norm (x 0) i).trans (by dsimp [X]; linarith [norm_nonneg (targetLogits ρ τ u)])
+      · intro s hs he
+        have h := umax (show r s ∈ Metric.closedBall 0 R by simpa using rn s hs.1)
+        have h' : a*targetLogits ρ τ (r s) i ≤ ‖targetLogits ρ τ u‖ :=
+          (le_abs_self _).trans (by rw [abs_mul,ha,one_mul]; exact (norm_le_pi_norm _ i).trans h)
+        change a*x s i = X at he
+        rw [mul_sub,he]
+        dsimp [X]; linarith [norm_nonneg (x 0)]
+    exact abs_le.mpr ⟨by linarith [side (-1) (by norm_num)],by simpa using side 1 (by norm_num)⟩
+  have cont i : Continuous (fun w : ι → ℝ => (softmax w).mass i) := by
+    unfold softmax; fun_prop (disch := intro y; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
+  choose z hz zm using (fun i => (isCompact_closedBall (0 : ι → ℝ) X).exists_isMinOn
+    ⟨0,Metric.mem_closedBall_self hX.le⟩ (cont i).continuousOn)
+  let floor := fun i => min ((softmax (z i)).mass i) ((μ 0).mass i)
+  obtain ⟨k,_,hk⟩ := exists_min_image Finset.univ floor univ_nonempty
+  let b := floor k
+  have hb : 0 < b := lt_min ((softmax _).positive _) ((μ 0).positive _)
+  have pol t (ht : 0 ≤ t) i : b ≤ (softmax (x t)).mass i :=
+    ((hk i (mem_univ _)).trans (min_le_left _ _)).trans (zm i (by simpa using xn t ht))
+  refine ⟨R,X,b,hR,hX.le,hb,fun t ht => ⟨rn t ht,xn t ht,fun i => ⟨pol t ht i,?_⟩⟩⟩
+  let g := fun s : ℝ => (1+s)*((μ s).mass i-b)
+  have dg s (hs : 0 ≤ s) : HasDerivAt g ((softmax (x s)).mass i-b) s := by
+    convert ((hasDerivAt_id s).const_add 1).mul (((traj s hs i).2.2).sub_const b) using 1
+    change _ = 1 * ((μ s).mass i - b) + (1+s)*_
+    field_simp [show 1+s ≠ 0 by linarith]
+    ring
+  have mon : MonotoneOn g (Ici 0) := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
+    (fun s hs => (dg s hs).continuousAt.continuousWithinAt)
+    (fun s hs => (dg s (interior_subset hs)).hasDerivWithinAt)
+    (fun s hs => sub_nonneg.mpr (pol s (interior_subset hs) i))
+  have init : b ≤ (μ 0).mass i := (hk i (mem_univ _)).trans (min_le_right _ _)
+  have val := mon self_mem_Ici ht ht
+  dsimp [g] at val
+  by_contra! hh
+  have hn := mul_neg_of_pos_of_neg (show 0 < 1+t by linarith) (sub_neg.mpr hh)
+  linarith
+
 end PreferenceLearning
