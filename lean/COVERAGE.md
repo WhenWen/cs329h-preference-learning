@@ -9,7 +9,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `prop:damped-on-policy` | Small policy steps | Proved | `on_policy_small_steps` establishes local geometric convergence for sufficiently small logit steps at the IPO and DPO equilibria. `damped_policy_logits` identifies the policy-coordinate update and `fixed_pool_exponential` gives the fixed-pool case. |
 | `mthm:T4c` | RLHF instability window | Partial | `growing_mode_iff` and `decaying_modes_iff` classify the scalar roots. `balanced_rlhf_derivative` derives the full linearized equations. Nonlinear stability and instability remain. |
 | `mthm:T5a` | IPO history averaging | Proved | `ipo_history_wellposed`, `history_gap_deriv`, `ipo_history_from_start` |
-| `mthm:T5c3` | Three-item DPO history convergence | Open in Lean | Global attraction for general three-item preferences |
+| `mthm:T5c3` | Three-item DPO history convergence | Partial | The exact BT case has a closed-form trajectory and global attraction in `BradleyTerryHistory.lean`. The general non-BT case remains. |
 | `mthm:T1` | Weighted BT ranking | Proved | `unordered_weighted_ranking`, `pool_independent_iff_exact` |
 | `lem:score-range` | Uniform fitted score range | Proved | `score_range` |
 | `lem:score-sensitivity` | Smoothness and derivative of the BT fit | Proved | `fit_smooth_implicit` constructs a smooth local extension and identifies its inverse-Hessian derivative. `fit_derivative_oscillation` proves the pointwise bound. |
@@ -23,9 +23,9 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Proved | `Planar.scalar_residual`, `Planar.exact_iff_logOdds`, `Planar.reward_coordinate_diffeomorphism`, and `Planar.reward_jacobian` cover the residual, sign, smooth inverse, partial derivatives, and positive determinant. |
 | `lem:T5c3-divergence` | Planar divergence identity | Proved | `Planar.planar_flow_eq_dpo` identifies the vector field, `Planar.divergence_identity` computes its divergence, and `Planar.divergence_period` integrates it over a period. |
 | `lem:T5c3-curl` | Strict curl sign | Proved | `Planar.reward_curl` identifies the actual partial derivatives and strict sign. `Planar.curl_form_pullback` proves the change-of-coordinates identity. |
-| `lem:T5c3-orientation` | Orientation of a periodic orbit | Open in Lean | Orbit orientation for each residual sign |
+| `lem:T5c3-orientation` | Orientation of a periodic orbit | Partial | `Planar.orientation_ray_crossing` proves the strict crossing direction on the entire equilibrium ray. The enclosure and winding argument remains. |
 | `lem:T5c3-multiplier` | Attraction of a hypothetical orbit | Open in Lean | Return-map derivative and strict attraction |
-| `prop:finite-history` | Finite-speed RLHF inherits DPO history convergence | Open in Lean | Reward tracking, local stability and global convergence transfer |
+| `prop:finite-history` | Finite-speed RLHF inherits DPO history convergence | Partial | `history_reward_bound` proves a uniform bound for arbitrary time-varying sampling by an invariant reward polytope. Tracking and attraction remain. |
 | `prop:offline` | Fixed-pool damped updates | Proved | `offline_targets`, `fixed_pool_iterates`, `fixed_pool_convergence`, `fixed_pool_exponential` |
 | `prop:full-step` | Contraction of full policy updates | Proved | `full_step_contraction`, `weak_full_step` |
 | `cor:reward-targets` | Stationary RLHF and DPO policies coincide | Proved | `reward_targets` |

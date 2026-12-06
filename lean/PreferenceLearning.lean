@@ -19,3 +19,6 @@ import PreferenceLearning.DpoLocalStability
 import PreferenceLearning.RewardConvergence
 import PreferenceLearning.RlhfLocalStability
 import PreferenceLearning.OnPolicySteps
+import PreferenceLearning.PlanarOrientation
+import PreferenceLearning.BradleyTerryHistory
+import PreferenceLearning.FiniteHistory
