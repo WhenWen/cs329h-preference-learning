@@ -11,7 +11,7 @@ noncomputable def ellSum (P : Items → Items → ℝ) (w : Point) := ∑ i, ell
 noncomputable def ellSlope (P : Items → Items → ℝ) (w : Point) (i : Items) :=
   ((residual P w i)^2+cyclicProb P i*(1-cyclicProb P i))*weight w i
 
-private theorem oddsWeight_derivative (a t : ℝ) :
+theorem oddsWeight_derivative (a t : ℝ) :
     let s := Real.sigmoid t
     HasDerivAt (fun u => (Real.sigmoid u-a)*(Real.sigmoid u*(1-Real.sigmoid u))⁻¹)
       (((s-a)^2+a*(1-a))*(s*(1-s))⁻¹) t := by
@@ -24,7 +24,7 @@ private theorem oddsWeight_derivative (a t : ℝ) :
   field_simp [(Real.sigmoid_pos t).ne',(sub_pos.mpr (Real.sigmoid_lt_one t)).ne']
   ring
 
-private theorem beta_pos (P : Items → Items → ℝ) (hP : Admissible P) (w : Point) (i : Items) :
+theorem beta_pos (P : Items → Items → ℝ) (hP : Admissible P) (w : Point) (i : Items) :
     0 < ellSlope P w i := by
   have ha : 0 < cyclicProb P i ∧ cyclicProb P i < 1 := by fin_cases i <;> exact ⟨hP.pos ..,hP.lt_one ..⟩
   exact mul_pos (add_pos_of_nonneg_of_pos (sq_nonneg _) (mul_pos ha.1 (sub_pos.mpr ha.2))) (weight_pos ..)
