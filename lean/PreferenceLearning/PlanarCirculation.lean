@@ -10,7 +10,7 @@ open scoped Topology
 /-- Polar coordinates about the third vertex. -/
 def polar (c r : ℝ) : Point := (r*(1-c),r*c)
 
-private theorem polar_mem {c r : ℝ} (hc : c ∈ Ioo 0 1) (hr : r ∈ Ioo 0 1) : polar c r ∈ triangle :=
+theorem polar_mem {c r : ℝ} (hc : c ∈ Ioo 0 1) (hr : r ∈ Ioo 0 1) : polar c r ∈ triangle :=
   ⟨mul_pos hr.1 (sub_pos.mpr hc.2),mul_pos hr.1 hc.1,by dsimp [polar]; linarith only [hr.2]⟩
 
 noncomputable def angularCoefficient (P : Items → Items → ℝ) (hP : Admissible P) (c r : ℝ) :=
@@ -22,7 +22,7 @@ noncomputable def angularSignal (P : Items → Items → ℝ) (hP : Admissible P
   let w := toReward P hP (polar c r)
   (1-c)*ρ.mass 1*Real.exp ((w.2-w.1)/β) - c*ρ.mass 0
 
-private theorem coefficient_continuous {P : Items → Items → ℝ} (hP : Admissible P)
+theorem coefficient_continuous {P : Items → Items → ℝ} (hP : Admissible P)
     {c r : ℝ} (hc : c ∈ Ioo 0 1) (hr : r ∈ Ioo 0 1) :
     ContinuousAt (fun z : Point => angularCoefficient P hP z.1 z.2) (c,r) := by
   let p := fun z : Point => polar z.1 z.2
@@ -40,7 +40,7 @@ private theorem coefficient_continuous {P : Items → Items → ℝ} (hP : Admis
     (((continuousAt_const.sub cp.continuousAt.fst).sub cp.continuousAt.snd).mul (wh 2))) dp).mul
     (continuousAt_snd.pow 2))
 
-private theorem signal_continuous {P : Items → Items → ℝ} (hP : Admissible P) (ρ : Pool Items)
+theorem signal_continuous {P : Items → Items → ℝ} (hP : Admissible P) (ρ : Pool Items)
     (β : ℝ) {c r : ℝ} (hc : c ∈ Ioo 0 1) (hr : r ∈ Ioo 0 1) :
     ContinuousAt (fun z : Point => angularSignal P hP ρ β z.1 z.2) (c,r) := by
   have cp : Continuous (fun z : Point => polar z.1 z.2) := by unfold polar; fun_prop

@@ -35,7 +35,7 @@ theorem flow_smooth (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool
     fun_prop (disch := intros; exact (Zpos ..).ne')
   exact (hq.contDiffAt.comp p (toReward_smooth P hP hp)).sub contDiffAt_id
 
-private theorem logZ_smooth (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items) (β : ℝ)
+theorem logZ_smooth (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items) (β : ℝ)
     {p : Point} (hp : p ∈ triangle) : ContDiffAt ℝ ∞ (logZ P hP ρ β) p := by
   have cZ : ContDiff ℝ ∞ (planarZ ρ β) := by unfold planarZ; fun_prop
   exact ((cZ.contDiffAt.comp p (toReward_smooth P hP hp))).log (Zpos ..).ne'
