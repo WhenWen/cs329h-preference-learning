@@ -27,7 +27,7 @@ noncomputable def theta (P : Items → Items → ℝ) (hP : Admissible P) (p d :
 private theorem Zpos (ρ : Pool Items) (β : ℝ) (w : Point) : 0 < planarZ ρ β w := by
   unfold planarZ; positivity [ρ.positive 0,ρ.positive 1,ρ.positive 2]
 
-private theorem flow_smooth (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items) (β : ℝ)
+theorem flow_smooth (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items) (β : ℝ)
     {p : Point} (hp : p ∈ triangle) : ContDiffAt ℝ ∞ (planarFlow P hP ρ β) p := by
   have hq : ContDiff ℝ ∞ (policyPair ρ β) := by
     unfold policyPair
