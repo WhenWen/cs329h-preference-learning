@@ -1,6 +1,6 @@
 # Coverage of the main paper and its appendices
 
-The 27 rows below follow the order of theorem, proposition, lemma, and corollary environments compiled by `main.tex` at manuscript revision `0dc6f265235ee8befe530c3d787ab95a846e732a`. The IPO equilibrium and mixing clauses share one theorem environment. Five planar lemmas enter the main appendix through `proofs/planar-argument.tex`. The separate proof companion is outside this inventory.
+The 27 rows below follow the order of theorem, proposition, lemma, and corollary environments compiled by `main.tex` at manuscript revision `2ad634efd5ff45608939b3a09c37446213f499b7`. The IPO equilibrium and mixing clauses share one theorem environment. Five planar lemmas enter the main appendix through `proofs/planar-argument.tex`. The separate proof companion is outside this inventory.
 
 | Manuscript label | Result | Status | Lean declarations or outstanding claims |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `prop:damped-on-policy` | Small policy steps | Proved | `on_policy_small_steps` establishes local geometric convergence for sufficiently small logit steps at the IPO and DPO equilibria. `damped_policy_logits` identifies the policy-coordinate update and `fixed_pool_exponential` gives the fixed-pool case. |
 | `mthm:T4c` | RLHF instability window | Proved | `balanced_rlhf_exponential` and `balanced_rlhf_unstable` establish nonlinear behavior of the actual coupled flow on both strict sides of the stated operator-norm threshold. |
 | `mthm:T5a` | IPO history averaging | Proved | `ipo_history_wellposed`, `history_gap_deriv`, `ipo_history_from_start` |
-| `mthm:T5c3` | Three-item DPO history convergence | Partial | The exact BT case has a closed-form trajectory and global attraction in `BradleyTerryHistory.lean`. The general non-BT case remains. |
+| `mthm:T5c3` | Three-item DPO history convergence | Proved | `Planar.three_item_dpo_global` establishes uniqueness, existence from every full-support start, and convergence of the physical-time running pool and instantaneous policy. `Planar.exists_rectangular_lyapunov` and `dpo_history_lasalle` handle the general non-BT case. `Planar.three_item_no_nonconstant_periodic` excludes periodic motion. |
 | `mthm:T1` | Weighted BT ranking | Proved | `unordered_weighted_ranking`, `pool_independent_iff_exact` |
 | `lem:score-range` | Uniform fitted score range | Proved | `score_range` |
 | `lem:score-sensitivity` | Smoothness and derivative of the BT fit | Proved | `fit_smooth_implicit` constructs a smooth local extension and identifies its inverse-Hessian derivative. `fit_derivative_oscillation` proves the pointwise bound. |

@@ -1,6 +1,6 @@
 # Lean proofs of preference learning results
 
-This package formalizes results from *Where Does Preference Learning Converge?* The source revision is `0dc6f265235ee8befe530c3d787ab95a846e732a`. The report uses the link σ(4x), positive comparison weights and a full-support reference policy. All estimates below use the report’s win-rate units.
+This package formalizes results from *Where Does Preference Learning Converge?* The source revision is `2ad634efd5ff45608939b3a09c37446213f499b7`. The report uses the link σ(4x), positive comparison weights and a full-support reference policy. All estimates below use the report’s win-rate units.
 
 ## Build
 
@@ -37,8 +37,8 @@ The [main-paper coverage table](COVERAGE.md) tracks every numbered result in the
 | T3, T4(b,c), stability calculations | `damped_mode_threshold`, `small_gain_coercivity`, `growing_mode_iff`, `decaying_modes_iff`, `neutral_mode_iff`, `instability_window_nonempty`. These check the scalar mode equation and Lyapunov inequality. `balanced_rlhf_derivative` computes the mixed RLHF Jacobian at the uniform point. `balanced_mode_restriction` identifies its two-dimensional block, and `mixed_window_empty` proves the paper’s cutoff in the Euclidean operator norm. `rlhf_weak_feedback` proves nonlinear exponential stability under the weak-feedback condition. `balanced_discrete_stability`, `balanced_rlhf_exponential`, and `balanced_rlhf_unstable` prove the nonlinear balanced thresholds for damped updates and the coupled RLHF flow. |
 | T5(a), IPO history averaging | `history_gap_deriv` proves the exact dissipation identity in physical time. `ipo_history_convergence` proves the 1/(1+t) gap bound and convergence of both the pool and the instantaneous policy to the unique regularized Nash equilibrium for every global full-support solution of the history ODE. `ipo_history_wellposed` constructs the unique global full-support solution from every positive starting pool. `ipo_history_from_start` combines existence and convergence. |
 | DPO history averaging | `dpo_history_existence_confinement` gives global existence and compact interior confinement. `dpo_equilibrium_linearization` proves skewness in the fitted Hessian metric, and `dpo_history_local_exponential` proves nonlinear local exponential stability in every dimension. `dpo_weak_history` and `dpo_strong_history` prove global convergence of both policies for weak preferences and for the exact strong-regularization threshold. |
-| Three-item planar dynamics | `Planar.reward_coordinate_diffeomorphism`, `Planar.reward_jacobian`, `Planar.divergence_identity`, `Planar.divergence_period`, and `Planar.reward_curl` prove the coordinate, divergence, and curl lemmas used by the convergence argument. |
+| Three-item planar dynamics | `Planar.reward_coordinate_diffeomorphism`, `Planar.reward_jacobian`, `Planar.divergence_identity`, `Planar.divergence_period`, and `Planar.reward_curl` prove the coordinate, divergence, and curl lemmas. `Planar.periodic_orbit_signed_area` determines orientation and `Planar.periodic_circulation_neg` proves strict negative circulation. `Planar.three_item_dpo_global` proves global convergence of the pool and the instantaneous DPO policy in physical time. The Lean proof constructs a Lyapunov function in radial and angular coordinates and applies the invariance principle. |
 
 ## Remaining coverage
 
-The coverage table identifies the remaining three-item planar dynamics claims. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
+The coverage table links the individual claims to their declarations. The paper itself leaves unrestricted global DPO history convergence open for four or more items.

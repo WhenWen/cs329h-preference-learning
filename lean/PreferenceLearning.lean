@@ -28,4 +28,4 @@ import PreferenceLearning.PlanarMultiplier
 import PreferenceLearning.FiniteHistoryLocal
 import PreferenceLearning.HistoryLaSalle
 import PreferenceLearning.PlanarOrbitReturn
-import PreferenceLearning.ThreeItemHistory
+import PreferenceLearning.ThreeItemConvergence
