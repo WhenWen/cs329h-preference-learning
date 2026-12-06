@@ -25,4 +25,7 @@ import PreferenceLearning.FiniteHistory
 import PreferenceLearning.BalancedDiscrete
 import PreferenceLearning.BalancedThreshold
 import PreferenceLearning.PlanarMultiplier
-import PreferenceLearning.FiniteHistoryFlow
+import PreferenceLearning.FiniteHistoryLocal
+import PreferenceLearning.HistoryLaSalle
+import PreferenceLearning.PlanarFirstReturn
+import PreferenceLearning.PlanarCirculation

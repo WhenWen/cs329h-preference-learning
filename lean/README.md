@@ -41,4 +41,4 @@ The [main-paper coverage table](COVERAGE.md) tracks every numbered result in the
 
 ## Remaining coverage
 
-The coverage table identifies the remaining finite-speed history and three-item planar dynamics claims. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
+The coverage table identifies the remaining three-item planar dynamics claims. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
