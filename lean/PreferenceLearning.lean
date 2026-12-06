@@ -27,5 +27,5 @@ import PreferenceLearning.BalancedThreshold
 import PreferenceLearning.PlanarMultiplier
 import PreferenceLearning.FiniteHistoryLocal
 import PreferenceLearning.HistoryLaSalle
-import PreferenceLearning.PlanarOrbitReturn
+import PreferenceLearning.DpoPeriodicMultiplier
 import PreferenceLearning.ThreeItemConvergence
