@@ -6,7 +6,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | --- | --- | --- | --- |
 | `mthm:T2a`, `mthm:T2d` | IPO equilibrium and sensitivity to mixing | Proved | `ipo_fixed_point`, `nash_iff_response`, `mixed_ipo_gap_bound`, `sharp_mixing_example` |
 | `mthm:T2b` | DPO targets and exploitability | Proved | `dpo_on_policy_target`, `dpo_exploitability_bound`, `dpo_limit` |
-| `prop:damped-on-policy` | Small policy steps | Partial | `fixed_pool_exponential` and `offline_targets` cover the fixed-pool case. Local stability for arbitrary on-policy preferences remains. |
+| `prop:damped-on-policy` | Small policy steps | Proved | `on_policy_small_steps` establishes local geometric convergence for sufficiently small logit steps at the IPO and DPO equilibria. `damped_policy_logits` identifies the policy-coordinate update and `fixed_pool_exponential` gives the fixed-pool case. |
 | `mthm:T4c` | RLHF instability window | Partial | `growing_mode_iff` and `decaying_modes_iff` classify the scalar roots. `balanced_rlhf_derivative` derives the full linearized equations. Nonlinear stability and instability remain. |
 | `mthm:T5a` | IPO history averaging | Proved | `ipo_history_wellposed`, `history_gap_deriv`, `ipo_history_from_start` |
 | `mthm:T5c3` | Three-item DPO history convergence | Open in Lean | Global attraction for general three-item preferences |
