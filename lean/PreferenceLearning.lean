@@ -6,3 +6,4 @@ import PreferenceLearning.Exploitability
 import PreferenceLearning.Stationarity
 import PreferenceLearning.Averaging
 import PreferenceLearning.HistoryFlow
+import PreferenceLearning.WeakPreferences

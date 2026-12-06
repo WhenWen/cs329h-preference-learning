@@ -22,6 +22,7 @@ The root module `PreferenceLearning` imports the proofs. All declarations below 
 | Fitted score range | `score_range` bounds every pairwise difference uniformly in the positive pool, with the stated factor (n−1)/4. |
 | T2(a,d), IPO targets and mixing | `ipo_fixed_point` proves existence and uniqueness at every mixing share. `regularized_gap` identifies the maximizing response and exact KL gap for all challengers, including those on the boundary. `nash_iff_response` characterizes equilibrium. `mixed_ipo_gap_bound` proves the quadratic upper bound for each challenger. The matching cyclic lower bound remains open in this package. |
 | T2(b), DPO targets | `dpo_fixed_exists`, `dpo_on_policy_target`, `mixed_pool_win_gap`, `dpo_exploitability_bound`, `dpo_limit`. These cover on-policy uniqueness, mixed-pool existence, both exploitability bounds and all vanishing-temperature limit points. |
+| T2(c), weak-preference comparison | `weak_preference_comparison` proves uniqueness of both policies and an ℓ¹ distance bound of (4n⁴/τ)c³ for 0 ≤ c ≤ 1/2. This gives the cubic order with a different constant from the companion. |
 | Fixed-pool updates | `response_formula`, `fixed_pool_iterates`, `fixed_pool_convergence`, `offline_targets`. These give the normalized policy, unique fixed logits and convergence from arbitrary finite logits for every allowed fixed step. |
 | Stationary RLHF and DPO policies | `reward_targets` eliminates the stationary reward and logits at any consistent sampling pool, including a stationary history pool. |
 | T3, T4(b,c), stability calculations | `damped_mode_threshold`, `small_gain_coercivity`, `growing_mode_iff`, `decaying_modes_iff`, `neutral_mode_iff`, `instability_window_nonempty`. These check the scalar mode equation and Lyapunov inequality. The model Jacobian and nonlinear stability implications remain to be formalized. |
@@ -29,4 +30,4 @@ The root module `PreferenceLearning` imports the proofs. All declarations below 
 
 ## Remaining coverage
 
-The weak-preference cubic comparison, the sharp IPO mixing example, full-step contraction guarantees, nonlinear RLHF stability and global convergence, the remaining history averaging results, and additional proof-companion results still require proofs. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
+The sharp IPO mixing example, full-step contraction guarantees, nonlinear RLHF stability and global convergence, the remaining history averaging results, and additional proof-companion results still require proofs. The paper itself leaves unrestricted global DPO history convergence open for four or more items.
