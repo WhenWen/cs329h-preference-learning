@@ -50,7 +50,7 @@ def speed_window():
     ax.text(1, 7.7, "Unstable", ha="center", color=ORANGE, fontweight="bold")
     ax.scatter([.25,4], [6.25]*2, c=ORANGE, s=25, zorder=5)
     ax.set(xscale="log", xlim=(1/16,16), ylim=(3.3,11.2),
-           ylabel="Squared strength", xlabel=r"Normalized reward speed $u=\alpha/(4n)$")
+           ylabel="Squared strength", xlabel=r"Normalized reward speed $u=4\alpha/n$")
     ax.set_xticks([1/16,.25,1,4,16], ["1/16","1/4","1","4","16"])
     ax.minorticks_off()
     save(fig, "speed-window")
