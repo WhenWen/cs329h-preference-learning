@@ -1,0 +1,109 @@
+{
+  "shared_prefix": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-n21-j0571-shared",
+  "comparisons": [
+    {
+      "dataset": "arena",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "rapidata-style",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "rapidata-coherence",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "rapidata-alignment",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "r6",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "prism",
+      "scheme": "prompt",
+      "strict": true
+    },
+    {
+      "dataset": "summarize",
+      "scheme": "rater",
+      "strict": true
+    },
+    {
+      "dataset": "axis",
+      "scheme": "rater",
+      "strict": true
+    },
+    {
+      "dataset": "multipref",
+      "scheme": "rater",
+      "strict": true
+    },
+    {
+      "dataset": "prism",
+      "scheme": "rater",
+      "strict": true
+    }
+  ],
+  "primary_datasets": [
+    "arena",
+    "mtbench",
+    "rapidata-style",
+    "rapidata-coherence",
+    "rapidata-alignment",
+    "summarize",
+    "axis",
+    "multipref",
+    "prism"
+  ],
+  "primary_scheme": {
+    "arena": "prompt",
+    "rapidata-style": "prompt",
+    "rapidata-coherence": "prompt",
+    "rapidata-alignment": "prompt",
+    "r6": "prompt",
+    "prism": "prompt",
+    "summarize": "rater",
+    "axis": "rater",
+    "multipref": "rater"
+  },
+  "partial_cells": [
+    {
+      "dataset": "mtbench",
+      "scheme": "prompt",
+      "fold": 3,
+      "strict": true
+    },
+    {
+      "dataset": "mtbench",
+      "scheme": "prompt",
+      "fold": 4,
+      "strict": true
+    }
+  ],
+  "already_submitted": {
+    "prism/rater/0": "r16926",
+    "r6/prompt/0": "r16927",
+    "rapidata-style/prompt/0": "r20633"
+  },
+  "response_shards": {
+    "summarize": 63
+  },
+  "response_external_shards": {
+    "summarize-0": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r20636/keep/run/response-folds.json"
+  },
+  "already_submitted_judge_groups": {
+    "1": "r20983",
+    "15": "r20991"
+  },
+  "already_submitted_response_shards": {
+    "summarize/0": "r20636"
+  }
+}

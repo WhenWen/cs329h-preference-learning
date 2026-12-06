@@ -1,0 +1,962 @@
+[
+  {
+    "run": "r0233",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 0.5 --tau 0.05 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0234",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 0.5 --tau 0.1 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0235",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 0.5 --tau 0.3 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0236",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 2 --tau 0.05 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0237",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 2 --tau 0.1 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0238",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind BT --strength 2 --tau 0.3 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0239",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 0.5 --tau 0.05 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0240",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 0.5 --tau 0.1 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0241",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 0.5 --tau 0.3 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0242",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 2 --tau 0.05 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0243",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 2 --tau 0.1 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0244",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind probit --strength 2 --tau 0.3 --draw-count 1 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0245",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0246",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0247",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0248",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0249",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0250",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0251",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0252",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0253",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0254",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0255",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0256",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 0.5 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0257",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0258",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0259",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0260",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0261",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0262",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0263",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0264",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0265",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0266",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0267",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0268",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 1 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0269",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0270",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0271",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0272",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0273",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0274",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0275",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0276",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0277",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0278",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0279",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0280",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0 --strength 2 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0281",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0282",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0283",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0284",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0285",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0286",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0287",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0288",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0289",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0290",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0291",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0292",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 0.5 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0293",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0294",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0295",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0296",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0297",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0298",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0299",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0300",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0301",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0302",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0303",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0304",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 1 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0305",
+    "status": "running",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0306",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0307",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0308",
+    "status": "running",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0309",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0310",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0311",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0312",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0313",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0314",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0315",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0316",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.25 --strength 2 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0317",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0318",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0319",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0320",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0321",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0322",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0323",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0324",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0325",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0326",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0327",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0328",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 0.5 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0329",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0330",
+    "status": "running",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0331",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0332",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0333",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2 --reuse-store gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0041"
+  },
+  {
+    "run": "r0334",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0335",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0336",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0337",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0338",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0339",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0340",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 1 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0341",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0342",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0343",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0344",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0345",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0346",
+    "status": "running",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0347",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0348",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0349",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0350",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0351",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0352",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.5 --strength 2 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0353",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0354",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0355",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0356",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0357",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0358",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0359",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0360",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0361",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0362",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0363",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0364",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 0.5 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0365",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0366",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0367",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0368",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0369",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0370",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0371",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0372",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0373",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0374",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0375",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0376",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 1 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0377",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0378",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0379",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0380",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0381",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0382",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0383",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0384",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0385",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0386",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0387",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0388",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 0.75 --strength 2 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0389",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0390",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0391",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0392",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0393",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0394",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0395",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0396",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0397",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0398",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0399",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0400",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 0.5 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0401",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0402",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0403",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0404",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0405",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0406",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0407",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0408",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0409",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0410",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0411",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0412",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 1 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0413",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.05 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0414",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.05 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0415",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.05 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0416",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.05 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0417",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.1 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0418",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.1 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0419",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.1 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0420",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.1 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0421",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.3 --draw-start 0 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0422",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.3 --draw-start 5 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0423",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.3 --draw-start 10 --draw-count 5 --workers 16 --chips 2"
+  },
+  {
+    "run": "r0424",
+    "status": "done",
+    "command": "bash sim/block3/run.sh sim/block3/experiment.py --kind F4 --kappa 1 --strength 2 --tau 0.3 --draw-start 15 --draw-count 5 --workers 16 --chips 2"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "r0498",
+    "arm": "t3-known-contraction-control",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0498",
+    "status": "done",
+    "flags": [],
+    "control": true
+  },
+  {
+    "id": "r0499",
+    "arm": "t3-ipo-exact-n3-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0499",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0500",
+    "arm": "t3-ipo-exact-n3-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0500",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0501",
+    "arm": "t3-ipo-exact-n3-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0501",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0502",
+    "arm": "t3-ipo-exact-n5-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0502",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0503",
+    "arm": "t3-ipo-exact-n5-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0503",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0504",
+    "arm": "t3-ipo-exact-n5-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0504",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0505",
+    "arm": "t3-ipo-exact-n9-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0505",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0506",
+    "arm": "t3-ipo-exact-n9-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0506",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0507",
+    "arm": "t3-ipo-exact-n9-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0507",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0508",
+    "arm": "t3-ipo-finite-n3-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0508",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0509",
+    "arm": "t3-ipo-finite-n3-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0509",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0510",
+    "arm": "t3-ipo-finite-n3-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0510",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0511",
+    "arm": "t3-ipo-finite-n5-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0511",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0512",
+    "arm": "t3-ipo-finite-n5-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0512",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0513",
+    "arm": "t3-ipo-finite-n5-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0513",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0514",
+    "arm": "t3-ipo-finite-n9-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0514",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0515",
+    "arm": "t3-ipo-finite-n9-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0515",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0516",
+    "arm": "t3-ipo-finite-n9-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0516",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0517",
+    "arm": "t3-dpo-exact-n3-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0517",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0518",
+    "arm": "t3-dpo-exact-n3-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0518",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0519",
+    "arm": "t3-dpo-exact-n3-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0519",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0520",
+    "arm": "t3-dpo-exact-n5-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0520",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0521",
+    "arm": "t3-dpo-exact-n5-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0521",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0522",
+    "arm": "t3-dpo-exact-n5-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0522",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0523",
+    "arm": "t3-dpo-exact-n9-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0523",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0524",
+    "arm": "t3-dpo-exact-n9-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0524",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0525",
+    "arm": "t3-dpo-exact-n9-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0525",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0526",
+    "arm": "t3-dpo-finite-n3-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0526",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0527",
+    "arm": "t3-dpo-finite-n3-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0527",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0528",
+    "arm": "t3-dpo-finite-n3-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0528",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0529",
+    "arm": "t3-dpo-finite-n5-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0529",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0530",
+    "arm": "t3-dpo-finite-n5-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0530",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0531",
+    "arm": "t3-dpo-finite-n5-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0531",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0532",
+    "arm": "t3-dpo-finite-n9-tau0p05",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0532",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0533",
+    "arm": "t3-dpo-finite-n9-tau0p1",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0533",
+    "status": "done",
+    "flags": [],
+    "control": false
+  },
+  {
+    "id": "r0534",
+    "arm": "t3-dpo-finite-n9-tau0p3",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0534",
+    "status": "done",
+    "flags": [],
+    "control": false
+  }
+]

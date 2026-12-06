@@ -1,0 +1,2623 @@
+[
+  {
+    "name": "n22-bootstrap-00",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 0",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-1.5B-Instruct, off, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-01",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 1",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-1.5B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-02",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 2",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-14B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-03",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 3",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-32B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-04",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 4",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-3B-Instruct, off, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-05",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 5",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-3B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-06",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 6",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-72B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-07",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 7",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-7B-Instruct, off, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-08",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 8",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen2.5-7B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-control-09",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 9",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-0.8B, off, mt; frozen source ownership; independent of GPU arms.",
+    "expected": {
+      "metric": "share_no_condorcet",
+      "value": 0.43125,
+      "tolerance": 1e-12
+    }
+  },
+  {
+    "name": "n22-bootstrap-10",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 10",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-0.8B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-11",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 11",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-122B-A10B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-12",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 12",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-122B-A10B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-13",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 13",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-27B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-14",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 14",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-27B, on, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-15",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 15",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-27B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-16",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 16",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-2B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-17",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 17",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-2B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-18",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 18",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-35B-A3B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-19",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 19",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-35B-A3B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-20",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 20",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-4B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-21",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 21",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-4B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-22",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 22",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-9B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-23",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 23",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-9B, on, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-24",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 24",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.5-9B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-25",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 25",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.8-27B, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-26",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 26",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.8-27B, on, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-27",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 27",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: Qwen/Qwen3.8-27B, on, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-28",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 28",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: allenai/OLMo-2-1124-7B-Instruct, off, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-29",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 29",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: allenai/OLMo-2-1124-7B-Instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-30",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 30",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: microsoft/Phi-3.5-mini-instruct, off, alpaca; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-31",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 31",
+    "chips": 1,
+    "device": "cpu",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: microsoft/Phi-3.5-mini-instruct, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-bootstrap-32",
+    "command": "READ_NOW=1 timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/cpu.sh --group 32",
+    "chips": 1,
+    "device": "cpu-short-east",
+    "seed": 0,
+    "setup": "Prompt bootstrap (2000 resamples), directed cycle margins and saved-flag check: thinkingmachines/Inkling-2-Mini, off, mt; frozen source ownership; independent of GPU arms."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-024",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 24 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 24:32; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-032",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 32 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 32:40; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-040",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 40 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 40:48; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-048",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 48 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 48:56; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-056",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 56 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 56:64; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-064",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 64 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 64:72; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-072",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 72 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 72:80; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-080",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 80 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 80:88; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-088",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 88 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 88:96; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-096",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 96 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 96:104; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-104",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 104 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 104:112; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-112",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 112 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 112:120; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-120",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 120 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 120:128; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-128",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 128 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 128:136; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-136",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 136 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 136:144; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-144",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 144 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 144:152; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-27b-mt-152",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-27B --start 152 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 152:160; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-000",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 0 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 0:8; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-008",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 8 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 8:16; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-016",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 16 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 16:24; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-024",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 24 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 24:32; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-032",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 32 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 32:40; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-040",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 40 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 40:48; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-048",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 48 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 48:56; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-056",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 56 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 56:64; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-064",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 64 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 64:72; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-072",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 72 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 72:80; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-080",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 80 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 80:88; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-088",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 88 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 88:96; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-096",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 96 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 96:104; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-104",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 104 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 104:112; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-112",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 112 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 112:120; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-120",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 120 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 120:128; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-128",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 128 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 128:136; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-136",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 136 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 136:144; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-144",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 144 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 144:152; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q35-122b-mt-152",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.5-122B-A10B --start 152 --count 8 --dtype float32",
+    "chips": 8,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 152:160; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-024",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 24 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 24:32; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-032",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 32 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 32:40; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-040",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 40 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 40:48; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-048",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 48 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 48:56; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-056",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 56 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 56:64; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-064",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 64 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 64:72; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-072",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 72 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 72:80; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-080",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 80 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 80:88; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-088",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 88 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 88:96; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-096",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 96 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 96:104; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-104",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 104 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 104:112; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-112",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 112 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 112:120; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-120",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 120 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 120:128; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-128",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 128 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 128:136; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-136",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 136 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 136:144; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-144",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 144 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 144:152; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-fp32-q38-27b-mt-152",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n16i/run.sh hf --judge Qwen/Qwen3.8-27B --start 152 --count 8 --dtype float32",
+    "chips": 2,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Thinking-off full fp32 on frozen MT prompts 152:160; matched raw-logit comparison against existing bf16. Reuses n16i first 24 prompts for the two 27B judges."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-000",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 0 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 0:2: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-002",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 2 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 2:4: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-004",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 4 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 4:6: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-006",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 6 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 6:8: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-008",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 8 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 8:10: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-010",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 10 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 10:12: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-012",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 12 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 12:14: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-014",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 14 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 14:16: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-016",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 16 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 16:18: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-018",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 18 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 18:20: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-020",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 20 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 20:22: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-022",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 22 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 22:24: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-024",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 24 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 24:26: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-026",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 26 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 26:28: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-028",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 28 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 28:30: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-030",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 30 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 30:32: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-032",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 32 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 32:34: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-034",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 34 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 34:36: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-036",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 36 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 36:38: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-038",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 38 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 38:40: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-040",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 40 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 40:42: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-042",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 42 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 42:44: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-044",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 44 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 44:46: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-046",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 46 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 46:48: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-048",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 48 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 48:50: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-050",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 50 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 50:52: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-052",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 52 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 52:54: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-054",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 54 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 54:56: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-056",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 56 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 56:58: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-058",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 58 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 58:60: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-060",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 60 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 60:62: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-062",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 62 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 62:64: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-064",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 64 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 64:66: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-066",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 66 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 66:68: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-068",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 68 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 68:70: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-070",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 70 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 70:72: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-072",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 72 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 72:74: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-074",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 74 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 74:76: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-076",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 76 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 76:78: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-078",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 78 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 78:80: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-080",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 80 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 80:82: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-082",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 82 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 82:84: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-084",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 84 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 84:86: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-086",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 86 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 86:88: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-088",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 88 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 88:90: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-090",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 90 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 90:92: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-092",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 92 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 92:94: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-094",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 94 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 94:96: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-096",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 96 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 96:98: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-098",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 98 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 98:100: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-100",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 100 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 100:102: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-102",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 102 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 102:104: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-104",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 104 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 104:106: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-106",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 106 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 106:108: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-108",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 108 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 108:110: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-110",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 110 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 110:112: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-112",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 112 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 112:114: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-114",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 114 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 114:116: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-116",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 116 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 116:118: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-118",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 118 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 118:120: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-120",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 120 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 120:122: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-122",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 122 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 122:124: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-124",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 124 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 124:126: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-126",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 126 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 126:128: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-128",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 128 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 128:130: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-130",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 130 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 130:132: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-132",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 132 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 132:134: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-134",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 134 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 134:136: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-136",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 136 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 136:138: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-138",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 138 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 138:140: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-140",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 140 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 140:142: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-142",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 142 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 142:144: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-144",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 144 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 144:146: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-146",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 146 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 146:148: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-148",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 148 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 148:150: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-150",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 150 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 150:152: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-152",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 152 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 152:154: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-154",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 154 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 154:156: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-156",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 156 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 156:158: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-27b-mt-158",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-27B --dataset mt --start 158 --count 2 --tp 1 --max-think 4096 --seed 0 --chunk 2 --max-num-seqs 256 --gpu-mem 0.92",
+    "chips": 1,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 158:160: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-000",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 0 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 0:1: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-001",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 1 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 1:2: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-002",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 2 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 2:3: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-003",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 3 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 3:4: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-004",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 4 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 4:5: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-005",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 5 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 5:6: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-006",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 6 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 6:7: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-007",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 7 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 7:8: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-008",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 8 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 8:9: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-009",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 9 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 9:10: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-010",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 10 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 10:11: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-011",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 11 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 11:12: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-012",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 12 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 12:13: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-013",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 13 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 13:14: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-014",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 14 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 14:15: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-015",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 15 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 15:16: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-016",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 16 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 16:17: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-017",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 17 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 17:18: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-018",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 18 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 18:19: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-019",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 19 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 19:20: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-020",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 20 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 20:21: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-021",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 21 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 21:22: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-022",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 22 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 22:23: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-023",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 23 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 23:24: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-024",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 24 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 24:25: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-025",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 25 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 25:26: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-026",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 26 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 26:27: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-027",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 27 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 27:28: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-028",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 28 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 28:29: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-029",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 29 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 29:30: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-030",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 30 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 30:31: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-031",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 31 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 31:32: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-032",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 32 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 32:33: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-033",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 33 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 33:34: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-034",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 34 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 34:35: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-035",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 35 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 35:36: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-036",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 36 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 36:37: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-037",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 37 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 37:38: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-038",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 38 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 38:39: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-039",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 39 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 39:40: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-040",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 40 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 40:41: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-041",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 41 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 41:42: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-042",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 42 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 42:43: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-043",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 43 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 43:44: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-044",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 44 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 44:45: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-045",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 45 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 45:46: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-046",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 46 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 46:47: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-047",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 47 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 47:48: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-048",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 48 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 48:49: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-049",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 49 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 49:50: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-050",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 50 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 50:51: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-051",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 51 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 51:52: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-052",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 52 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 52:53: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-053",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 53 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 53:54: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-054",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 54 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 54:55: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-055",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 55 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 55:56: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-056",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 56 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 56:57: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-057",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 57 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 57:58: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-058",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 58 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 58:59: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-059",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 59 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 59:60: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-060",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 60 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 60:61: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-061",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 61 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 61:62: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-062",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 62 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 62:63: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-063",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 63 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 63:64: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-064",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 64 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 64:65: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-065",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 65 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 65:66: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-066",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 66 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 66:67: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-067",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 67 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 67:68: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-068",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 68 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 68:69: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-069",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 69 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 69:70: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-070",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 70 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 70:71: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-071",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 71 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 71:72: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-072",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 72 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 72:73: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-073",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 73 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 73:74: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-074",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 74 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 74:75: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-075",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 75 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 75:76: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-076",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 76 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 76:77: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-077",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 77 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 77:78: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-078",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 78 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 78:79: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-079",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 79 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 79:80: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-080",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 80 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 80:81: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-081",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 81 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 81:82: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-082",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 82 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 82:83: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-083",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 83 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 83:84: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-084",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 84 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 84:85: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-085",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 85 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 85:86: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-086",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 86 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 86:87: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-087",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 87 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 87:88: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-088",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 88 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 88:89: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-089",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 89 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 89:90: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-090",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 90 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 90:91: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-091",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 91 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 91:92: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-092",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 92 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 92:93: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-093",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 93 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 93:94: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-094",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 94 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 94:95: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-095",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 95 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 95:96: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-096",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 96 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 96:97: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-097",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 97 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 97:98: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-098",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 98 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 98:99: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-099",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 99 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 99:100: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-100",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 100 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 100:101: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-101",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 101 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 101:102: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-102",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 102 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 102:103: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-103",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 103 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 103:104: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-104",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 104 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 104:105: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-105",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 105 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 105:106: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-106",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 106 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 106:107: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-107",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 107 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 107:108: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-108",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 108 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 108:109: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-109",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 109 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 109:110: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-110",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 110 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 110:111: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-111",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 111 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 111:112: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-112",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 112 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 112:113: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-113",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 113 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 113:114: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-114",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 114 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 114:115: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-115",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 115 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 115:116: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-116",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 116 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 116:117: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-117",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 117 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 117:118: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-118",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 118 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 118:119: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-119",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 119 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 119:120: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-120",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 120 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 120:121: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-121",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 121 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 121:122: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-122",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 122 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 122:123: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-123",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 123 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 123:124: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-124",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 124 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 124:125: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-125",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 125 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 125:126: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-126",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 126 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 126:127: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-127",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 127 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 127:128: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-128",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 128 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 128:129: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-129",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 129 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 129:130: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-130",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 130 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 130:131: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-131",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 131 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 131:132: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-132",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 132 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 132:133: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-133",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 133 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 133:134: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-134",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 134 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 134:135: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-135",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 135 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 135:136: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-136",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 136 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 136:137: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-137",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 137 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 137:138: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-138",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 138 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 138:139: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-139",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 139 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 139:140: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-140",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 140 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 140:141: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-141",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 141 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 141:142: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-142",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 142 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 142:143: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-143",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 143 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 143:144: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-144",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 144 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 144:145: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-145",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 145 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 145:146: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-146",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 146 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 146:147: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-147",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 147 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 147:148: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-148",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 148 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 148:149: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-149",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 149 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 149:150: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-150",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 150 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 150:151: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-151",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 151 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 151:152: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-152",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 152 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 152:153: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-153",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 153 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 153:154: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-154",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 154 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 154:155: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-155",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 155 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 155:156: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-156",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 156 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 156:157: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-157",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 157 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 157:158: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-158",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 158 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 158:159: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  },
+  {
+    "name": "n22-trace8-q35-122b-mt-159",
+    "command": "timeout --signal=TERM --kill-after=10s 1180s bash sim/n22/trace.sh --judge Qwen/Qwen3.5-122B-A10B --dataset mt --start 159 --count 1 --tp 4 --max-think 4096 --seed 0 --chunk 1 --max-num-seqs 256 --eager --gpu-mem 0.88",
+    "chips": 4,
+    "device": "h100-east",
+    "seed": 0,
+    "setup": "Eight-trace estimand on MT prompts 159:160: reuse saved trace seed 0, generate trace seeds 1..7; model-card sampling; logit mean over eight traces and two orders; preserve capped traces."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "run": "r0577",
+    "matrix": "main",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0577",
+    "n09_hash": "671fa39bd44b7377",
+    "P_hash": "0eac3eca7281c20f"
+  },
+  {
+    "run": "r0590",
+    "matrix": "imputed",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0590",
+    "n09_hash": "671fa39bd44b7377",
+    "P_hash": "7d324a25ed75e91a"
+  },
+  {
+    "run": "r0603",
+    "matrix": "stratum:code",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0603",
+    "n09_hash": "34c61fc81668e7ee",
+    "P_hash": "7d2f5fc4389631d5"
+  },
+  {
+    "run": "r0615",
+    "matrix": "stratum:instr",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0615",
+    "n09_hash": "e5ab51738ea28df1",
+    "P_hash": "de0bb2bb1f3e1ec8"
+  },
+  {
+    "run": "r0619",
+    "matrix": "stratum:hard",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0619",
+    "n09_hash": "706a77e35cca17ee",
+    "P_hash": "a927316bf0493783"
+  },
+  {
+    "run": "r0623",
+    "matrix": "stratum:english",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0623",
+    "n09_hash": "d16e9c789130b590",
+    "P_hash": "a13c4dff15c485bf"
+  },
+  {
+    "run": "r0627",
+    "matrix": "stratum:nonenglish",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0627",
+    "n09_hash": "6da5c946f5b9522a",
+    "P_hash": "9be374c6d14b47b0"
+  },
+  {
+    "run": "r0873",
+    "matrix": "stratum:math",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0873",
+    "n09_hash": "627087acb064a9c9",
+    "P_hash": "fe98dec154981e98"
+  },
+  {
+    "run": "r0877",
+    "matrix": "stratum:creative",
+    "store": "gs://marin-us-central1/kaiyuew/research-loop/rloop-73aae347-r0877",
+    "n09_hash": "aec762e20258a11b",
+    "P_hash": "f5e0e442f0eaf30a"
+  }
+]

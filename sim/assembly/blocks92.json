@@ -1,0 +1,378 @@
+{
+ "rule": "A block is final when every core node has reached a terminal outcome (done) in state.json. Extension nodes still running are listed as open but do not hold the block's final numbers. READY needs all 15 blocks final. A block with a 'hold' (its owner's terminal read says it stays open) is partial.",
+ "blocks": [
+  {
+   "id": "1",
+   "core": [
+    "n01"
+   ],
+   "ext": [
+    "n01e",
+    "n13",
+    "n13b"
+   ],
+   "prereg": [
+    "1",
+    "2"
+   ],
+   "says": "MEASURED (theory.md R-F1, r3279): T4(c) and its mixed-sampling extension D1 hold on the full frozen F1 grid: 5625/5625 small starts agree, Jacobian and boundary agreement 1.0, largest rate error 5.9e-14. Large starts agree in 95.5% of cells; the misses are starvation transients below the window (L7, r2171) and are being rerun at 10x and 100x horizon in n01e. The upper window edge is a subcritical Hopf bifurcation (G1, n13), so large starts can stay off a linearly stable point just above it."
+  },
+  {
+   "id": "2",
+   "core": [
+    "n02"
+   ],
+   "ext": [
+    "n02b",
+    "n02c"
+   ],
+   "prereg": [
+    "1"
+   ],
+   "says": "MEASURED (theory.md R-F2F3, about 40 done arms): asymmetric cycles (F2) and Condorcet mixtures (F3) agree with the Jacobian at the numerically solved fixed point at every temperature; no T4(b) small-gain violation (p02b held). So the local criterion extends beyond balanced tournaments."
+  },
+  {
+   "id": "3",
+   "core": [
+    "n03"
+   ],
+   "ext": [
+    "n03b",
+    "n03c"
+   ],
+   "prereg": [
+    "3"
+   ],
+   "says": "MEASURED, partial (theory.md R-F4): no unstable cell for kappa = 0, for BT (s = .5, 2) or for probit in any finished shard, so T4(a) and prereg prediction 3 hold so far. The share of draws with a window rises with the cyclic share kappa (0 at 0, up to 0.4 at .25, 1.0 at 1). Resolved-cell agreement is 0.998-1.0; strict agreement is lower only because of slow cells, which are being rerun at longer horizon."
+  },
+  {
+   "id": "4",
+   "core": [
+    "n04"
+   ],
+   "ext": [
+    "n04c",
+    "n04b"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED (theory.md R-T3, D5, G7): every exact damped-map arm agrees with T3 (modulus error < 1e-6). Finite gradient steps act as damping d = 1 - (1 - eta h)^k (exact to 6.6e-12). The general edge b_crit = 2/(1 + beta_max^2) holds for every P tested (n04c: strict agreement 1.0 on F2-F5). The node prediction p04a (strict finite-tail >= .98) failed at .933 because of 10 unresolved transients that grow up to 4469x, i.e. they confirm local instability."
+  },
+  {
+   "id": "5",
+   "core": [
+    "n05",
+    "n05d",
+    "n05e"
+   ],
+   "ext": [
+    "n05b",
+    "n05c"
+   ],
+   "prereg": [
+    "4",
+    "5"
+   ],
+   "says": "MEASURED (theory.md L1, L2, D2): off-policy BT goes to Borda (317/317); on-policy IPO and DPO reach p_tau*, with DPO(tau) within c^3 of IPO(tau/4) (slope 2.95). Mixed-sampling bias is quadratic in 1 - lambda on the frozen grid (slope 2.000), so prereg prediction 5 (linear) fails; the linear regime appears only at tau = 1e-3, and the CGF at p* predicts its onset to within a median ratio of 1.22 (n05e)."
+  },
+  {
+   "id": "6",
+   "core": [
+    "n06"
+   ],
+   "ext": [
+    "n06b",
+    "n06c",
+    "n06e",
+    "n06d",
+    "n14",
+    "n15",
+    "n15b"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED, partial (theory.md R-T5, G2', G5, L8, D6): averaged IPO and DPO converge with agreement 1.0 on every F1-F5 family; no averaged fixed point is unstable (Re = -1 exactly, G2'); the T5c certificate ratio Q stays <= 0.418 on 972 random systems (no violation found, not a proof). Averaging converges only as a power law, slower than Nash-MD and OMWU (L8). Averaging at matched speed (EMA, D6) reopens the window: 53 on-policy-stable cells turn unstable (n14)."
+  },
+  {
+   "id": "7",
+   "core": [
+    "n07",
+    "n07b"
+   ],
+   "ext": [],
+   "prereg": [
+    "1"
+   ],
+   "says": "MEASURED (theory.md R-noise, D4; n07b r2194): with sampled labels the raw labelling rule calls almost every trajectory oscillatory; the amplitude test resolves it. The stationary amplitude follows the linear-noise law (slope -0.50 against the predicted -0.5, p07b1 held), so near the window edges sampled runs are quasi-cycles, not a moved edge. Original n07 runs lacked online W&B; under judgement w0002 they count only through online reruns.",
+   "hold": "the terminal n07b review (r3287) keeps block 7 open: window-edge motion with batch size is unresolved (one comparable edge of 28 groups)"
+  },
+  {
+   "id": "8",
+   "core": [
+    "n08",
+    "n08d"
+   ],
+   "ext": [
+    "n08b",
+    "n08c"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED (theory.md L7): tabular runs with any sampling floor oscillate as a rotating wave inside the window, and at lambda = 1 lock in at a vertex (on-policy starvation). The 2-layer MLP does not reproduce this with SGD (agreement 0 at lambda = .9), while MLP-Adam at the window centre agrees (r1077). Whether the empirical NTK predicts the MLP window is open (n08b)."
+  },
+  {
+   "id": "9",
+   "core": [
+    "n09",
+    "n09b"
+   ],
+   "ext": [
+    "n09d",
+    "n09c"
+   ],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED (theory.md G4): Arena 140k has kappa = 0.104 against a BT-null 0.088 +- 0.005 (excess 0.016, z = 3.0), but fewer intransitive triads than the null (61 vs 140) and no triad with 95% support. Ties and the link do not explain it (n09b); a heteroscedastic Thurstone model absorbs it in sample. So the excess curl is transitive non-additive structure, not rock-paper-scissors cycling (55%, tested held-out in n09d)."
+  },
+  {
+   "id": "10",
+   "core": [
+    "n10"
+   ],
+   "ext": [
+    "n10b"
+   ],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED (theory.md R-R2): pooling Arena language and category groups adds no cyclic share: heterogeneity_gain = -0.0006, 95% interval [-0.0063, 0.0053] (r1032). The pooling clause of prereg prediction 6 fails on Arena at this resolution; latent voter groups are tested in n10b."
+  },
+  {
+   "id": "11",
+   "core": [
+    "n11"
+   ],
+   "ext": [
+    "n11b"
+   ],
+   "prereg": [
+    "4"
+   ],
+   "says": "MEASURED, partial (theory.md R-real, G4): Arena P-hat has a Condorcet winner, so the maximal lottery is pure; dynamics agree with theory (1.0) for tau >= 0.0056; at smaller tau trajectories are slow and need longer horizons before they count. The apparent tau_critical is round-off (max Re lambda 1e-16 to 8e-12): about 15% that real P has an unstable window at any tau."
+  },
+  {
+   "id": "12",
+   "core": [
+    "n12",
+    "n12b"
+   ],
+   "ext": [],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED (theory.md R-MT): per-question MT-Bench human votes are BT up to noise (3 of 160 cyclic, 0.019 vs null 0.022; p12a failed). Pooling by category creates cycles (3 of 8 categories above null; pooled kappa excess 0.014, p = 0.001), which supports prediction 6's pooling form here."
+  },
+  {
+   "id": "R5",
+   "core": [
+    "n16",
+    "n16b"
+   ],
+   "ext": [
+    "n16c"
+   ],
+   "prereg": [
+    "p16a",
+    "p16b",
+    "p16b1",
+    "p16c1"
+   ],
+   "says": "MEASURED, partial (R5 section, j0214 read; exact rational lottery certificates after control r3812 passed): per-prompt LLM-judge matrices do cycle. Share of the 360 frozen prompts with no Condorcet winner on the order-averaged P: Qwen2.5-1.5B 10.0%, Qwen2.5-3B 17.5%, Qwen2.5-7B 13.6%, OLMo-2-7B 7.2-7.5%; single-order means are higher (12.5-32.6%), as predicted when position bias acts as a second criterion. Borda winner outside the maximal-lottery support in 15-38% of prompts. Three larger judges and the dynamics on the most cyclic matrices (n16b) are running."
+  },
+  {
+   "id": "R6",
+   "core": [
+    "n17"
+   ],
+   "ext": [
+    "n17b"
+   ],
+   "prereg": [
+    "p17a",
+    "p17b",
+    "p17b1"
+   ],
+   "says": "MEASURED, partial (theory.md R-R6, G6): with equal aspect weights UltraFeedback lacks a weak Condorcet winner in 4 of 61,509 prompts (6.5e-5), so p17a (>= 2%) fails; four nearly comonotone aspects cannot form a majority triangle with equal weights (derived, t0011). Weighted and near-tie variants follow in n17b."
+  },
+  {
+   "id": "R7",
+   "core": [
+    "n18"
+   ],
+   "ext": [
+    "n18b"
+   ],
+   "prereg": [
+    "p18a"
+   ],
+   "says": "MEASURED (n18 owner read; control r3332 passed, theory.md lines on r3333): annotator identity adds no measurable cyclicity. Per post in summarize_from_feedback (12,482 posts with a triangle), mixed-worker vote triples cycle in 7.96% vs 1.17% within one worker, but against a consistent random-utility null the bias-corrected gain is -0.0012, 95% interval [-0.0062, 0.0039] (r3333). Strict-majority cyclic triangles are 1.05%, below the independent-vote BT null (4.4%); 2.3% of complete posts lack a weak winner, mostly sampling noise (split-half replication 3.7% vs 0.5%). Axis criteria matrices cycle in 0.57% (r3334). Cross-prompt gains against random rater-preserving splits are all within noise (summarize, MultiPref, PRISM: r3336-r3349). p18a fails; latent clusters are tested in n18b."
+  }
+ ],
+ "prereg_rows": [
+  {
+   "id": "1",
+   "text": "F1 window matches omega^2 = (u+1)^2/u within one grid step in >= 95% of cells (T4c)",
+   "nodes": [
+    "n01"
+   ],
+   "verdict": "held",
+   "evidence": "boundary_match_share 1.0, small-start agreement 5625/5625 (r3279)",
+   "runs": "r0712-r0756, r3279"
+  },
+  {
+   "id": "2a",
+   "text": "Lowering lambda narrows the unstable window (T3/D1)",
+   "nodes": [
+    "n01",
+    "n04"
+   ],
+   "verdict": "held",
+   "evidence": "mixed-lambda boundary agreement 1.0 (r3279); damped maps match lambda scaling (n04, n04c)",
+   "runs": "r3279, r0499-r0534, r2262"
+  },
+  {
+   "id": "2b",
+   "text": "Past-policy averaging removes the window (T5)",
+   "nodes": [
+    "n06",
+    "n14"
+   ],
+   "verdict": "held for 1/t averaging; qualified",
+   "evidence": "averaged IPO/DPO agreement 1.0 on F1-F5 (n06); EMA at matched speed reopens 53 cells (n14, D6)",
+   "runs": "n06 grid, r0840"
+  },
+  {
+   "id": "3",
+   "text": "BT (kappa = 0, F5 BT) and probit controls show no window for any alpha (T4a)",
+   "nodes": [
+    "n03"
+   ],
+   "verdict": "held so far (pending final n03 read)",
+   "evidence": "bt_window_cells = probit_window_cells = 0 in every finished shard",
+   "runs": "n03 f4-k0-*, f5-*"
+  },
+  {
+   "id": "4",
+   "text": "Off-policy BT ranks by Borda; on-policy IPO reaches the regularized Nash; DPO within O(c^3) of IPO(tau/4) (T1, T2c)",
+   "nodes": [
+    "n05"
+   ],
+   "verdict": "held",
+   "evidence": "Borda 317/317 (p05a); c3 slope 2.95 (p05b)",
+   "runs": "n05 (r0761, r0773)"
+  },
+  {
+   "id": "5",
+   "text": "With lambda < 1, E_tau grows roughly linearly in 1 - lambda (T2d)",
+   "nodes": [
+    "n05",
+    "n05d",
+    "n05e"
+   ],
+   "verdict": "failed",
+   "evidence": "slope 2.000 near on-policy (p05c), quadratic on the whole frozen grid; linear only at tau = 1e-3 (n05d)",
+   "runs": "n05, r0887-r0898, r1039"
+  },
+  {
+   "id": "6a",
+   "text": "Human pairwise data have a nonzero cyclic component",
+   "nodes": [
+    "n09",
+    "n12"
+   ],
+   "verdict": "held (small; not RPS cycling)",
+   "evidence": "Arena kappa excess 0.016, z = 3.0 (p09b), but fewer intransitive triads than BT-null",
+   "runs": "n09, n09b"
+  },
+  {
+   "id": "6b",
+   "text": "Cyclic component larger after pooling heterogeneous groups than within a group",
+   "nodes": [
+    "n10",
+    "n12b",
+    "n18"
+   ],
+   "verdict": "mostly failed: Arena no, R7 no, MT-Bench yes",
+   "evidence": "Arena gain -0.0006 [-0.0063, 0.0053] (r1032); R7 per-post gain -0.0012 [-0.0062, 0.0039] (r3333); MT-Bench pooled excess 0.014, p = 0.001 (n12b)",
+   "runs": "r1032, r3333, r3336-r3349, n12b"
+  }
+ ],
+ "manual_scores": [
+  {
+   "id": "p16a",
+   "node": "n16",
+   "verdict": "held for all 4 completed judges (3 larger judges pending)",
+   "measured": "0.072-0.175 (R5 section; certified after r3812)"
+  },
+  {
+   "id": "p16b",
+   "node": "n16",
+   "verdict": "held for all 4 completed judges (3 larger judges pending)",
+   "measured": "0.125-0.326 single-order mean (R5 section)"
+  },
+  {
+   "id": "p17a",
+   "node": "n17",
+   "verdict": "failed",
+   "measured": "4/61509 = 6.5e-5 (r2176, r2230)"
+  },
+  {
+   "id": "p18a",
+   "node": "n18",
+   "verdict": "failed (owner read; the program's raw score 'held' at 0.0169 is a rater-coupling artifact reproduced by random splits)",
+   "measured": "primary bias-corrected gain -0.0012 [-0.0062, 0.0039] (r3333)"
+  }
+ ],
+ "owner_predictions": [
+  {
+   "id": "p17c",
+   "node": "n17",
+   "text": "Dirichlet(1) weights give a larger mean share than equal weights",
+   "p": 0.7
+  },
+  {
+   "id": "p17d",
+   "node": "n17",
+   "text": "leave-one-aspect-out gives a larger share than 4 equal voters for >= 3 of 4 aspects",
+   "p": null
+  },
+  {
+   "id": "p17e",
+   "node": "n17",
+   "text": "HelpSteer share_no_condorcet < UltraFeedback's",
+   "p": 0.55
+  },
+  {
+   "id": "p17f",
+   "node": "n17",
+   "text": "Borda winner outside the maximal-lottery support in >= 1% of UltraFeedback prompts",
+   "p": 0.5
+  },
+  {
+   "id": "p17g",
+   "node": "n17",
+   "text": "soft (rating-gap) P has a smaller share than the hard majority P",
+   "p": 0.7
+  },
+  {
+   "id": "p18-axis",
+   "node": "n18",
+   "text": "axis criteria matrices: share with no Condorcet winner >= 0.02",
+   "p": 0.6
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "metrics": {
+  "jacobian_edge_agreement_share": 1.0,
+  "balanced_formula_median_rel_error": 1.0689602945203442,
+  "label_agreement": 0.34617012272534914,
+  "edge_units_primary": 607,
+  "edge_units_agree": 607,
+  "strict_units": 2363,
+  "undetermined_units": 1545,
+  "no_window_units": 211,
+  "no_window_agree_share": 1.0,
+  "continuum_edge_inside_bracket_share": 0.9983525535420099,
+  "balanced_formula_share_within_10pct": 0.15949820788530467,
+  "balanced_formula_false_window_share": 1.0,
+  "balanced_formula_matrices": 1116,
+  "slope_jacobian_interval_ml": 0.9929851744569399,
+  "slope_balanced_interval_ml": 0.9563527722113547,
+  "rate_crosscheck_median_rel_diff": 1.1797102021781913e-14,
+  "theory_failed_units": 0,
+  "panels_failed": 0
+ },
+ "state": {
+  "exploitability_E0": null,
+  "regularized_gap_Etau": null,
+  "oscillation_amplitude": null,
+  "max_real_eigenvalue": 8.959777476854046e-17,
+  "cyclic_share_kappa": 0.23549611749933455,
+  "scope": "saved trajectory labels only; no new trajectories"
+ },
+ "cost": 0.5885750132755574,
+ "tracking_url": ""
+}

@@ -1,0 +1,51 @@
+{
+  "dataset": "openbmb/UltraFeedback",
+  "revision": "40b436560ca83a8dba36114c22ab3c66e43f6d5e",
+  "aspects": [
+    "helpfulness",
+    "honesty",
+    "instruction_following",
+    "truthfulness"
+  ],
+  "files": [
+    {
+      "file": "evol_instruct.jsonl",
+      "sha256": "1845a636816a6e713ca8f508372d4386cb82c8864b047da89c57ed9d1e3fa76a",
+      "rows": 10000
+    },
+    {
+      "file": "false_qa.jsonl",
+      "sha256": "b6ad211ac4ddef226de715d5e5a7fa4f518dc6498acca75ab810cf9565180901",
+      "rows": 2339
+    },
+    {
+      "file": "flan.jsonl",
+      "sha256": "6b9208c7f7af7270046814c7a91a65e5bd9eb6b085096712d4d6a0ee8255e490",
+      "rows": 20939
+    },
+    {
+      "file": "sharegpt.jsonl",
+      "sha256": "f0b7ef2bf54d100acb056646c2993c5f66429ee6d621e2e19105041aa271ef4c",
+      "rows": 19949
+    },
+    {
+      "file": "truthful_qa.jsonl",
+      "sha256": "e3f3281de0cfe9061d178819ffc4d4cbd0104fcf817d73b6ee7331fd56fff3de",
+      "rows": 811
+    },
+    {
+      "file": "ultrachat.jsonl",
+      "sha256": "1955e9268ae30eeb414068c2fe482def21a76cbfa6b0a63f4319a8ab19f900ff",
+      "rows": 9929
+    }
+  ],
+  "raw_prompts": 63967,
+  "prompts": 61509,
+  "near_tie_prompts": 11745,
+  "equal_cycle_count": 11,
+  "equal_no_winner_count": 4,
+  "ratings_sha256": "16c9f3035f945deb43dc92d8b0904ea1110bd78edaeb8b4637282e40e021e80c",
+  "source_run": "r7546",
+  "prior_run": "r2176",
+  "prior_commit": "b2f13a48483fcb457078d2f9ee7f8b801cd544a3"
+}

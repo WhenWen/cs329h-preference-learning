@@ -1,0 +1,449 @@
+{
+ "rule": "All sixteen blocks 1\u201312 and R5\u2013R8 require final owner outcomes and figures. Owner holds and required open follow-ups prevent READY. Current core completion is reported separately.",
+ "blocks": [
+  {
+   "id": "1",
+   "core": [
+    "n01"
+   ],
+   "ext": [
+    "n01e",
+    "n13",
+    "n13b"
+   ],
+   "prereg": [
+    "1",
+    "2"
+   ],
+   "says": "MEASURED: local F1 agreement is 5625/5625 (r3279). n01e terminal audit r6924 has 241/254 unique large-start cases complete; 13 are unfinished after 15 budget-exhausted attempts. Original full-denominator large-start agreement is .96515556\u2013.9664 at 10H and .97671111\u2013.97902222 at 100H. p01e1 and p01e2 fail; failed attempts are not scientific nonconvergence. Nonlinear classification and continuation remain pending in n13b. Final n13b: 53/183 strict explained starts; two original stable cycles coexist with stable fixed points (r7040/r7044), but remain strict-unexplained without required lambda continuation. 128 production trajectories are unclassified; local T4 is not refuted."
+  },
+  {
+   "id": "2",
+   "core": [
+    "n02"
+   ],
+   "ext": [
+    "n02b",
+    "n02c"
+   ],
+   "prereg": [
+    "1"
+   ],
+   "says": "MEASURED (theory.md R-F2F3, about 40 done arms): asymmetric cycles (F2) and Condorcet mixtures (F3) agree with the Jacobian at the numerically solved fixed point at every temperature; no T4(b) small-gain violation (p02b held). So the local criterion extends beyond balanced tournaments."
+  },
+  {
+   "id": "3",
+   "core": [
+    "n03"
+   ],
+   "ext": [
+    "n03b",
+    "n03c"
+   ],
+   "prereg": [
+    "3"
+   ],
+   "says": "MEASURED, partial (theory.md R-F4): no unstable cell for kappa = 0, for BT (s = .5, 2) or for probit in any finished shard, so T4(a) and prereg prediction 3 hold so far. The share of draws with a window rises with the cyclic share kappa (0 at 0, up to 0.4 at .25, 1.0 at 1). Resolved-cell agreement is 0.998-1.0; strict agreement is lower only because of slow cells, which are being rerun at longer horizon."
+  },
+  {
+   "id": "4",
+   "core": [
+    "n04"
+   ],
+   "ext": [
+    "n04c",
+    "n04b"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED (theory.md R-T3, D5, G7): every exact damped-map arm agrees with T3 (modulus error < 1e-6). Finite gradient steps act as damping d = 1 - (1 - eta h)^k (exact to 6.6e-12). The general edge b_crit = 2/(1 + beta_max^2) holds for every P tested (n04c: strict agreement 1.0 on F2-F5). The old minimum-arm score .933 is superseded by the cell-unit rescore; finite-tail misses and unresolved transients remain in the strict denominator. See the scoring-unit audit for the corrected verdict."
+  },
+  {
+   "id": "5",
+   "core": [
+    "n05",
+    "n05d",
+    "n05e"
+   ],
+   "ext": [
+    "n05b",
+    "n05c"
+   ],
+   "prereg": [
+    "4",
+    "5"
+   ],
+   "says": "MEASURED: off-policy BT ranks by Borda on 317/317 matrices. IPO reaches the regularized Nash fixed point; DPO differs from IPO(tau/4) with median cubic exponent 2.973554 on 156 identifiable curves (r0773). Mixed-sampling bias is quadratic on the frozen grid, so the linear-bias prediction fails. r1039 measured B/A crossover ratio 1.215609 on 188 pairs; it did NOT evaluate the on-policy-only C/D forecasts, which remain unmeasured. Local-C derivatives at observed roots cannot count as a forecast."
+  },
+  {
+   "id": "6",
+   "core": [
+    "n06"
+   ],
+   "ext": [
+    "n06b",
+    "n06c",
+    "n06e",
+    "n06d",
+    "n14",
+    "n15",
+    "n15b"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED: n06 has no T5(a) violation or nonconvergent averaged-DPO flow in its completed coverage; constant steps can fail. Final n15b/r7178 scores 77064/79404 settings = .97053045. With output calls counted, F4 IPO (.05/.1/.3) has averaging wins 68/118/63, published wins 210/160/43, ties 22/22/194, each out of 300. The speed ranking depends on temperature and family. Every method family reaches true E_tau<1e-6 at a tuned step in all 916 full IPO comparisons, but only one corresponding DPO comparison. Positive terminal DPO Nash-gap is target distortion, not divergence. The early subset cannot supply a universal speed recommendation."
+  },
+  {
+   "id": "7",
+   "core": [
+    "n07",
+    "n07b"
+   ],
+   "ext": [],
+   "prereg": [
+    "1"
+   ],
+   "says": "MEASURED (theory.md R-noise, D4; n07b r2194): with sampled labels the raw labelling rule calls almost every trajectory oscillatory; the amplitude test resolves it. The stationary amplitude follows the linear-noise law (slope -0.50 against the predicted -0.5, p07b1 held), so near the window edges sampled runs are quasi-cycles, not a moved edge. Original n07 runs lacked online W&B; under judgement w0002 they count only through online reruns.",
+   "hold": null,
+   "limitation": "whether the window edges move with batch size is unresolved: only one comparable edge of 28 parameter groups (n07b terminal review r3287). Block 7 has its final numbers and figure; n07b is terminal and no node studies edge motion, so n96 reports this as a limitation instead of a hold."
+  },
+  {
+   "id": "8",
+   "core": [
+    "n08",
+    "n08d"
+   ],
+   "ext": [
+    "n08b",
+    "n08c"
+   ],
+   "prereg": [
+    "2"
+   ],
+   "says": "MEASURED (theory.md L7): tabular runs with any sampling floor oscillate as a rotating wave inside the window, and at lambda = 1 lock in at a vertex (on-policy starvation). The 2-layer MLP does not reproduce this with SGD (agreement 0 at lambda = .9), while MLP-Adam at the window centre agrees (r1077). Whether the empirical NTK predicts the MLP window is open (n08b)."
+  },
+  {
+   "id": "9",
+   "core": [
+    "n09",
+    "n09b"
+   ],
+   "ext": [
+    "n09d",
+    "n09c"
+   ],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED: original Arena clique and the larger r7070 graph have separate statistics. On r7070, half-credit kappa minus binary null is -.021743, but cross-fitted excess is +.009180; dropping ties gives +.013873 and +.015407 respectively. The claim that Arena excess vanishes under cross-fitting is retracted. Tie-aware null and population uncertainty remain pending; curl does not imply majority cycling."
+  },
+  {
+   "id": "10",
+   "core": [
+    "n10"
+   ],
+   "ext": [
+    "n10b"
+   ],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED (theory.md R-R2): pooling Arena language and category groups adds no cyclic share: heterogeneity_gain = -0.0006, 95% interval [-0.0063, 0.0053] (r1032). The pooling clause of prereg prediction 6 fails on Arena at this resolution; latent voter groups are tested in n10b."
+  },
+  {
+   "id": "11",
+   "core": [
+    "n11"
+   ],
+   "ext": [
+    "n11b"
+   ],
+   "prereg": [
+    "4"
+   ],
+   "says": "MEASURED, partial (theory.md R-real, G4): Arena P-hat has a Condorcet winner, so the maximal lottery is pure; dynamics agree with theory (1.0) for tau >= 0.0056; at smaller tau trajectories are slow and need longer horizons before they count. The apparent tau_critical is round-off (max Re lambda 1e-16 to 8e-12): about 15% that real P has an unstable window at any tau."
+  },
+  {
+   "id": "12",
+   "core": [
+    "n12",
+    "n12b"
+   ],
+   "ext": [],
+   "prereg": [
+    "6"
+   ],
+   "says": "MEASURED: p12b1 literal max kappa_excess>0 holds at .1049719344 (r0770), but no category interval lies wholly above zero. Primary pooled-minus-within gains are +.015859, -.007500 and -.007937 by turn view. These results do not establish a consistent positive pooling effect. The earlier assembly claim that MT-Bench pooling creates cycles is superseded by the n12b owner review. Matched split-half curl and tie-aware/ties-dropped qualifications remain pending."
+  },
+  {
+   "id": "R5",
+   "core": [
+    "n16",
+    "n16b",
+    "n16g"
+   ],
+   "ext": [
+    "n16c",
+    "n16d",
+    "n16e",
+    "n16f"
+   ],
+   "prereg": [
+    "p16a",
+    "p16b",
+    "p16b1",
+    "p16c1"
+   ],
+   "says": "MEASURED: p16a/p16b hold under recomputed eight-judge identification bounds (r6087). r7166 independently audits recovery: 123507/153148 = .8064551937 strict, .9997652506 resolved-only, 29612 unresolved and 29 mismatches. p16b1 remains failed; original median-arm .7667 and recovery median-arm .7935 are superseded. Zero coupled stable-slow certificates are established; 2103 strict-vertex candidates are not certificates. Judge-size and paired precision qualifications remain separate. SCOPE UPDATE (21:10/21:15 rulings): the Qwen3.5 ladder plus Qwen3.8-27B is now primary, with Qwen2.5/Phi/OLMo retained as older-generation comparisons. Thinking ON is primary, one seeded trace per pair/order capped at 4096 tokens, then answer-slot A/B probabilities; thinking OFF is a matched contrast. Inkling-2-Mini is added if its load qualification succeeds. These new primary results and their selected-matrix dynamics are pending, so R5 is reopened."
+  },
+  {
+   "id": "R6",
+   "core": [
+    "n17"
+   ],
+   "ext": [
+    "n17b"
+   ],
+   "prereg": [
+    "p17a",
+    "p17b",
+    "p17b1"
+   ],
+   "says": "MEASURED, partial (theory.md R-R6, G6): with equal aspect weights UltraFeedback lacks a weak Condorcet winner in 4 of 61,509 prompts (6.5e-5), so p17a (>= 2%) fails; four nearly comonotone aspects cannot form a majority triangle with equal weights (derived, t0011). Weighted and near-tie variants follow in n17b."
+  },
+  {
+   "id": "R7",
+   "core": [
+    "n18"
+   ],
+   "ext": [
+    "n18b"
+   ],
+   "prereg": [
+    "p18a"
+   ],
+   "says": "MEASURED: n18 owner-corrected per-post pooling gain is -0.0012 [-0.0062,.0039] (r3333). The completed n18b latent-cluster study finds no demonstrated cyclicity gain beyond random whole-annotator splits; its literal max>0 prediction holds (max .006879), while the stronger pooling explanation remains unestablished. MultiPref does show held-out predictive heterogeneity, distinct from cyclicity (r6909). Matched split-half curl beside kappa-minus-null is pending; the original pooling result is not cross-fitted evidence."
+  },
+  {
+   "id": "R8",
+   "core": [
+    "n19",
+    "n19b"
+   ],
+   "ext": [],
+   "prereg": [
+    "p19a"
+   ],
+   "says": "MEASURED: n19b final audit r9219 qualifies the repaired nulls using synthetic-BT winner controls and saved per-prompt counts (shared/results/n19b/audit-r9219). The old null incorrectly used directed wins W instead of total counts W+W.T; crossed samplers agree for identical inputs. Corrected strict-winner excesses are +1.656, +1.585 and +1.486 percentage points for style/coherence/alignment, with all prompt-bootstrap bands including zero. Split-half curl .01536/.01575/.02665 (r7161) remains evidence of a cyclic logit component, not excess absence of winners. n19's 40 dynamics arms r7118-r7157 are complete and unaffected by the null bug; their owner reports strict agreement .911 and resolved-only .9992. The n19b owner audit holds p19b1 at the 282-style-prompt unit; the official score table must apply that correction before campaign closure. Earlier invalid null estimates remain superseded, and one fixed synthetic calibration dataset does not establish repeated-seed coverage."
+  }
+ ],
+ "prereg_rows": [
+  {
+   "id": "1",
+   "text": "F1 window matches omega^2 = (u+1)^2/u within one grid step in >= 95% of cells (T4c)",
+   "nodes": [
+    "n01"
+   ],
+   "verdict": "held",
+   "evidence": "boundary_match_share 1.0, small-start agreement 5625/5625 (r3279)",
+   "runs": "r0712-r0756, r3279"
+  },
+  {
+   "id": "2a",
+   "text": "Lowering lambda narrows the unstable window (T3/D1)",
+   "nodes": [
+    "n01",
+    "n04"
+   ],
+   "verdict": "held",
+   "evidence": "mixed-lambda boundary agreement 1.0 (r3279); damped maps match lambda scaling (n04, n04c)",
+   "runs": "r3279, r0499-r0534, r2262"
+  },
+  {
+   "id": "2b",
+   "text": "Past-policy averaging removes the window (T5)",
+   "nodes": [
+    "n06",
+    "n14"
+   ],
+   "verdict": "held for tested continuous/decreasing-step flows; qualified",
+   "evidence": "n06 complete; constant-step failures retained; global DPO convergence open; n15b invalidates a universal finite-threshold speed ranking",
+   "runs": "r0913\u2013r0986, r6093, n06b pending"
+  },
+  {
+   "id": "3",
+   "text": "BT (kappa = 0, F5 BT) and probit controls show no window for any alpha (T4a)",
+   "nodes": [
+    "n03"
+   ],
+   "verdict": "held so far (pending final n03 read)",
+   "evidence": "bt_window_cells = probit_window_cells = 0 in every finished shard",
+   "runs": "n03 f4-k0-*, f5-*"
+  },
+  {
+   "id": "4",
+   "text": "Off-policy BT ranks by Borda; on-policy IPO reaches the regularized Nash; DPO within O(c^3) of IPO(tau/4) (T1, T2c)",
+   "nodes": [
+    "n05"
+   ],
+   "verdict": "held",
+   "evidence": "Borda 317/317; c3 median 2.973554 over 156 identifiable curves; all 105300 repaired solves pass (r0773)",
+   "runs": "n05 (r0761, r0773)"
+  },
+  {
+   "id": "5",
+   "text": "With lambda < 1, E_tau grows roughly linearly in 1 - lambda (T2d)",
+   "nodes": [
+    "n05",
+    "n05d",
+    "n05e"
+   ],
+   "verdict": "failed",
+   "evidence": "slope 2.000 near on-policy (p05c), quadratic on the whole frozen grid; linear only at tau = 1e-3 (n05d)",
+   "runs": "n05, r0887-r0898, r1039"
+  },
+  {
+   "id": "6a",
+   "text": "Human pairwise data have a nonzero cyclic component",
+   "nodes": [
+    "n09",
+    "n12"
+   ],
+   "verdict": "pending observation-model qualification",
+   "evidence": "Legacy binary-null curl readings do not satisfy the required tie-aware and matched cross-fit audit. Arena r7070 cross excess positive; no majority-cycle conclusion.",
+   "runs": "r0536, r7070, r7161; R4/R7 audit pending"
+  },
+  {
+   "id": "6b",
+   "text": "Cyclic component larger after pooling heterogeneous groups than within a group",
+   "nodes": [
+    "n10",
+    "n12b",
+    "n18"
+   ],
+   "verdict": "not established; observation-model qualification pending",
+   "evidence": "Arena and R7 pooling gains are near zero; MT-Bench has no category excess interval wholly positive and primary pooling gains change sign. The previous MT-positive assembly claim is superseded by the n12b owner review.",
+   "runs": "r1032, r3333, r0762-r0770, r6909"
+  }
+ ],
+ "manual_scores": [
+  {
+   "id": "p16a",
+   "node": "n16",
+   "verdict": "held (judge-level deterministic bounds; larger judges pending)",
+   "measured": "order average 7.78\u201315.56%; single order 15.49\u201328.75% (r6087)"
+  },
+  {
+   "id": "p16b",
+   "node": "n16",
+   "verdict": "held (judge-level deterministic bounds; larger judges pending)",
+   "measured": "order average 7.78\u201315.56%; single order 15.49\u201328.75% (r6087)"
+  },
+  {
+   "id": "p17a",
+   "node": "n17",
+   "verdict": "failed",
+   "measured": "4/61509 = 6.5e-5 (r2176, r2230)"
+  },
+  {
+   "id": "p18a",
+   "node": "n18",
+   "verdict": "failed (owner read; the program's raw score 'held' at 0.0169 is a rater-coupling artifact reproduced by random splits)",
+   "measured": "primary bias-corrected gain -0.0012 [-0.0062, 0.0039] (r3333)"
+  },
+  {
+   "id": "p18b1",
+   "node": "n18b",
+   "verdict": "held (literal max); stronger pooling mechanism unestablished",
+   "measured": "0.006879, r6074/r6909"
+  },
+  {
+   "id": "p01e1",
+   "node": "n01e",
+   "verdict": "failed (early full-denominator audit)",
+   "measured": "193/254 = .75984252 (r6039)"
+  },
+  {
+   "id": "p01e2",
+   "node": "n01e",
+   "verdict": "failed (10H upper bound below .98)",
+   "measured": ".96515556\u2013.96675556 (r6039)"
+  },
+  {
+   "id": "p16b1",
+   "node": "n16b",
+   "verdict": "failed (original audit; recovery separately pending)",
+   "measured": ".7666666667 median-arm (r6086)"
+  },
+  {
+   "id": "p15b1",
+   "node": "n15b",
+   "verdict": "pending (completed subset passes)",
+   "measured": ".976744 completed-arm median at r6093; completion-biased subset"
+  }
+ ],
+ "owner_predictions": [
+  {
+   "id": "p17c",
+   "node": "n17",
+   "text": "Dirichlet(1) weights give a larger mean share than equal weights",
+   "p": 0.7
+  },
+  {
+   "id": "p17d",
+   "node": "n17",
+   "text": "leave-one-aspect-out gives a larger share than 4 equal voters for >= 3 of 4 aspects",
+   "p": null
+  },
+  {
+   "id": "p17e",
+   "node": "n17",
+   "text": "HelpSteer share_no_condorcet < UltraFeedback's",
+   "p": 0.55
+  },
+  {
+   "id": "p17f",
+   "node": "n17",
+   "text": "Borda winner outside the maximal-lottery support in >= 1% of UltraFeedback prompts",
+   "p": 0.5
+  },
+  {
+   "id": "p17g",
+   "node": "n17",
+   "text": "soft (rating-gap) P has a smaller share than the hard majority P",
+   "p": 0.7
+  },
+  {
+   "id": "p18-axis",
+   "node": "n18",
+   "text": "axis criteria matrices: share with no Condorcet winner >= 0.02",
+   "p": 0.6
+  }
+ ],
+ "required_followups": [
+  "n01e",
+  "n03",
+  "n06",
+  "n06b",
+  "n13b",
+  "n15b",
+  "n16b",
+  "n16d",
+  "n17b",
+  "n18b",
+  "n19",
+  "n16g",
+  "n19b",
+  "n10b",
+  "n16e",
+  "n16f",
+  "n06c",
+  "n06f",
+  "n16i"
+ ],
+ "reported_not_gating": {
+  "n09d": "deferred block-9 extension (heteroscedastic Thurstone); its qualification arm r6019 failed; block 9 core nodes n09/n09b are done"
+ }
+}

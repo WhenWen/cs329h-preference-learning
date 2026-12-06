@@ -1,0 +1,2580 @@
+[
+  {
+    "run": "r13512",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r13512",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r13513",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r13513",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r13520",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r13520",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r13521",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r13521",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16367",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16367",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16370",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16370",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16371",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16371",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16372",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16372",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16373",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16373",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16374",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16374",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16375",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16375",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16376",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16376",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16377",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16377",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16378",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16378",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16379",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16379",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16380",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16380",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16381",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16381",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16382",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16382",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16383",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16383",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16384",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16384",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16385",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16385",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16386",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16386",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16387",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16387",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16388",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16388",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16393",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16393",
+    "files": [
+      "result.json",
+      "bootstrap-summary.json",
+      "baseline.jsonl",
+      "prompt-flags.jsonl"
+    ]
+  },
+  {
+    "run": "r16394",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16394",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16395",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16395",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16396",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16396",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16397",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16397",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16398",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16398",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16399",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16399",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16400",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16400",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16401",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16401",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16402",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16402",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16403",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16403",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16404",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16404",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16405",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16405",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16406",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16406",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16407",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16407",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16408",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16408",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16409",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16409",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16410",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16410",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16411",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16411",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16412",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16412",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16413",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16413",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16414",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16414",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16415",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16415",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16416",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16416",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16417",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16417",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16418",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16418",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16419",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16419",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16420",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16420",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16421",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16421",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16422",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16422",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16423",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16423",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16424",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16424",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16425",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16425",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16426",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16426",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16427",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16427",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16428",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16428",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16429",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16429",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16430",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16430",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16431",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16431",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16432",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16432",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16433",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16433",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16434",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16434",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16435",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16435",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16436",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16436",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16437",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16437",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16438",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16438",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16439",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16439",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16440",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16440",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16441",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16441",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16442",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16442",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16443",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16443",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16444",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16444",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16445",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16445",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16446",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16446",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16447",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16447",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16448",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16448",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16449",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16449",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16450",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16450",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16451",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16451",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16452",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16452",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16453",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16453",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16454",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16454",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16455",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16455",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16456",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16456",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16457",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16457",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16458",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16458",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16459",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16459",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16460",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16460",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16461",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16461",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16462",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16462",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16463",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16463",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16464",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16464",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16465",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16465",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16466",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16466",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16467",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16467",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16468",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16468",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16469",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16469",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16470",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16470",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16471",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16471",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16473",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16473",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16474",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16474",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16475",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16475",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16476",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16476",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16477",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16477",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16478",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16478",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16479",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16479",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16480",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16480",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16481",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16481",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16482",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16482",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16484",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16484",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16485",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16485",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16486",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16486",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16487",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16487",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16488",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16488",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16489",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16489",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16490",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16490",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16491",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16491",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16492",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16492",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16493",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16493",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16494",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16494",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16496",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16496",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16497",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16497",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16498",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16498",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16499",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16499",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16500",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16500",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16501",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16501",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16502",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16502",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16504",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16504",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16505",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16505",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16506",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16506",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16507",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16507",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16508",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16508",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16509",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16509",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16510",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16510",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16511",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16511",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16512",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16512",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16513",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16513",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16514",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16514",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16515",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16515",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16516",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16516",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16517",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16517",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16518",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16518",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16519",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16519",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16520",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16520",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16521",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16521",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16522",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16522",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16523",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16523",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16524",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16524",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16525",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16525",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16526",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16526",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16528",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16528",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16529",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16529",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16530",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16530",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16531",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16531",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16532",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16532",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16533",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16533",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16534",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16534",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16535",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16535",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16536",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16536",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16537",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16537",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16538",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16538",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16539",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16539",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16540",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16540",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16541",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16541",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16542",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16542",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16543",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16543",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16544",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16544",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16545",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16545",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16546",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16546",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16547",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16547",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16548",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16548",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16549",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16549",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16550",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16550",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16551",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16551",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16552",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16552",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16553",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16553",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16554",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16554",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16555",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16555",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16556",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16556",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16557",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16557",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16558",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16558",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16559",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16559",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16560",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16560",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16561",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16561",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16562",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16562",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16563",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16563",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16564",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16564",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16565",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16565",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16566",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16566",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16567",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16567",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16568",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16568",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16569",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16569",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16570",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16570",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16571",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16571",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16572",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16572",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16573",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16573",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16574",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16574",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16575",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16575",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16576",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16576",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16577",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16577",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16578",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16578",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16579",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16579",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16580",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16580",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16581",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16581",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16582",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16582",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16583",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16583",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16584",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16584",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16585",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16585",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16586",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16586",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16587",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16587",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16588",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16588",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16589",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16589",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16590",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16590",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16591",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16591",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16592",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16592",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16593",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16593",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16594",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16594",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16595",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16595",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16596",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16596",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16597",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16597",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16598",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16598",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16599",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16599",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16600",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16600",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16601",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16601",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16602",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16602",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16603",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16603",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16604",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16604",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16605",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16605",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16606",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16606",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16607",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16607",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16608",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16608",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16609",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16609",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16610",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16610",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16611",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16611",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16612",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16612",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16613",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16613",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16614",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16614",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16615",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16615",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16616",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16616",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16617",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16617",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16618",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16618",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16619",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16619",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16620",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16620",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16621",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16621",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16622",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16622",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16623",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16623",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16624",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16624",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16625",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16625",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16626",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16626",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16627",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16627",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16628",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16628",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16629",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16629",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16630",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16630",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16631",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16631",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16632",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16632",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16633",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16633",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16634",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16634",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16635",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16635",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16636",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16636",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16637",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16637",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16638",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16638",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16639",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16639",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16640",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16640",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16641",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16641",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16642",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16642",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16643",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16643",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16644",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16644",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16645",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16645",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16646",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16646",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16647",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16647",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16648",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16648",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16649",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16649",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16650",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16650",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16651",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16651",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16652",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16652",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16653",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16653",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16654",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16654",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16655",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16655",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16656",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16656",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16657",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16657",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16658",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16658",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16659",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16659",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16660",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16660",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16661",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16661",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16662",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16662",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16663",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16663",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16664",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16664",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16665",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16665",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16666",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16666",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16667",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16667",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16668",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16668",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16669",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16669",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16670",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16670",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16671",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16671",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16672",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16672",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16673",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16673",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16674",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16674",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16675",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16675",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16676",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16676",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16677",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16677",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16678",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16678",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16679",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16679",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16680",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16680",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16681",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16681",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16682",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16682",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16683",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16683",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16684",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16684",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16685",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16685",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16686",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16686",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r16687",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r16687",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r21099",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r21099",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r21100",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r21100",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  },
+  {
+    "run": "r21128",
+    "store": "s3://marin-us-east-04a/kaiyuew/research-loop/rloop-73aae347-r21128",
+    "files": [
+      "result.json",
+      "matrices.jsonl"
+    ]
+  }
+]

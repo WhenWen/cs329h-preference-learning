@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "small": {
+      "fixed_point_convergence": 716803,
+      "local_growth_evidence": 23050,
+      "sustained_nonlinear_fates": 0,
+      "unresolved": 102097
+    },
+    "large": {
+      "fixed_point_convergence": 658660,
+      "local_growth_evidence": 0,
+      "sustained_nonlinear_fates": 0,
+      "unresolved": 183290
+    }
+  },
+  "source": "r24232",
+  "scope": "small and large starts separate",
+  "frozen_scores_unchanged": true
+}
