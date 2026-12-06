@@ -1,3 +1,4 @@
+import PreferenceLearning.OscillatorInstability
 import PreferenceLearning.BalancedFeedback
 import PreferenceLearning.RlhfLocalStability
 
@@ -146,6 +147,61 @@ theorem balanced_oscillator_decay {u κ : ℝ} (hu : 0 < u) (hk : 0 ≤ κ)
   rw [mul_zero,Real.exp_zero,one_mul] at fin
   rw [neg_mul,Real.exp_neg,inv_mul_eq_div]
   exact (le_div_iff₀ (Real.exp_pos _)).mpr (by simpa [mul_comm] using fin)
+
+/-- The oscillator energy is equivalent to the squared joint reward/logit
+norm. The constants depend only on the rate and temperature. -/
+theorem balanced_energy_equivalent {u τ : ℝ} (hu : 0 < u) (hτ : 0 < τ) :
+    ∃ m > 0, ∃ M > 0, ∀ v y : E,
+      let V := balancedEnergy u (τ⁻¹ • v-y) y
+      m*‖(v,y)‖^2 ≤ V ∧ V ≤ M*‖(v,y)‖^2 := by
+  let X := ContinuousLinearMap.fst ℝ E E
+  let Y := ContinuousLinearMap.snd ℝ E E
+  let P := τ⁻¹ • X-Y
+  let Q := P+(u+1) • Y
+  let M := ‖P‖^2/2+‖Q‖^2/2+u
+  let d := min (1/2:ℝ) u
+  let k := 2*τ+1
+  have hd : 0 < d := lt_min (by norm_num) hu
+  have hk : 0 < k := by dsimp [k]; positivity
+  refine ⟨d/k^2,by positivity,M,by dsimp [M]; positivity,fun v y => ?_⟩
+  intro V
+  let p := τ⁻¹ • v-y
+  let z := (v,y)
+  let w := (p,y)
+  have db : d*‖w‖^2 ≤ V := by
+    change d*(max ‖p‖ ‖y‖)^2 ≤ ‖p‖^2/2+‖p+(u+1) • y‖^2/2+u*‖y‖^2
+    rcases le_total ‖p‖ ‖y‖ with h|h
+    · rw [max_eq_right h]
+      nlinarith only [mul_le_mul_of_nonneg_right (min_le_right (1/2:ℝ) u) (sq_nonneg ‖y‖),
+        sq_nonneg ‖p‖,sq_nonneg ‖p+(u+1) • y‖,show d=min (1/2:ℝ) u from rfl]
+    · rw [max_eq_left h]
+      have hl : d ≤ 1/2 := min_le_left ..
+      nlinarith only [mul_le_mul_of_nonneg_right hl (sq_nonneg ‖p‖),
+        mul_nonneg hu.le (sq_nonneg ‖y‖),sq_nonneg ‖p+(u+1) • y‖]
+  have sz : ‖z‖ ≤ k*‖w‖ := by
+    have vv : τ • (p+y)=v := by simp [p,smul_smul,hτ.ne']
+    have szv : ‖v‖ ≤ τ*(‖p‖+‖y‖) := by
+      calc ‖v‖ = τ*‖p+y‖ := by conv_lhs => rw [← vv,norm_smul,Real.norm_eq_abs,abs_of_pos hτ]
+           _ ≤ _ := mul_le_mul_of_nonneg_left (norm_add_le p y) hτ.le
+    dsimp only [k]
+    apply max_le
+    · nlinarith only [szv,mul_le_mul_of_nonneg_left (norm_fst_le w) hτ.le,
+        mul_le_mul_of_nonneg_left (norm_snd_le w) hτ.le,norm_nonneg w]
+    · nlinarith only [norm_snd_le w,mul_nonneg hτ.le (norm_nonneg w)]
+  constructor
+  · have a := pow_le_pow_left₀ (norm_nonneg _) sz 2
+    rw [mul_pow] at a
+    have b := mul_le_mul_of_nonneg_left a (div_nonneg hd.le (sq_nonneg k))
+    have eqn : (d/k^2)*k^2=d := div_mul_cancel₀ _ (pow_ne_zero _ hk.ne')
+    rw [← mul_assoc,eqn] at b
+    exact b.trans db
+  · have bP := pow_le_pow_left₀ (norm_nonneg _) (P.le_opNorm z) 2
+    have bQ := pow_le_pow_left₀ (norm_nonneg _) (Q.le_opNorm z) 2
+    have bY := pow_le_pow_left₀ (norm_nonneg _) (norm_snd_le z) 2
+    change ‖P z‖^2/2+‖Q z‖^2/2+u*‖z.2‖^2 ≤ M*‖z‖^2
+    dsimp only [M]
+    nlinarith only [bP,bQ,mul_le_mul_of_nonneg_left bY hu.le]
+
 end Oscillator
 
 
@@ -275,6 +331,88 @@ private theorem centered_flow (P : ι → ι → ℝ) (hP : Admissible P) (ρ : 
     simpa [cx,(Real.exp_ne_zero _)] using eqn
 
 
+private theorem balanced_trajectory (P : ι → ι → ℝ) (hP : Admissible P)
+    (bal : ∀ i, ∑ j,(P i j-1/2)=0) {α τ ε : ℝ} (hτ : 0 < τ)
+    (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1) (w : ℝ → RewardState ι)
+    (dw : ∀ t,HasDerivAt w (rlhfField P uniformPool τ α (balancedPool ε h₀ h₁) (w t)) t)
+    (cr : (∑ i,(w 0).1 i)=0) (cx : (∑ i,(w 0).2 i)=0) :
+    let n : ℝ := Fintype.card ι
+    let u := 4*α/n
+    let A : Matrix ι ι ℝ := fun i j => P i j-1/2
+    let B := fun y : Scores ι => (u*(1-ε)/(n*τ)) • (A.toLpLin 2 2 y)
+    let F := acceleration P α τ ε h₀ h₁
+    let e := fun z : Scores ι × Scores ι => F z - fderiv ℝ F 0 z
+    let D : Set (Scores ι × Scores ι) := {z | z.1 ∈ centeredScores ι ∧ z.2 ∈ centeredScores ι}
+    let y := fun t => euclideanScores (w t).2
+    let v := fun t => euclideanScores (w t).1
+    let p := fun t => τ⁻¹ • v t - y t
+    (∀ t ≥ 0, (p t,y t) ∈ D) ∧ (∀ t, HasDerivAt y (p t) t) ∧
+    ∀ t ≥ 0, HasDerivAt p (-(u+1) • p t-u • y t+B (y t)+e (p t,y t)) t := by
+  intro n u A B F e D y v p
+  have centerAt t := centered_flow P hP uniformPool τ α (balancedPool ε h₀ h₁) w dw
+    cr cx t
+  have adm t (_ : 0 ≤ t) : (p t,y t) ∈ D := by
+    have hr : v t ∈ centeredScores ι := (centerAt t).1
+    have hy : y t ∈ centeredScores ι := (centerAt t).2
+    exact ⟨(centeredScores ι).sub_mem ((centeredScores ι).smul_mem _ hr) hy,hy⟩
+  have dy t : HasDerivAt y (p t) t := by
+    have d := euclideanScores.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t (dw t).snd
+    apply d.congr_deriv
+    change euclideanScores (targetLogits uniformPool τ (w t).1-(w t).2)=_
+    rw [uniform_target (centerAt t).1,map_sub,map_smul]
+  have dp t (ht : 0 ≤ t) :
+      HasDerivAt p (-(u+1) • p t-u • y t+B (y t)+e (p t,y t)) t := by
+    have dv := euclideanScores.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t (dw t).fst
+    have d := (dv.const_smul τ⁻¹).sub (dy t)
+    apply d.congr_deriv
+    have lin := acceleration_linearization P bal (α := α) hτ h₀ h₁ (p t,y t) (adm t ht)
+    change _ = _ + (F (p t,y t)-fderiv ℝ F 0 (p t,y t))
+    rw [lin]
+    change _ = _ + (F (p t,y t)-(-(u+1) • p t-u • y t+B (y t)))
+    rw [add_sub_cancel]
+    have vEq : τ • (euclideanScores.symm (p t)+euclideanScores.symm (y t))=(w t).1 := by
+      simp [p,v,y,smul_smul,hτ.ne']
+    dsimp only [F,acceleration]
+    rw [vEq]
+    rfl
+  exact ⟨adm,dy,dp⟩
+
+omit [Nonempty ι] in
+private theorem feedback_skew (P : ι → ι → ℝ) (hP : Admissible P) (c : ℝ)
+    (y : Scores ι) :
+    let A : Matrix ι ι ℝ := fun i j => P i j-1/2
+    inner ℝ y (c • (A.toLpLin 2 2 y))=0 := by
+  intro A
+  let L := (A.toLpLin 2 2).toContinuousLinearMap
+  rw [real_inner_smul_right]
+  have hs i j : A j i = -A i j := by dsimp [A]; linarith [hP.reciprocal i j]
+  have h := skew_quadratic A hs (fun i => y i)
+  have eq : inner ℝ y (L y) = ∑ i,y i*action A (fun j => y j) i := by
+    change (∑ i,(L y) i*y i)=_
+    apply sum_congr rfl
+    intro i _
+    exact mul_comm _ _
+  change c*inner ℝ y (L y)=0
+  rw [eq,h,mul_zero]
+
+omit [DecidableEq ι] in
+private theorem acceleration_remainder (P : ι → ι → ℝ)
+    (bal : ∀ i, ∑ j,(P i j-1/2)=0) (α τ ε : ℝ) (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1)
+    (D : Set (Scores ι × Scores ι)) :
+    let F := acceleration P α τ ε h₀ h₁
+    let e := fun z : Scores ι × Scores ι => F z - fderiv ℝ F 0 z
+    ∀ η > 0, ∃ R > 0, ∀ z ∈ D, ‖z‖ < R → ‖e z‖ ≤ η*‖z‖ := by
+  intro F e
+  have zero : F 0=0 := balanced_acceleration_zero P bal α τ ε h₀ h₁
+  have rem (η : ℝ) (hη : 0 < η) : ∃ R > 0, ∀ z ∈ D, ‖z‖ < R → ‖e z‖ ≤ η*‖z‖ := by
+    have hd := ((acceleration_smooth P α τ ε h₀ h₁).differentiable (by norm_num) 0).hasFDerivAt
+    obtain ⟨R,hR,hr⟩ := Metric.eventually_nhds_iff.mp (hd.isLittleO.bound hη)
+    refine ⟨R,hR,fun z _ hz => ?_⟩
+    have hh := hr (y := z) (by simpa using hz)
+    change ‖F z-F 0-fderiv ℝ F 0 (z-0)‖ ≤ η*‖z-0‖ at hh
+    simpa [e,zero] using hh
+  exact rem
+
 set_option maxHeartbeats 800000 in
 /-- Strictly below the T4(c) threshold the uniform mixed-sampling RLHF
 equilibrium is locally exponentially stable. The energy is positive definite
@@ -304,17 +442,7 @@ theorem balanced_rlhf_stable (P : ι → ι → ℝ) (hP : Admissible P)
   have hu : 0 < u := by dsimp [u]; positivity
   have hc : 0 ≤ c := div_nonneg (mul_nonneg hu.le (sub_nonneg.mpr h₁)) (mul_pos hn hτ).le
   have hk : 0 ≤ κ := mul_nonneg hc (norm_nonneg _)
-  have skew (y : Scores ι) : inner ℝ y (B y)=0 := by
-    unfold B
-    rw [real_inner_smul_right]
-    have hs i j : A j i = -A i j := by dsimp [A]; linarith [hP.reciprocal i j]
-    have h := skew_quadratic A hs (fun i => y i)
-    have eq : inner ℝ y (L y) = ∑ i,y i*action A (fun j => y j) i := by
-      change (∑ i,(L y) i*y i)=_
-      apply sum_congr rfl
-      intro i _
-      exact mul_comm _ _
-    rw [eq,h,mul_zero]
+  have skew (y : Scores ι) : inner ℝ y (B y)=0 := feedback_skew P hP c y
   have bound (y : Scores ι) : ‖B y‖ ≤ κ*‖y‖ := by
     dsimp only [B,κ]; rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg hc,mul_assoc]
     exact mul_le_mul_of_nonneg_left (L.le_opNorm y) hc
@@ -328,14 +456,7 @@ theorem balanced_rlhf_stable (P : ι → ι → ℝ) (hP : Admissible P)
   let F := acceleration P α τ ε h₀ h₁
   let e := fun z : Scores ι × Scores ι => F z - fderiv ℝ F 0 z
   let D : Set (Scores ι × Scores ι) := {z | z.1 ∈ centeredScores ι ∧ z.2 ∈ centeredScores ι}
-  have zero : F 0=0 := balanced_acceleration_zero P bal α τ ε h₀ h₁
-  have rem (η : ℝ) (hη : 0 < η) : ∃ R > 0, ∀ z ∈ D, ‖z‖ < R → ‖e z‖ ≤ η*‖z‖ := by
-    have hd := ((acceleration_smooth P α τ ε h₀ h₁).differentiable (by norm_num) 0).hasFDerivAt
-    obtain ⟨R,hR,hr⟩ := Metric.eventually_nhds_iff.mp (hd.isLittleO.bound hη)
-    refine ⟨R,hR,fun z _ hz => ?_⟩
-    have hh := hr (y := z) (by simpa using hz)
-    change ‖F z-F 0-fderiv ℝ F 0 (z-0)‖ ≤ η*‖z-0‖ at hh
-    simpa [e,zero] using hh
+  have rem := acceleration_remainder P bal α τ ε h₀ h₁ D
   obtain ⟨δ,hδ,rate,hr,dec⟩ := balanced_oscillator_decay hu hk gain B skew bound D e rem
   refine ⟨δ,hδ,rate,hr,fun w₀ cr cx init => ⟨rlhf_global_flow P hP uniformPool τ α _
     (balancedPool_smooth h₀ h₁) w₀,?_⟩⟩
@@ -343,37 +464,158 @@ theorem balanced_rlhf_stable (P : ι → ι → ℝ) (hP : Admissible P)
   let y := fun t => euclideanScores (w t).2
   let v := fun t => euclideanScores (w t).1
   let p := fun t => τ⁻¹ • v t - y t
-  have centerAt t := centered_flow P hP uniformPool τ α (balancedPool ε h₀ h₁) w dw
-    (by rwa [start]) (by rwa [start]) t
-  have adm t (_ : 0 ≤ t) : (p t,y t) ∈ D := by
-    have hr : v t ∈ centeredScores ι := (centerAt t).1
-    have hy : y t ∈ centeredScores ι := (centerAt t).2
-    exact ⟨(centeredScores ι).sub_mem ((centeredScores ι).smul_mem _ hr) hy,hy⟩
-  have dy t : HasDerivAt y (p t) t := by
-    have d := euclideanScores.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t (dw t).snd
-    apply d.congr_deriv
-    change euclideanScores (targetLogits uniformPool τ (w t).1-(w t).2)=_
-    rw [uniform_target (centerAt t).1,map_sub,map_smul]
-  have dp t (ht : 0 ≤ t) :
-      HasDerivAt p (-(u+1) • p t-u • y t+B (y t)+e (p t,y t)) t := by
-    have dv := euclideanScores.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t (dw t).fst
-    have d := (dv.const_smul τ⁻¹).sub (dy t)
-    apply d.congr_deriv
-    have lin := acceleration_linearization P bal (α := α) hτ h₀ h₁ (p t,y t) (adm t ht)
-    change _ = _ + (F (p t,y t)-fderiv ℝ F 0 (p t,y t))
-    rw [lin]
-    change _ = _ + (F (p t,y t)-(-(u+1) • p t-u • y t+B (y t)))
-    rw [add_sub_cancel]
-    have vEq : τ • (euclideanScores.symm (p t)+euclideanScores.symm (y t))=(w t).1 := by
-      simp [p,v,y,smul_smul,hτ.ne']
-    dsimp only [F,acceleration]
-    rw [vEq]
-    rfl
+  obtain ⟨adm,dy,dp⟩ := balanced_trajectory P hP bal hτ h₀ h₁ w dw
+    (by rwa [start]) (by rwa [start])
   intro t ht
   have in0 : balancedEnergy u (p 0) (y 0)<δ := by change V (w 0)<δ; rwa [start]
   have out := dec p y adm dp (fun s _ => dy s) in0 t ht
   change V (w t) ≤ Real.exp (-rate*t)*V (w 0) at out
   rwa [start] at out
+
+/-- Forward solutions in the stable region decay exponentially in the joint
+Euclidean reward/logit norm. -/
+theorem balanced_rlhf_exponential (P : ι → ι → ℝ) (hP : Admissible P)
+    (bal : ∀ i, ∑ j,(P i j-1/2)=0) {α τ ε : ℝ}
+    (hα : 0 < α) (hτ : 0 < τ) (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1) :
+    let n : ℝ := Fintype.card ι
+    let u := 4*α/n
+    let A : Matrix ι ι ℝ := fun i j => P i j-1/2
+    let Ω := ‖(A.toLpLin 2 2).toContinuousLinearMap‖/(n*τ)
+    (1-ε)^2*Ω^2 < u+2+1/u →
+    let size := fun w : RewardState ι => ‖(euclideanScores w.1,euclideanScores w.2)‖
+    let f := rlhfField P uniformPool τ α (balancedPool ε h₀ h₁)
+    ∃ δ > 0, ∃ C > 0, ∃ rate > 0, ∀ w₀ : RewardState ι,
+      (∑ i,w₀.1 i)=0 → (∑ i,w₀.2 i)=0 → size w₀ < δ →
+      (∃ w : ℝ → RewardState ι, w 0=w₀ ∧ ∀ t,HasDerivAt w (f (w t)) t) ∧
+      ∀ w : ℝ → RewardState ι, w 0=w₀ → (∀ t,HasDerivAt w (f (w t)) t) →
+        ∀ t ≥ 0,size (w t) ≤ C*Real.exp (-rate*t)*size w₀ := by
+  intro n u A Ω gap size f
+  have hu : 0 < u := by dsimp [u,n]; positivity
+  let V := fun w : RewardState ι => balancedEnergy u
+    (τ⁻¹ • euclideanScores w.1-euclideanScores w.2) (euclideanScores w.2)
+  obtain ⟨m,hm,M,hM,bd⟩ := balanced_energy_equivalent (E := Scores ι) hu hτ
+  have bounds (w : RewardState ι) : m*size w^2 ≤ V w ∧ V w ≤ M*size w^2 :=
+    bd (euclideanScores w.1) (euclideanScores w.2)
+  obtain ⟨d,hd,r,hr,stab⟩ := balanced_rlhf_stable P hP bal hα hτ h₀ h₁ gap
+  let δ := Real.sqrt (d/M)
+  let C := Real.sqrt (M/m)
+  have dpos : 0 < δ := Real.sqrt_pos.2 (div_pos hd hM)
+  have cpos : 0 < C := Real.sqrt_pos.2 (div_pos hM hm)
+  refine ⟨δ,dpos,C,cpos,r/2,half_pos hr,fun w₀ cr cx init => ?_⟩
+  have ib : V w₀ < d := by
+    apply (bounds w₀).2.trans_lt
+    have sq := mul_self_lt_mul_self (show 0 ≤ size w₀ from norm_nonneg _) init
+    have deq : δ^2=d/M := Real.sq_sqrt (div_pos hd hM).le
+    apply (lt_div_iff₀' hM).mp
+    nlinarith
+  obtain ⟨existsSol,allSol⟩ := stab w₀ cr cx ib
+  refine ⟨existsSol,fun w start dw t ht => ?_⟩
+  have dec : V (w t) ≤ Real.exp (-r*t)*V w₀ := allSol w start dw t ht
+  have h := (bounds (w t)).1.trans (dec.trans (mul_le_mul_of_nonneg_left (bounds w₀).2 (Real.exp_pos _).le))
+  have ceq : C^2=M/m := Real.sq_sqrt (div_pos hM hm).le
+  have ex : Real.exp (-(r/2)*t)^2=Real.exp (-r*t) := by rw [sq,← Real.exp_add]; congr 1; ring
+  have bound : (C*Real.exp (-(r/2)*t)*size w₀)^2=(M/m)*Real.exp (-r*t)*size w₀^2 := by
+    rw [mul_pow,mul_pow,ceq,ex]
+  have scalar : m*(M/m)=M := by field_simp
+  have hh : size (w t)^2 ≤ (C*Real.exp (-(r/2)*t)*size w₀)^2 := by
+    apply le_of_mul_le_mul_left _ hm
+    rw [bound]
+    nlinarith only [h,congrArg (fun x => x*Real.exp (-r*t)*size w₀^2) scalar]
+  have positive : 0 ≤ C*Real.exp (-(r/2)*t)*size w₀ :=
+    mul_nonneg (mul_pos cpos (Real.exp_pos _)).le (norm_nonneg _)
+  nlinarith only [positive,hh,show 0 ≤ size (w t) from norm_nonneg _]
+
+/-- Above the T4(c) threshold arbitrarily small centered perturbations of the
+uniform equilibrium leave a fixed open ball in joint reward/logit space. -/
+theorem balanced_rlhf_unstable (P : ι → ι → ℝ) (hP : Admissible P)
+    (bal : ∀ i, ∑ j,(P i j-1/2)=0) {α τ ε : ℝ}
+    (hα : 0 < α) (hτ : 0 < τ) (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1) :
+    let n : ℝ := Fintype.card ι
+    let u := 4*α/n
+    let A : Matrix ι ι ℝ := fun i j => P i j-1/2
+    let Ω := ‖(A.toLpLin 2 2).toContinuousLinearMap‖/(n*τ)
+    u+2+1/u < (1-ε)^2*Ω^2 →
+    let size := fun w : RewardState ι => ‖(euclideanScores w.1,euclideanScores w.2)‖
+    let f := rlhfField P uniformPool τ α (balancedPool ε h₀ h₁)
+    ∃ R > 0, ∀ δ > 0, ∃ w₀ : RewardState ι,
+      (∑ i,w₀.1 i)=0 ∧ (∑ i,w₀.2 i)=0 ∧ size w₀ < δ ∧
+      (∃ w : ℝ → RewardState ι, w 0=w₀ ∧ ∀ t,HasDerivAt w (f (w t)) t) ∧
+      ∀ w : ℝ → RewardState ι, w 0=w₀ → (∀ t,HasDerivAt w (f (w t)) t) →
+        ∃ t ≥ 0,R ≤ size (w t) := by
+  intro n u A Ω gap size f
+  let L := (A.toLpLin 2 2).toContinuousLinearMap
+  let c := u*(1-ε)/(n*τ)
+  let B := c • L
+  have hn : 0 < n := by dsimp [n]; positivity
+  have hu : 0 < u := by dsimp [u]; positivity
+  have hc : 0 ≤ c := div_nonneg (mul_nonneg hu.le (sub_nonneg.mpr h₁)) (mul_pos hn hτ).le
+  have skew (x y : Scores ι) : inner ℝ (B x) y= -inner ℝ x (B y) := by
+    have sk z : inner ℝ z (B z)=0 := feedback_skew P hP c z
+    have h := sk (x+y)
+    rw [map_add,inner_add_left,inner_add_right,inner_add_right,sk,sk,← real_inner_comm y (B x)] at h
+    linarith
+  have growth : u*(u+1)^2 < ‖B‖^2 := by
+    have eq : ‖B‖=u*((1-ε)*Ω) := by
+      dsimp only [B]; rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg hc]
+      dsimp [c,Ω,L]; ring
+    rw [eq,mul_pow,mul_pow]
+    have hh := mul_lt_mul_of_pos_left gap (sq_pos_of_pos hu)
+    convert hh using 1
+    field_simp
+    ring
+  let J := fun z : Scores ι × Scores ι => (-(u+1) • z.1-u • z.2+B z.2,z.1)
+  obtain ⟨C,q,g,μ,qim,qpos,hg,hm,core⟩ := oscillator_growing_form u hu B skew growth
+  have centered_q : q ∈ centeredScores ι := by
+    obtain ⟨x,rfl⟩ := qim
+    change (∑ i,c*action A (fun j => x j) i)=0
+    rw [← mul_sum]
+    have col j : ∑ i,A i j=0 := by
+      have sk i : A i j= -A j i := by dsimp [A]; linarith [hP.reciprocal i j]
+      simp only [sk,sum_neg_distrib,show (∑ i,A j i)=0 from bal j,neg_zero]
+    simp [action,sum_comm (f := fun i j => A i j*x j),← sum_mul,col]
+  let F := acceleration P α τ ε h₀ h₁
+  let e := fun z : Scores ι × Scores ι => F z-fderiv ℝ F 0 z
+  let D : Set (Scores ι × Scores ι) := {z | z.1 ∈ centeredScores ι ∧ z.2 ∈ centeredScores ι}
+  let E := fun z : Scores ι × Scores ι => (e z, (0 : Scores ι))
+  have rem η (hη : 0 < η) : ∃ R > 0, ∀ z ∈ D, ‖z‖ < R → ‖E z‖ ≤ η*‖z‖ := by
+    obtain ⟨R,hR,h⟩ := acceleration_remainder P bal α τ ε h₀ h₁ D η hη
+    exact ⟨R,hR,fun z hz zr => by simpa [E,Prod.norm_def] using h z hz zr⟩
+  obtain ⟨R,hR,escape⟩ := chetaev_escape C J E D hg hm core rem
+  let U : (Scores ι × Scores ι) →L[ℝ] Scores ι × Scores ι :=
+    (τ⁻¹ • ContinuousLinearMap.fst ℝ (Scores ι) (Scores ι)-ContinuousLinearMap.snd ℝ (Scores ι) (Scores ι)).prod (ContinuousLinearMap.snd ℝ (Scores ι) (Scores ι))
+  have up : 0 < ‖U‖+1 := by positivity
+  refine ⟨R/(‖U‖+1),div_pos hR up,fun δ hδ => ?_⟩
+  let amp := δ/(τ*‖q‖+1)
+  have lp : 0 < amp := div_pos hδ (by positivity)
+  let w₀ : RewardState ι := (euclideanScores.symm (τ • (amp • q)),0)
+  have cr : (∑ i,w₀.1 i)=0 := (centeredScores ι).smul_mem τ ((centeredScores ι).smul_mem amp centered_q)
+  have cx : (∑ i,w₀.2 i)=0 := by simp [w₀]
+  have init : size w₀ < δ := by
+    change max ‖euclideanScores w₀.1‖ ‖euclideanScores w₀.2‖ < δ
+    apply max_lt _ (by simpa [w₀] using hδ)
+    simp only [w₀,ContinuousLinearEquiv.apply_symm_apply,norm_smul,Real.norm_eq_abs,abs_of_pos hτ,abs_of_pos lp]
+    have eq : amp*(τ*‖q‖+1)=δ := div_mul_cancel₀ _ (by positivity)
+    nlinarith only [eq,lp]
+  refine ⟨w₀,cr,cx,init,rlhf_global_flow P hP uniformPool τ α _ (balancedPool_smooth h₀ h₁) w₀,?_⟩
+  intro w start dw
+  let y := fun t => euclideanScores (w t).2
+  let p := fun t => τ⁻¹ • euclideanScores (w t).1 - y t
+  let z := fun t => (p t,y t)
+  obtain ⟨adm,dy,dp⟩ := balanced_trajectory P hP bal hτ h₀ h₁ w dw (by rwa [start]) (by rwa [start])
+  have initZ : z 0=amp • (q,0) := by simp [z,p,y,start,w₀,smul_smul,hτ.ne',Prod.smul_mk]
+  have positive : 0 < C (z 0) (z 0) := by
+    rw [initZ]; simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    positivity
+  have dz t (ht : 0 ≤ t) : HasDerivAt z (J (z t)+E (z t)) t := by
+    convert (dp t ht).prodMk (dy t) using 1
+    exact Prod.ext rfl (add_zero _)
+  obtain ⟨t,ht,exit⟩ := escape z positive adm dz
+  have eq : z t=U (euclideanScores (w t).1,euclideanScores (w t).2) := rfl
+  rw [eq] at exit
+  refine ⟨t,ht,(div_le_iff₀ up).mpr ?_⟩
+  have bound := U.le_opNorm (euclideanScores (w t).1,euclideanScores (w t).2)
+  change _ ≤ ‖U‖*size (w t) at bound
+  nlinarith only [exit,bound,show 0 ≤ size (w t) from norm_nonneg _]
 
 end Application
 
