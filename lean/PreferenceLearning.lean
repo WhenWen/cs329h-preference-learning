@@ -29,3 +29,5 @@ import PreferenceLearning.FiniteHistoryLocal
 import PreferenceLearning.HistoryLaSalle
 import PreferenceLearning.DpoPeriodicMultiplier
 import PreferenceLearning.ThreeItemConvergence
+import PreferenceLearning.MixedExploitability
+import PreferenceLearning.RewardRepresentatives
