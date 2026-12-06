@@ -199,4 +199,35 @@ theorem first_return_on_section (f : Point → Point) (X : Point → Point)
     exact section_return_derivative f X hX hf hODE time R
       (smt.differentiableAt (by norm_num)) (smr.differentiableAt (by norm_num)) R0 kEq transverse
 
+
+/-- A local first return to the open section parametrized by s ↦ X(0,s).
+The source interval can be smaller than the target section. Every earlier
+positive time misses the entire target section. -/
+def IsFirstSectionReturn (X : Point → Point) (T : ℝ) (time R : ℝ → ℝ) : Prop :=
+  time 0=T ∧ R 0=0 ∧ ∃ b > 0, ∃ a > 0, a ≤ b ∧ ∀ s, |s| < a →
+    0 < time s ∧ |R s| < b ∧ X (time s,s)=X (0,R s) ∧
+    ∀ t ∈ Ioo 0 (time s), ∀ v, |v| < b → X (t,s) ≠ X (0,v)
+
+/-- A regular prime periodic trajectory of a smooth solution family has an
+actual transverse first return. Its derivative is the divergence multiplier. -/
+theorem exists_first_section_return (f : Point → Point) (X : Point → Point)
+    (hX : ∀ t : ℝ, ContDiffAt ℝ 2 X (t,0))
+    (hf : ∀ t : ℝ, ContDiffAt ℝ 1 f (X (t,0)))
+    (hODE : ∀ t : ℝ, (fun z => fderiv ℝ X z (1,0)) =ᶠ[𝓝 (t,0)] fun z => f (X z))
+    {T : ℝ} (hT : 0 < T) (period : X (T,0)=X (0,0))
+    (first : ∀ t ∈ Ioo 0 T, X (t,0) ≠ X (0,0))
+    (transverse : signedArea (f (X (0,0))) (fderiv ℝ X (0,0) (0,1)) ≠ 0) :
+    ∃ time R : ℝ → ℝ, IsFirstSectionReturn X T time R ∧
+      ContDiffAt ℝ 2 time 0 ∧ ContDiffAt ℝ 2 R 0 ∧
+      HasDerivAt R (Real.exp (∫ t in (0:ℝ)..T, divergence f (X (t,0)))) 0 := by
+  obtain ⟨time,R,t0,r0,ct,cr,eq,⟨b,hb,first⟩,dr⟩ :=
+    first_return_on_section f X hX hf hODE hT period first transverse
+  have near : ∀ᶠ s in 𝓝 0, |R s| < b := cr.continuousAt.abs.eventually_lt continuousAt_const
+    (by simpa [r0] using hb)
+  obtain ⟨a,ha,small⟩ := Metric.eventually_nhds_iff.mp (near.and eq)
+  refine ⟨time,R,⟨t0,r0,b,hb,min a b,lt_min ha hb,min_le_right ..,fun s hs => ?_⟩,ct,cr,dr⟩
+  have inside := first s (hs.trans_le (min_le_right ..))
+  have h := small (y := s) (by simpa [Real.dist_eq] using hs.trans_le (min_le_left ..))
+  exact ⟨inside.1,h.1,h.2,inside.2⟩
+
 end PreferenceLearning.Planar
