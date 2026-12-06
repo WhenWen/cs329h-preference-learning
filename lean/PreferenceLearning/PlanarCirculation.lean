@@ -268,16 +268,14 @@ private theorem circulation_sign {T e : ℝ} (hT : 0<T) (he : e*e=1)
   simpa only [hsplit,Z,sub_zero] using P
 
 
-/-- The circulation of the actual DPO one-form is strictly negative over every
-nonconstant periodic orbit. This argument works in the polar simplex chart:
-the angular coefficient and the angular velocity have the same strict radial
-ordering, and the angular level term is an exact differential. -/
-theorem periodic_circulation_neg (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items)
+private theorem circulation_and_signed_area (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items)
     {β T : ℝ} (hβ : 0 < β) (hT : 0<T) (hnBT : (∑ i, logOdds (cyclicProb P i)) ≠ 0)
     (γ : ℝ → Point) (hγ : ∀ t, γ t ∈ triangle)
     (hd : ∀ t, HasDerivAt γ (planarFlow P hP ρ β (γ t)) t)
     (per : Function.Periodic γ T) (nonconst : ∃ a b, γ a ≠ γ b) :
-    (∫ t in (0:ℝ)..T, theta P hP (γ t) (planarFlow P hP ρ β (γ t))) < 0 := by
+    ((∫ t in (0:ℝ)..T, theta P hP (γ t) (planarFlow P hP ρ β (γ t))) < 0) ∧
+    0 < scalar P hP (γ 0) * ∫ t in (0:ℝ)..T,
+      ((γ t).1*(planarFlow P hP ρ β (γ t)).2 - (γ t).2*(planarFlow P hP ρ β (γ t)).1) := by
   let f := planarFlow P hP ρ β
   let r := fun t => (γ t).1+(γ t).2
   let c := fun t => (γ t).2/r t
@@ -346,9 +344,52 @@ theorem periodic_circulation_neg (P : Items → Items → ℝ) (hP : Admissible 
     have eq : r t = (γ t).1+(γ t).2 := rfl
     rw [eq]
     ring
-  change (∫ t in (0:ℝ)..T, theta P hP (γ t) (f (γ t))) < 0
-  simp only [θ,intervalIntegral.integral_neg,neg_lt_zero]
-  exact I
+  constructor
+  · change (∫ t in (0:ℝ)..T, theta P hP (γ t) (f (γ t))) < 0
+    simp only [θ,intervalIntegral.integral_neg,neg_lt_zero]
+    exact I
+  · let k := scalar P hP (γ 0)
+    have signed := circulation_sign hT he r c d (fun _ x => k*x^2) (angularSignal P hP ρ β)
+      rp cp cr cc cD dc rv cv (fun _ _ _ _ => continuousAt_const.mul (continuousAt_snd.pow 2))
+      (fun _ hs _ hr => signal_continuous hP ρ β hs hr) (fun u hu => ⟨?_,(radial_order P hP ρ hβ hu
+        (fun _ _ => hk _)).2⟩) sig ⟨tm,htm,velocity⟩
+    · rw [← intervalIntegral.integral_const_mul]
+      convert signed using 1
+      apply intervalIntegral.integral_congr
+      intro t _
+      change k*((γ t).1*(f (γ t)).2-(γ t).2*(f (γ t)).1) = k*(r t)^2*(d t)
+      dsimp only [d]
+      field_simp [(rv t).1.ne']
+      dsimp only [r]
+      ring
+    · intro x hx y hy hxy
+      change e*(k*x^2) < e*(k*y^2)
+      rw [←mul_assoc,←mul_assoc]
+      exact mul_lt_mul_of_pos_left (by nlinarith only [sq_nonneg (y-x),mul_pos hx.1 (sub_pos.mpr hxy)]) (hk _)
+
+/-- The circulation of the actual DPO one-form is strictly negative over every
+nonconstant periodic orbit. This argument works in the polar simplex chart:
+the angular coefficient and the angular velocity have the same strict radial
+ordering, and the angular level term is an exact differential. -/
+theorem periodic_circulation_neg (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items)
+    {β T : ℝ} (hβ : 0 < β) (hT : 0<T) (hnBT : (∑ i, logOdds (cyclicProb P i)) ≠ 0)
+    (γ : ℝ → Point) (hγ : ∀ t, γ t ∈ triangle)
+    (hd : ∀ t, HasDerivAt γ (planarFlow P hP ρ β (γ t)) t)
+    (per : Function.Periodic γ T) (nonconst : ∃ a b, γ a ≠ γ b) :
+    (∫ t in (0:ℝ)..T, theta P hP (γ t) (planarFlow P hP ρ β (γ t))) < 0 :=
+  (circulation_and_signed_area P hP ρ hβ hT hnBT γ hγ hd per nonconst).1
+
+/-- The time-oriented signed area has the sign of the non-BT residual.
+This is the counterclockwise/clockwise orientation criterion for a simple
+closed planar orbit, with twice its signed area given by ∮ (x dy − y dx). -/
+theorem periodic_orbit_signed_area (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items)
+    {β T : ℝ} (hβ : 0 < β) (hT : 0<T) (hnBT : (∑ i, logOdds (cyclicProb P i)) ≠ 0)
+    (γ : ℝ → Point) (hγ : ∀ t, γ t ∈ triangle)
+    (hd : ∀ t, HasDerivAt γ (planarFlow P hP ρ β (γ t)) t)
+    (per : Function.Periodic γ T) (nonconst : ∃ a b, γ a ≠ γ b) :
+    0 < scalar P hP (γ 0) * ∫ t in (0:ℝ)..T,
+      ((γ t).1*(planarFlow P hP ρ β (γ t)).2 - (γ t).2*(planarFlow P hP ρ β (γ t)).1) :=
+  (circulation_and_signed_area P hP ρ hβ hT hnBT γ hγ hd per nonconst).2
 
 /-- Strict period-divergence bound for the actual three-item DPO field. -/
 theorem periodic_divergence_lt (P : Items → Items → ℝ) (hP : Admissible P) (ρ : Pool Items)
