@@ -31,6 +31,7 @@ The [main-paper coverage table](COVERAGE.md) tracks every numbered result in the
 | Stationary RLHF and DPO policies | `reward_targets` eliminates the stationary reward and logits at any consistent sampling pool, including a stationary history pool. |
 | T3, T4(b,c), stability calculations | `damped_mode_threshold`, `small_gain_coercivity`, `growing_mode_iff`, `decaying_modes_iff`, `neutral_mode_iff`, `instability_window_nonempty`. These check the scalar mode equation and Lyapunov inequality. The model Jacobian and nonlinear stability implications remain to be formalized. |
 | T5(a), IPO history averaging | `history_gap_deriv` proves the exact dissipation identity in physical time. `ipo_history_convergence` proves the 1/(1+t) gap bound and convergence of both the pool and the instantaneous policy to the unique regularized Nash equilibrium for every global full-support solution of the history ODE. `ipo_history_wellposed` constructs the unique global full-support solution from every positive starting pool. `ipo_history_from_start` combines existence and convergence. |
+| DPO history averaging | `dpo_history_existence_confinement` gives global existence and compact interior confinement. `dpo_weak_history` and `dpo_strong_history` prove global convergence of both policies for weak preferences and for the exact strong-regularization threshold. |
 
 ## Remaining coverage
 

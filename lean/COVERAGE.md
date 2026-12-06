@@ -17,9 +17,9 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `prop:mixed-dpo` | Mixed-pool DPO win rates and exploitability | Proved | `dpo_fixed_exists`, `mixed_pool_win_gap`, `dpo_exploitability_bound` |
 | `mthm:T3` | Balanced discrete stability | Partial | `damped_mode_threshold` checks the scalar threshold. The full derivative and nonlinear equivalence remain. |
 | `mthm:T4b` | RLHF stability under weak feedback | Partial | `small_gain_coercivity` verifies the quadratic estimate. Nonlinear local stability remains. |
-| `mthm:T5b` | Higher-dimensional DPO history | Partial | `dpo_high_temperature_lipschitz` and `dpo_weak_lipschitz` prove response contraction in the two global regimes. The history dynamics and general local-stability clause remain. |
-| `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Partial | `dpo_on_policy_target` proves uniqueness. Local exponential stability and trajectory confinement remain. |
-| `cor:strong-averaging` | Strong regularization under history sampling | Partial | `fit_sensitivity` and `response_l1_bound` give component estimates. The stated temperature threshold and global history convergence remain. |
+| `mthm:T5b` | Higher-dimensional DPO history | Partial | `dpo_strong_history` and `dpo_weak_history` prove existence and global attraction in both regimes. General local exponential stability remains. |
+| `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Partial | `dpo_on_policy_target` and `dpo_history_existence_confinement` prove uniqueness of the equilibrium and compact interior confinement. Local exponential stability remains. |
+| `cor:strong-averaging` | Strong regularization under history sampling | Proved | `dpo_strong_history` proves the stated temperature threshold and global convergence of the running pool and the instantaneous DPO response. |
 | `lem:T5c3-coordinates` | Scalar residual and planar reward coordinates | Open in Lean | Coordinate diffeomorphism and its orientation |
 | `lem:T5c3-divergence` | Planar divergence identity | Open in Lean | Pointwise identity and orbit integral |
 | `lem:T5c3-curl` | Strict curl sign | Open in Lean | Signed curl on the reward domain |

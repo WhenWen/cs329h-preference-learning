@@ -22,6 +22,7 @@ private theorem pool_norm (p : Pool ι) : ‖p.mass‖ ≤ 1 := by
   rw [Real.norm_eq_abs,abs_of_pos (p.positive i),← p.total]
   exact single_le_sum (fun j _ => (p.positive j).le) (mem_univ i)
 
+omit [Nonempty ι] in
 /-- Every initial vector has a global integral curve in logarithmic time. -/
 private theorem ambient_flow (B : (ι → ℝ) → Pool ι)
     (hs : ContDiff ℝ 1 (fun x => (B x).mass-x)) (p : ι → ℝ) :
@@ -56,6 +57,7 @@ private theorem ambient_flow (B : (ι → ℝ) → Pool ι)
   simpa only [one_smul] using h
 
 
+omit [Nonempty ι] in
 /-- Global logarithmic-time flow for a smooth, probability-valued response. -/
 theorem smooth_pool_flow (B : (ι → ℝ) → Pool ι) (p₀ : Pool ι)
     (hs : ContDiff ℝ 1 (fun x => (B x).mass-x)) :
