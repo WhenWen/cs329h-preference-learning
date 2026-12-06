@@ -16,7 +16,7 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `lem:response-bounds` | Gibbs derivative and DPO mass floor | Proved | `gibbs_derivative_bounds`, `dpo_response_floor` |
 | `prop:mixed-dpo` | Mixed-pool DPO win rates and exploitability | Proved | `dpo_fixed_exists`, `mixed_pool_win_gap`, `dpo_exploitability_bound` |
 | `mthm:T3` | Balanced discrete stability | Partial | `damped_mode_threshold` checks the scalar threshold. The full derivative and nonlinear equivalence remain. |
-| `mthm:T4b` | RLHF stability under weak feedback | Partial | `small_gain_coercivity` verifies the quadratic estimate. Nonlinear local stability remains. |
+| `mthm:T4b` | RLHF stability under weak feedback | Proved | `rlhf_weak_feedback` computes with the actual centered reward and logit derivatives, constructs global solutions and proves nonlinear local exponential decay for every positive reward speed. The hypothesis uses the equivalent Rayleigh and operator-norm bounds. |
 | `mthm:T5b` | Higher-dimensional DPO history | Proved | `dpo_history_local_exponential` proves local exponential stability in logarithmic time for all admissible preferences. `dpo_strong_history` and `dpo_weak_history` prove global attraction in the two stated regimes. |
 | `lem:T5c3-equilibrium` | DPO equilibrium and confinement | Proved | `dpo_on_policy_target`, `dpo_history_local_exponential`, and `dpo_history_existence_confinement` establish uniqueness, local exponential stability and compact interior confinement. |
 | `cor:strong-averaging` | Strong regularization under history sampling | Proved | `dpo_strong_history` proves the stated temperature threshold and global convergence of the running pool and the instantaneous DPO response. |

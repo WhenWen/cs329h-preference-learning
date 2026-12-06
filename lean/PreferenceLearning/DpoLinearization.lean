@@ -49,11 +49,11 @@ private theorem slope_symm (x y : ℝ) : linkSlope (x-y)=linkSlope (y-x) := by
 
 /-- In Hessian coordinates, the derivative of the true response at its own fixed
 point is skew for the energy inner product, in every finite dimension. -/
-theorem dpo_equilibrium_linearization {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
+theorem dpo_equilibrium_linearization_normalized {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
     {τ : ℝ} (hτ : 0 < τ) (hf : IsDpoFixed P ρ τ p p) :
     ∃ (Q : (ι → ℝ) → ι → ℝ) (r : ι → ℝ), ContDiffAt ℝ ∞ Q p.mass ∧ Q p.mass=p.mass ∧
       (∀ᶠ x in 𝓝 p.mass, ∀ ν : Pool ι, ν.mass=x → Q x=(dpoResponse P hP ρ τ ν).mass) ∧
-      ∀ d, inner ℝ (hessianCoordinates p r d)
+      (∀ x, ∑ i,Q x i=1) ∧ ∀ d, inner ℝ (hessianCoordinates p r d)
         (hessianCoordinates p r (fderiv ℝ Q p.mass d))=0 := by
   let r := (weighted_ranking P hP p).exists.choose
   have hr : IsFit P p r := (weighted_ranking P hP p).exists.choose_spec.2.2.1
@@ -67,7 +67,7 @@ theorem dpo_equilibrium_linearization {P : ι → ι → ℝ} (hP : Admissible P
   have hsR : ContDiff ℝ ∞ R := by
     unfold R response softmax
     fun_prop (disch := intro z; exact (sum_pos (fun j _ => Real.exp_pos _) univ_nonempty).ne')
-  refine ⟨Q,r,hsR.contDiffAt.comp _ hg,?_,?_,fun d => ?_⟩
+  refine ⟨Q,r,hsR.contDiffAt.comp _ hg,?_,?_,fun x => (response ρ τ (g x)).total,fun d => ?_⟩
   · simpa [Q,R,hgr,Function.comp_def] using eqp
   · filter_upwards [he] with x hx ν hν
     exact congrArg Pool.mass (dpo_response_eq_fit hP ρ ν τ (hx.2 ν hν)).symm
@@ -117,5 +117,14 @@ theorem dpo_equilibrium_linearization {P : ι → ι → ℝ} (hP : Admissible P
     have hw : 0 ≤ W i j := (mul_pos (mul_pos (p.positive i) (p.positive j)) (linkSlope_pos _)).le
     linear_combination (norm := ring_nf) (v i-v j)*(u i-u j)/τ*(Real.sq_sqrt hw)
   simp only [term,← sum_div,sum_sub_distrib,first,second,sub_self,zero_div]
+
+theorem dpo_equilibrium_linearization {P : ι → ι → ℝ} (hP : Admissible P) (ρ p : Pool ι)
+    {τ : ℝ} (hτ : 0 < τ) (hf : IsDpoFixed P ρ τ p p) :
+    ∃ (Q : (ι → ℝ) → ι → ℝ) (r : ι → ℝ), ContDiffAt ℝ ∞ Q p.mass ∧ Q p.mass=p.mass ∧
+      (∀ᶠ x in 𝓝 p.mass, ∀ ν : Pool ι, ν.mass=x → Q x=(dpoResponse P hP ρ τ ν).mass) ∧
+      ∀ d, inner ℝ (hessianCoordinates p r d)
+        (hessianCoordinates p r (fderiv ℝ Q p.mass d))=0 := by
+  obtain ⟨Q,r,hq,hp,ha,_,sk⟩ := dpo_equilibrium_linearization_normalized hP ρ p hτ hf
+  exact ⟨Q,r,hq,hp,ha,sk⟩
 
 end PreferenceLearning
