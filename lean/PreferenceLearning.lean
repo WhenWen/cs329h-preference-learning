@@ -16,3 +16,4 @@ import PreferenceLearning.PlanarCurl
 import PreferenceLearning.PlanarDivergence
 import PreferenceLearning.BalancedFeedback
 import PreferenceLearning.DpoLocalStability
+import PreferenceLearning.RewardConvergence

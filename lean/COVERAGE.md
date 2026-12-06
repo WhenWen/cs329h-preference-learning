@@ -29,5 +29,5 @@ The 27 rows below follow the order of theorem, proposition, lemma, and corollary
 | `prop:offline` | Fixed-pool damped updates | Proved | `offline_targets`, `fixed_pool_iterates`, `fixed_pool_convergence`, `fixed_pool_exponential` |
 | `prop:full-step` | Contraction of full policy updates | Proved | `full_step_contraction`, `weak_full_step` |
 | `cor:reward-targets` | Stationary RLHF and DPO policies coincide | Proved | `reward_targets` |
-| `prop:reward-global` | RLHF with a fixed pool or exact BT preferences | Open in Lean | Coupled reward and policy convergence |
+| `prop:reward-global` | RLHF with a fixed pool or exact BT preferences | Proved | `rlhf_reward_global` constructs global trajectories and proves convergence of rewards and logits from every centered start in both cases. `rlhf_common_fit_convergence` gives exponential decay. |
 | `cor:mixed-window` | Mixing shrinks the instability window | Proved | `balanced_rlhf_derivative`, `balanced_mode_restriction`, and `mixed_mode_growth` derive the rescaled frequency and growth test from the mixed model. `mixed_window_nested` and `mixed_window_empty` prove nesting and the operator-norm cutoff. |
