@@ -22,3 +22,7 @@ import PreferenceLearning.OnPolicySteps
 import PreferenceLearning.PlanarOrientation
 import PreferenceLearning.BradleyTerryHistory
 import PreferenceLearning.FiniteHistory
+import PreferenceLearning.BalancedDiscrete
+import PreferenceLearning.BalancedThreshold
+import PreferenceLearning.PlanarMultiplier
+import PreferenceLearning.FiniteHistoryFlow
