@@ -218,4 +218,19 @@ theorem finite_history_global_convergence {P : ι → ι → ℝ} (hP : Admissib
     rw [← dpo_response_eq_fit hP ρ z τ (spec z).2,dpo_response_eq_fit hP ρ z τ hs,hz]
   simpa only [Function.comp_def,target] using hit
 
+
+/-- Uniform finite-time dependence of DPO history on its initial condition.
+The first solution may be restarted at any nonnegative time. -/
+theorem dpo_history_restart_bound {P : ι → ι → ℝ} (hP : Admissible P)
+    (ρ : Pool ι) {τ : ℝ} (hτ : 0 < τ) :
+    ∃ k > 0, ∀ γ η : ℝ → Pool ι, IsDpoHistory P hP ρ τ γ → IsDpoHistory P hP ρ τ η →
+      ∀ s ≥ 0, ∀ t ≥ 0,
+      ‖(γ (s+t)).mass-(η t).mass‖ ≤ ‖(γ s).mass-(η 0).mass‖ * Real.exp (k*t) := by
+  obtain ⟨k,hk,lip⟩ := drift_lipschitz hP ρ hτ
+  refine ⟨k,hk,fun γ η hγ hη s hs t ht => ?_⟩
+  have h := compare_history lip (fun u => γ (s+u)) η (fun _ => 0) ht
+    (fun u hu => by simpa only [add_zero] using history_shift hγ hs u hu)
+    (ε := 0) (fun _ _ => by simp) hη
+  simpa only [gronwallBound_ε0,add_zero] using h
+
 end PreferenceLearning
